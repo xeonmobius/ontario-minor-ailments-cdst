@@ -74,3 +74,57 @@ export const MEDSCHECK_ISSUE_TYPES: readonly string[] = [
   "Prescription has been confirmed false or has been altered",
   "Other (outline symptom or condition not addressed)",
 ]
+
+/**
+ * Template fields the app deliberately never writes, each with its reason.
+ * The completeness test fails if a fillable field is neither written by a
+ * builder nor listed here.
+ */
+export interface LeftEmptyField {
+  path: string
+  label: string
+  reason: string
+}
+
+const SIGNATURE = { label: "Signature", reason: "Read-only text box, not bound to data. Signed in Reader or by pen." } as const
+
+export const LEFT_EMPTY: Record<"4975-47e" | "4967-47e" | "4968-47e" | "4976-47e", LeftEmptyField[]> = {
+  "4975-47e": [
+    { path: "page1.signature.patientsSignature", ...SIGNATURE },
+    { path: "page1.signature.comments", label: "Comments", reason: "Optional free comment. Pharmacist adds it in Reader if needed." },
+    { path: "page1.pharmacyInformation.address.email", label: "Pharmacy email", reason: "The app does not hold the pharmacy's email address." },
+    { path: "page1.services.service.medsCheckFollowUp", label: "MedsCheck Follow-up", reason: "Not a MedsCheck Annual service." },
+    { path: "page1.services.service.medsCheckDiabetesAnnual", label: "MedsCheck for Diabetes Annual", reason: "Not a MedsCheck Annual service." },
+    { path: "page1.services.service.medsCheckDiabetes", label: "Diabetes Education Follow-up", reason: "Not a MedsCheck Annual service." },
+    { path: "page1.services.service.medsCheckAtHome", label: "MedsCheck at Home", reason: "Not a MedsCheck Annual service." },
+  ],
+  "4967-47e": [
+    { path: "page1.header.TextField1", label: "Header text field", reason: "Internal bookmark target used by the form's own scripts." },
+    { path: "page1.patientInformation.medsCheckHome.consent.inspectiongrp.yes", label: "MedsCheck at Home consent", reason: "Applies to MedsCheck at Home only." },
+    { path: "page1.patientInformation.medsCheckHome.consent.inspectiongrp.no", label: "MedsCheck at Home consent", reason: "Applies to MedsCheck at Home only." },
+    { path: "page1.patientInformation.medsCheckHome.storageAreas", label: "Medication Storage Areas Reviewed", reason: "Applies to MedsCheck at Home only." },
+    { path: "page1.patientInformation.medsCheckHome.observations", label: "Observations", reason: "Applies to MedsCheck at Home only." },
+    { path: "page1.patientInformation.medsCheckHome.detailsOfProductsRemoved", label: "Details of Products removed from the home", reason: "Applies to MedsCheck at Home only." },
+    { path: "page1.interview.patientHome.patient", label: "Interview at patient's home", reason: "MedsCheck Annual takes place in the pharmacy." },
+    { path: "page1.interview.patientHome.unitNo", label: "Patient's home address", reason: "MedsCheck Annual takes place in the pharmacy." },
+    { path: "page1.interview.patientHome.streetNo", label: "Patient's home address", reason: "MedsCheck Annual takes place in the pharmacy." },
+    { path: "page1.interview.patientHome.streetName", label: "Patient's home address", reason: "MedsCheck Annual takes place in the pharmacy." },
+    { path: "page1.interview.patientHome.poBox", label: "Patient's home address", reason: "MedsCheck Annual takes place in the pharmacy." },
+    { path: "page1.interview.patientHome.city", label: "Patient's home address", reason: "MedsCheck Annual takes place in the pharmacy." },
+    { path: "page1.interview.patientHome.province", label: "Patient's home address", reason: "MedsCheck Annual takes place in the pharmacy." },
+    { path: "page1.interview.patientHome.postalCode", label: "Patient's home address", reason: "MedsCheck Annual takes place in the pharmacy." },
+    { path: "page1.lifeStyleInformation.cessation.status", label: "Smoking Cessation status", reason: "Free text the pharmacist completes in Reader." },
+    { path: "page2.sourcesConsulted.sourcesConsulted", label: "Sources consulted notes", reason: "Blank-captioned notes box. Pharmacist completes in Reader." },
+    { path: "page2.therapeuticIssuesNotAddressed.notes", label: "Therapeutic issues notes", reason: "General notes box. Pharmacist completes in Reader." },
+  ],
+  "4968-47e": [
+    { path: "medsCheckSignature", ...SIGNATURE },
+    { path: "page1.header.TextField1", label: "Header text field", reason: "Internal bookmark target used by the form's own scripts." },
+  ],
+  "4976-47e": [
+    { path: "page1.header.TextField1", label: "Header text field", reason: "Internal bookmark target used by the form's own scripts." },
+    { path: "page1.issues.pharmacistFullName", label: "Pharmacist Name", reason: "Not bound to data; the form ignores written values." },
+    { path: "page1.issues.pharmacistSignature", ...SIGNATURE },
+    { path: "page1.address.pages", label: "Pages", reason: "The pharmacist counts the pages being faxed." },
+  ],
+}
