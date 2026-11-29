@@ -41,7 +41,7 @@ export function createEmptyMedsCheck(input: {
       address: emptyAddress(),
     },
     caregiver: { lastName: "", firstName: "", phone: "", email: "", notes: "" },
-    provider: { lastName: "", firstName: "", designation: "", phone: "", fax: "", email: "" },
+    provider: { lastName: "", firstName: "", designation: "", phone: "", faxNumber: "", email: "" },
     allergies: "",
     noKnownAllergies: false,
     acknowledgementConfirmed: false,
