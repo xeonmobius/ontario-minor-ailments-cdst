@@ -32,9 +32,23 @@ describe("buildRecordNode", () => {
 
   it("writes the service type as text and dates as YYYY-MM-DD", () => {
     const doc = record()
-    expect(doc.querySelector("form1 > medsCheck")!.textContent).toBe("MedsCheck Annual")
+    expect(doc.querySelector("page1 > medsCheck")!.textContent).toBe("MedsCheck Annual")
     expect(doc.querySelector("form1 > medsCheckDate")!.textContent).toBe("2026-11-28")
     expect(doc.querySelector("page1 > location")!.textContent).toBe("Pharmacy")
+  })
+
+  it("ticks 'not taking any non-prescription products' only when every row is typed as a prescription", () => {
+    const allRx = fullMedsCheckData()
+    allRx.medications = allRx.medications.map((m) => ({ ...m, type: "rx" }))
+    expect(record(allRx).querySelector("knownAllergiesAndIntolerances > patientNotTakingNonPrescriptionProducts")!.textContent).toBe("1")
+
+    const withNatural = fullMedsCheckData()
+    expect(record(withNatural).querySelector("knownAllergiesAndIntolerances > patientNotTakingNonPrescriptionProducts")).toBeNull()
+
+    const untyped = fullMedsCheckData()
+    untyped.medications = untyped.medications.map((m) => ({ ...m, type: "rx" }))
+    untyped.medications[0] = { ...untyped.medications[0], type: null }
+    expect(record(untyped).querySelector("knownAllergiesAndIntolerances > patientNotTakingNonPrescriptionProducts")).toBeNull()
   })
 
   it("joins name, strength and form for the record and skips blank parts", () => {

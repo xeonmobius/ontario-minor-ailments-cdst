@@ -99,7 +99,7 @@ export const LEFT_EMPTY: Record<"4975-47e" | "4967-47e" | "4968-47e" | "4976-47e
     { path: "page1.services.service.medsCheckAtHome", label: "MedsCheck at Home", reason: "Not a MedsCheck Annual service." },
   ],
   "4967-47e": [
-    { path: "page1.header.TextField1", label: "Header text field", reason: "Internal bookmark target used by the form's own scripts." },
+    { path: "page1.Header.TextField1", label: "Header text field", reason: "Internal bookmark target used by the form's own scripts." },
     { path: "page1.patientInformation.medsCheckHome.consent.inspectiongrp.yes", label: "MedsCheck at Home consent", reason: "Applies to MedsCheck at Home only." },
     { path: "page1.patientInformation.medsCheckHome.consent.inspectiongrp.no", label: "MedsCheck at Home consent", reason: "Applies to MedsCheck at Home only." },
     { path: "page1.patientInformation.medsCheckHome.storageAreas", label: "Medication Storage Areas Reviewed", reason: "Applies to MedsCheck at Home only." },
@@ -116,15 +116,35 @@ export const LEFT_EMPTY: Record<"4975-47e" | "4967-47e" | "4968-47e" | "4976-47e
     { path: "page1.lifeStyleInformation.cessation.status", label: "Smoking Cessation status", reason: "Free text the pharmacist completes in Reader." },
     { path: "page2.sourcesConsulted.sourcesConsulted", label: "Sources consulted notes", reason: "Blank-captioned notes box. Pharmacist completes in Reader." },
     { path: "page2.therapeuticIssuesNotAddressed.notes", label: "Therapeutic issues notes", reason: "General notes box. Pharmacist completes in Reader." },
+    { path: "page1.patientInformation.medsCheckHome.consent.inspectiongrp", label: "MedsCheck at Home consent", reason: "Applies to MedsCheck at Home only." },
+    { path: "page2.currentMedication.medication.heading", label: "Medication row heading", reason: "Numbered by the form's own script when the row is created." },
+    { path: "page2.clinicallyRelevantMedications.medication.heading", label: "Discontinued row heading", reason: "Numbered by the form's own script when the row is created." },
+    { path: "page2.therapeuticIssuesNotAddressed.therapeuticIssue.heading", label: "Issue row heading", reason: "Numbered by the form's own script when the row is created." },
+    { path: "page3.planForFollowUp.communicate.healthCareProvider1.heading", label: "Follow-up provider row heading", reason: "Numbered by the form's own script when the row is created." },
+    { path: "page3.preparedBy.dateMedsCheckDocumentationComplete", label: "Date MedsCheck Documentation Completed", reason: "Set when documentation is finished, after the forms are signed. Pharmacist enters it in Reader." },
   ],
   "4968-47e": [
-    { path: "medsCheckSignature", ...SIGNATURE },
     { path: "page1.header.TextField1", label: "Header text field", reason: "Internal bookmark target used by the form's own scripts." },
   ],
   "4976-47e": [
-    { path: "page1.header.TextField1", label: "Header text field", reason: "Internal bookmark target used by the form's own scripts." },
+    { path: "page1.Header.TextField1", label: "Header text field", reason: "Internal bookmark target used by the form's own scripts." },
     { path: "page1.issues.pharmacistFullName", label: "Pharmacist Name", reason: "Not bound to data; the form ignores written values." },
-    { path: "page1.issues.pharmacistSignature", ...SIGNATURE },
     { path: "page1.address.pages", label: "Pages", reason: "The pharmacist counts the pages being faxed." },
+  ],
+}
+
+/**
+ * Fields that sit inside a page area. They bind by bare name at the form
+ * root, which is how the builder writes them (verified in Adobe Reader).
+ * `writtenAs` is the path the completeness test should look for instead.
+ */
+type FormId = "4975-47e" | "4967-47e" | "4968-47e" | "4976-47e"
+
+export const GLOBAL_BOUND: Partial<Record<FormId, { path: string; writtenAs: string }[]>> = {
+  "4968-47e": [
+    { path: "signature.pharmaName.signature.medsCheckName", writtenAs: "medsCheckName" },
+    { path: "signature.pharmaName.signature.medsChecktelephoneNo", writtenAs: "medsChecktelephoneNo" },
+    { path: "signature.pharmaName.signature.medsCheckFaxNumber", writtenAs: "medsCheckFaxNumber" },
+    { path: "signature.pharmaName.signature.medsCheckDate", writtenAs: "medsCheckDate" },
   ],
 }

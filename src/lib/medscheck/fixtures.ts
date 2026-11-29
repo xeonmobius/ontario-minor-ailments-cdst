@@ -1,4 +1,4 @@
-import type { MedsCheckData } from "@/types"
+import type { MedsCheckData, MedsCheckFlag } from "@/types"
 import { createEmptyMedsCheck, newMedication } from "./defaults"
 
 /**
@@ -71,6 +71,33 @@ export function fullMedsCheckData(): MedsCheckData {
   data.resources = "None"
   data.otherFollowUp = "Follow up by phone in 2 weeks"
   data.reviewTime = "10:30"
+  return data
+}
+
+/**
+ * Every field filled and every box ticked, with no blank part anywhere.
+ * Used to prove that each builder can reach every field it maps.
+ */
+export function everythingFilledMedsCheckData(): MedsCheckData {
+  const data = fullMedsCheckData()
+  const tick = (f: { key: string }): MedsCheckFlag => ({ key: f.key, answer: "yes", detail: `Detail for ${f.key}` })
+  data.patient.address = { unitNo: "1", streetNo: "2", streetName: "Test St", poBox: "Box 3", city: "Town", province: "ON", postalCode: "A1A1A1" }
+  data.pharmacy.address = { ...data.pharmacy.address, unitNo: "1", streetNo: "1", poBox: "Box 2" }
+  data.caregiver.email = "agent@example.test"
+  data.provider.email = "jane.doe@example.test"
+  data.lifestyle = {
+    tobacco: tick({ key: "tobacco" }),
+    recreationalDrugs: tick({ key: "recreationalDrugs" }),
+    alcohol: tick({ key: "alcohol" }),
+    exercise: tick({ key: "exercise" }),
+    other: tick({ key: "other" }),
+    smokingCessation: true,
+    cigarettesPerDay: "10",
+  }
+  data.characteristics = data.characteristics.map(tick)
+  data.sources = data.sources.map(tick)
+  data.checklist = data.checklist.map(tick)
+  data.medications = data.medications.map((m) => ({ ...m, patientComments: `Comment ${m.name}`, recordComments: `Record ${m.name}` }))
   return data
 }
 

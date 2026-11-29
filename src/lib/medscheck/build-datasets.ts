@@ -66,6 +66,15 @@ function patientName(data: MedsCheckData): string {
   return [data.patient.firstName, data.patient.lastName].filter(Boolean).join(" ")
 }
 
+/**
+ * The Record's "not taking any non-prescription products" box, read off the
+ * list itself. Ticked only when every row is typed and every type is a
+ * prescription — an untyped row leaves the box for the pharmacist.
+ */
+function onlyPrescriptionMeds(medications: MedsCheckMedication[]): boolean {
+  return medications.length > 0 && medications.every((med) => med.type === "rx")
+}
+
 function oneLineAddress(address: MedsCheckAddress): string {
   return [address.unitNo && `Unit ${address.unitNo}`, address.streetNo, address.streetName, address.poBox && `PO Box ${address.poBox}`, address.city, address.province, address.postalCode]
     .filter(Boolean)
@@ -86,12 +95,12 @@ function recordCells(med: MedsCheckMedication): DataNode {
 export function buildRecordNode(data: MedsCheckData): DataNode {
   const [first, second, third, ...rest] = data.medications
   return {
-    medsCheck: MEDSCHECK_SERVICE_TYPE,
     medsCheckName: data.pharmacistName,
     medsChecktelephoneNo: data.pharmacy.phone,
     medsCheckFaxNumber: data.pharmacy.fax,
     medsCheckDate: data.reviewDate,
     page1: {
+      medsCheck: MEDSCHECK_SERVICE_TYPE,
       location: INTERVIEW_LOCATION,
       patientInformation: {
         lastName: data.patient.lastName,
@@ -106,13 +115,16 @@ export function buildRecordNode(data: MedsCheckData): DataNode {
           firstName: data.caregiver.firstName,
           telephoneNo: data.caregiver.phone,
         },
-        primaryCareProvider: {
-          lastName: data.provider.lastName,
-          firstName: data.provider.firstName,
-          telephoneNo: data.provider.phone,
-          faxNumber: data.provider.fax,
-        },
-        knownAllergiesAndIntolerances: { allergies: data.noKnownAllergies ? "No known allergies or intolerances" : data.allergies },
+      },
+      primaryCareProvider: {
+        lastName: data.provider.lastName,
+        firstName: data.provider.firstName,
+        telephoneNo: data.provider.phone,
+        faxNumber: data.provider.fax,
+      },
+      knownAllergiesAndIntolerances: {
+        allergies: data.noKnownAllergies ? "No known allergies or intolerances" : data.allergies,
+        patientNotTakingNonPrescriptionProducts: onlyPrescriptionMeds(data.medications) ? TICKED : undefined,
       },
       // The form has three fixed rows and repeats `Row8` for the rest.
       Table1: {
