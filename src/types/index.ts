@@ -286,7 +286,7 @@ export interface MedsCheckProvider {
   firstName: string
   designation: string
   phone: string
-  fax: string
+  faxNumber: string
   email: string
 }
 

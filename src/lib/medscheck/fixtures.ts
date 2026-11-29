@@ -34,7 +34,7 @@ export function fullMedsCheckData(): MedsCheckData {
     address: { unitNo: "", streetNo: "2", streetName: "Test St", poBox: "", city: "Town", province: "ON", postalCode: "A1A1A1" },
   }
   data.caregiver = { lastName: "AGENT", firstName: "FAKE", phone: "555-555-0003", email: "", notes: "Test note" }
-  data.provider = { lastName: "Doe", firstName: "Jane", designation: "MD", phone: "555-555-0004", fax: "555-555-5556", email: "" }
+  data.provider = { lastName: "Doe", firstName: "Jane", designation: "MD", phone: "555-555-0004", faxNumber: "555-555-5556", email: "" }
   data.allergies = "PENICILLIN - RASH"
   data.acknowledgementConfirmed = true
   data.eligibilityConfirmed = true

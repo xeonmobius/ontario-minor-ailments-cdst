@@ -120,7 +120,7 @@ export function buildRecordNode(data: MedsCheckData): DataNode {
         lastName: data.provider.lastName,
         firstName: data.provider.firstName,
         telephoneNo: data.provider.phone,
-        faxNumber: data.provider.fax,
+        faxNumber: data.provider.faxNumber,
       },
       knownAllergiesAndIntolerances: {
         allergies: data.noKnownAllergies ? "No known allergies or intolerances" : data.allergies,
@@ -179,7 +179,7 @@ export function buildNotificationNode(data: MedsCheckData): DataNode {
     page1: {
       address: {
         to: patientName(data) ? `${data.provider.firstName} ${data.provider.lastName}`.trim() : "",
-        faxNumber: data.provider.fax,
+        faxNumber: data.provider.faxNumber,
         telephoneNo: data.provider.phone,
         email: data.provider.email,
         dateOfMedsCheckReview: data.reviewDate,
@@ -283,7 +283,7 @@ export function buildWorksheetNode(data: MedsCheckData): DataNode {
         firstName: data.provider.firstName,
         designation: data.provider.designation,
         telephoneNo: data.provider.phone,
-        faxNumber: data.provider.fax,
+        faxNumber: data.provider.faxNumber,
         email: data.provider.email,
       },
       knownAllergiesAndIntolerances: {
