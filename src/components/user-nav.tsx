@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation"
 import Link from "next/link"
-import { LogOut, Settings, User, Users, KeyRound, PenLine } from "lucide-react"
+import { LogOut, Settings, User, Users, KeyRound, PenLine, ScrollText } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -79,6 +79,13 @@ export function UserNav({ profile }: { profile: Profile }) {
                 >
                   <Users className="size-4" />
                   Manage Team
+                </Link>
+                <Link
+                  href="/settings/audit"
+                  className="flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-muted"
+                >
+                  <ScrollText className="size-4" />
+                  Audit Log
                 </Link>
               </>
             )}
