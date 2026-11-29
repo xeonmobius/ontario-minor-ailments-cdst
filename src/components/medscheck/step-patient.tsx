@@ -73,6 +73,7 @@ export function StepPatient({ data, onChange }: StepProps) {
         <p className="text-sm text-muted-foreground">
           MedsCheck is voluntary and paid for by the Government of Ontario. The completed Personal Medication Record is
           shared with the patient&apos;s primary prescriber. The patient or agent signs here, or on the printed form.
+          The pharmacist always signs the printed Record and Notification with a pen.
         </p>
         <Field
           id="ack-date"
@@ -83,7 +84,9 @@ export function StepPatient({ data, onChange }: StepProps) {
         />
         {data.signatureOnPaper ? (
           <div className="flex flex-col items-start gap-2">
-            <p className="text-sm">The patient will sign the printed Acknowledgement form with a pen.</p>
+            <p className="text-sm">
+              Signing on screen is skipped. The patient and the pharmacist both sign the printed forms with a pen.
+            </p>
             <Button
               type="button"
               variant="outline"
@@ -107,12 +110,11 @@ export function StepPatient({ data, onChange }: StepProps) {
             </p>
             <Button
               type="button"
-              variant="ghost"
-              size="sm"
+              variant="outline"
               className="self-start"
               onClick={() => onChange({ ...data, signatureOnPaper: true, patientSignature: null })}
             >
-              Patient will sign the printed form
+              Skip: patient will sign the printed form with a pen
             </Button>
           </div>
         )}

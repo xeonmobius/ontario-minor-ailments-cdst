@@ -22,6 +22,7 @@ type EventType =
   | "consent.captured"
   | "signature.applied"
   | "vaccination.administered"
+  | "medscheck.forms_generated"
 
 export async function logAuditEvent(
   eventType: EventType,

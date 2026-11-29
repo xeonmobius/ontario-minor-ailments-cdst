@@ -4,7 +4,8 @@ import { readFileSync } from "node:fs"
 import userEvent from "@testing-library/user-event"
 import { everythingFilledMedsCheckData } from "@/lib/medscheck/fixtures"
 
-const { downloadFilledForm } = vi.hoisted(() => ({ downloadFilledForm: vi.fn() }))
+const { downloadFilledForm, recordMedsCheckSigning } = vi.hoisted(() => ({ downloadFilledForm: vi.fn(), recordMedsCheckSigning: vi.fn() }))
+vi.mock("@/lib/medscheck-actions", () => ({ recordMedsCheckSigning }))
 vi.mock("@/lib/medscheck/fill", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/medscheck/fill")>()),
   downloadFilledForm,
@@ -35,8 +36,7 @@ describe("StepGenerate", () => {
 
   it("states that the forms open only in Adobe Reader", () => {
     render(<StepGenerate data={everythingFilledMedsCheckData()} />)
-    const note = screen.getByRole("note")
-    expect(note).toHaveTextContent("Personal Medication Record opens only in Adobe Reader or Acrobat")
+    const note = screen.getByText(/Personal Medication Record opens only in Adobe Reader or Acrobat/).closest('[role="note"]')
     expect(note).toHaveTextContent("open in any PDF viewer")
   })
 
@@ -55,6 +55,39 @@ describe("StepGenerate", () => {
     await userEvent.click(screen.getByRole("button", { name: "Download forms" }))
     expect(await screen.findByRole("alert")).toHaveTextContent("could not be generated")
     expect(screen.getByRole("button", { name: "Download forms" })).toBeEnabled()
+  })
+
+  it("records how each person signed in the audit log, without any patient data", async () => {
+    recordMedsCheckSigning.mockResolvedValue({ ok: true })
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(async (url: string) => ({ ok: true, arrayBuffer: async () => templateFor(url).buffer })))
+    render(<StepGenerate data={everythingFilledMedsCheckData()} />)
+    await userEvent.click(screen.getByRole("button", { name: "Download forms" }))
+    await vi.waitFor(() => expect(recordMedsCheckSigning).toHaveBeenCalledTimes(1))
+    const [input] = recordMedsCheckSigning.mock.calls[0]
+    expect(input).toEqual({ patientSignature: "on_screen", acknowledgementFingerprint: expect.stringMatching(/^[0-9a-f]{64}$/) })
+    expect(JSON.stringify(input)).not.toMatch(/SAMPLE|FAKE|ATORVASTATIN|Jane/)
+    expect(await screen.findByText(/Recorded in the audit log/)).toBeInTheDocument()
+  })
+
+  it("says so when the audit record could not be written", async () => {
+    recordMedsCheckSigning.mockResolvedValue({ ok: false })
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(async (url: string) => ({ ok: true, arrayBuffer: async () => templateFor(url).buffer })))
+    render(<StepGenerate data={everythingFilledMedsCheckData()} />)
+    await userEvent.click(screen.getByRole("button", { name: "Download forms" }))
+    expect(await screen.findByText(/could not be recorded in the audit log/)).toBeInTheDocument()
+  })
+
+  it("tells the pharmacist when the patient will sign with a pen", () => {
+    const data = everythingFilledMedsCheckData()
+    data.patientSignature = null
+    data.signatureOnPaper = true
+    render(<StepGenerate data={data} />)
+    expect(screen.getByText(/patient must sign the printed Acknowledgement with a pen/)).toBeInTheDocument()
+  })
+
+  it("always says the pharmacist signs the Record and Notification with a pen", () => {
+    render(<StepGenerate data={everythingFilledMedsCheckData()} />)
+    expect(screen.getByText(/pharmacists? signs? the Record and the Notification with a pen/i)).toBeInTheDocument()
   })
 
   it("downloads all four forms in ministry order once every template has loaded", async () => {

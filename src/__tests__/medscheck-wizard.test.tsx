@@ -54,8 +54,9 @@ describe("MedsCheckWizard", () => {
     stubPad()
     render(<MedsCheckWizard pharmacy={pharmacy} />)
     expect(screen.getByRole("button", { name: "Next" })).toBeDisabled()
-    await userEvent.click(screen.getByRole("button", { name: "Patient will sign the printed form" }))
+    await userEvent.click(screen.getByRole("button", { name: "Skip: patient will sign the printed form with a pen" }))
     expect(screen.getByRole("button", { name: "Next" })).toBeEnabled()
+    expect(screen.getByText(/both sign the printed forms with a pen/)).toBeInTheDocument()
   })
 
   it("keeps what was typed when going back a step", async () => {

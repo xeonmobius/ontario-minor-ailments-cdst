@@ -266,3 +266,6 @@ $$;
 
 GRANT EXECUTE ON FUNCTION public.validate_invitation(text) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.accept_invitation(text, text) TO anon, authenticated;
+
+-- 202611291300_audit_event_type_medscheck
+ALTER TYPE audit.event_type ADD VALUE IF NOT EXISTS 'medscheck.forms_generated';

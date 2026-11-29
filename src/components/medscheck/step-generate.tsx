@@ -5,6 +5,8 @@ import { CircleAlert } from "lucide-react"
 import type { MedsCheckData } from "@/types"
 import { MEDSCHECK_FORM_IDS, downloadFilledForm, loadTemplate } from "@/lib/medscheck/fill"
 import { fillMinistryForm, WorksheetNotReadyError } from "@/lib/medscheck/generate"
+import { sha256Hex } from "@/lib/medscheck/fingerprint"
+import { recordMedsCheckSigning } from "@/lib/medscheck-actions"
 import { validateMedsCheck } from "@/lib/medscheck/validate"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -12,28 +14,35 @@ import { Button } from "@/components/ui/button"
 /** Why the last download attempt produced nothing. */
 type Failure = "not-ready" | "load"
 
+type AuditState = "pending" | "recorded" | "failed"
+
 /**
  * Loads all four ministry forms before writing anything, so a failed
  * download never leaves the pharmacist with some forms filled and others not.
+ * Returns the Acknowledgement that was produced, for the audit record.
  */
-async function generateForms(data: MedsCheckData): Promise<"not-ready" | "done"> {
+async function generateForms(data: MedsCheckData): Promise<{ acknowledgement: Uint8Array | null; complete: boolean }> {
   const templates = await Promise.all(MEDSCHECK_FORM_IDS.map(loadTemplate))
-  let notReady = false
+  let acknowledgement: Uint8Array | null = null
+  let complete = true
   for (const [index, form] of MEDSCHECK_FORM_IDS.entries()) {
     try {
-      downloadFilledForm(await fillMinistryForm(form, templates[index], data), form)
+      const filled = await fillMinistryForm(form, templates[index], data)
+      downloadFilledForm(filled, form)
+      if (form === "4975-47e") acknowledgement = filled
     } catch (error) {
       if (!(error instanceof WorksheetNotReadyError)) throw error
-      notReady = true
+      complete = false
     }
   }
-  return notReady ? "not-ready" : "done"
+  return { acknowledgement, complete }
 }
 
 export function StepGenerate({ data }: { data: MedsCheckData }) {
   const [busy, setBusy] = useState(false)
   const [failure, setFailure] = useState<Failure | null>(null)
   const [done, setDone] = useState(false)
+  const [audit, setAudit] = useState<AuditState>("pending")
   const issues = validateMedsCheck(data)
 
   const onDownload = async () => {
@@ -42,8 +51,17 @@ export function StepGenerate({ data }: { data: MedsCheckData }) {
     setDone(false)
     try {
       const result = await generateForms(data)
-      setFailure(result === "not-ready" ? "not-ready" : null)
-      setDone(result === "done")
+      setFailure(result.complete ? null : "not-ready")
+      setDone(true)
+      setAudit("pending")
+      if (result.acknowledgement) {
+        // Only the signing method and the file's fingerprint leave the browser. No patient data.
+        const recorded = await recordMedsCheckSigning({
+          patientSignature: data.patientSignature ? "on_screen" : "on_paper",
+          acknowledgementFingerprint: await sha256Hex(result.acknowledgement),
+        })
+        setAudit(recorded.ok ? "recorded" : "failed")
+      }
     } catch {
       // The error carries no patient data; nothing about it is logged.
       setFailure("load")
@@ -61,6 +79,17 @@ export function StepGenerate({ data }: { data: MedsCheckData }) {
           notification to the prescriber.
         </p>
       </section>
+
+      <div role="note" className="flex flex-col gap-1 rounded-lg border bg-card px-2.5 py-2 text-sm">
+        <span>The pharmacist signs the Record and the Notification with a pen; their signature boxes are left empty.</span>
+        {data.signatureOnPaper ? (
+          <span className="font-medium">
+            The Acknowledgement is unsigned: the patient must sign the printed Acknowledgement with a pen.
+          </span>
+        ) : (
+          <span>The patient&apos;s signature is printed on the Acknowledgement.</span>
+        )}
+      </div>
 
       <div role="note" className="flex items-start gap-2 rounded-lg border bg-card px-2.5 py-2 text-sm">
         <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
@@ -103,7 +132,13 @@ export function StepGenerate({ data }: { data: MedsCheckData }) {
         </Alert>
       ) : null}
 
-      {done ? <p className="text-sm">All four forms downloaded.</p> : null}
+      {done ? <p className="text-sm">The forms downloaded.</p> : null}
+      {audit === "recorded" ? <p className="text-sm">Recorded in the audit log.</p> : null}
+      {audit === "failed" ? (
+        <p role="alert" className="text-sm text-destructive">
+          The signing could not be recorded in the audit log. Keep the printed and signed forms for your records.
+        </p>
+      ) : null}
 
       <div>
         <Button type="button" onClick={onDownload} disabled={busy || issues.length > 0}>
