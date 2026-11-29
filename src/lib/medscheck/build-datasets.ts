@@ -152,7 +152,7 @@ export function buildAcknowledgementNode(data: MedsCheckData): DataNode {
         address: { ...addressNode(data.pharmacy.address, LOWER), telephoneNo: data.pharmacy.phone, faxNumber: data.pharmacy.fax },
       },
       services: { service: { medsCheckAnnual: TICKED } },
-      signature: { Date: data.acknowledgementDate },
+      signature: { Date: data.acknowledgementDate, patientsSignature: data.patientSignature ?? undefined },
     },
   }
 }

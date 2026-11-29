@@ -8,7 +8,8 @@ import type { MedsCheckFormId } from "./fill"
  * drawn without a border so the Ministry's own printed lines show through.
  *
  * Entered values are set in blue Times, 12 pt, which is how the Ministry's
- * dynamic forms show typed text. Text that would not fit is shrunk to a
+ * dynamic forms show typed text. A drawn signature is placed in its box as
+ * an image. Text that would not fit is shrunk to a
  * floor of 7 pt rather than left hidden outside its box.
  */
 const MINISTRY_FONT_SIZE = 12
@@ -39,6 +40,20 @@ export async function fillStaticForm(
       const size = fitFontSize(font, shown, field.rect.width - 4, field.rect.height, Boolean(field.multiline))
       text.setText(shown)
       text.setFontSize(size)
+    } else if (field.kind === "signature") {
+      // Only an image that came from the signature pad is drawn; anything else leaves the box for a pen.
+      if (!value || !value.startsWith("data:image/png;base64,")) continue
+      const png = await pdf.embedPng(pngBytes(value))
+      // As tall as the ministry box allows, so the signature is as legible as the box permits.
+      const side = 3
+      const topBottom = 1
+      const scale = Math.min((field.rect.width - 2 * side) / png.width, (field.rect.height - 2 * topBottom) / png.height)
+      page.drawImage(png, {
+        x: field.rect.x + side,
+        y: field.rect.y + topBottom,
+        width: png.width * scale,
+        height: png.height * scale,
+      })
     } else if (field.kind === "checkbox") {
       if (value !== "1") continue
       const box = pdfForm.createCheckBox(field.name)
@@ -69,6 +84,12 @@ export async function fillStaticForm(
     if (mk instanceof PDFDict) mk.delete(PDFName.of("BC"))
   }
   return pdf.save({ updateFieldAppearances: false })
+}
+
+/** The bytes of a base64 PNG data URL. */
+function pngBytes(dataUrl: string): Uint8Array {
+  const binary = atob(dataUrl.slice("data:image/png;base64,".length))
+  return Uint8Array.from(binary, (char) => char.charCodeAt(0))
 }
 
 /** The largest size up to 12 pt at which the whole text fits inside its box. */

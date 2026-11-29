@@ -1,9 +1,31 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react"
+import type { ReactNode } from "react"
+
+// The real pad needs a canvas; a stub stands in and reports a signature when "Draw signature" is pressed.
+const { SignaturePadStub } = vi.hoisted(() => ({
+  SignaturePadStub: vi.fn<(props: { onChange: (d: string | null) => void; ariaLabel?: string }) => ReactNode>(),
+}))
+vi.mock("next/dynamic", () => ({ default: () => SignaturePadStub }))
+import { cleanup, render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { MedsCheckWizard } from "@/components/medscheck/medscheck-wizard"
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  SignaturePadStub.mockReset()
+})
+
+const PNG = "data:image/png;base64,iVBORw0KGgo="
+function stubPad() {
+  SignaturePadStub.mockImplementation(
+    (props) =>
+      (
+        <button type="button" onClick={() => props.onChange(PNG)}>
+          Draw signature
+        </button>
+      ) as unknown as ReactNode,
+  )
+}
 
 const pharmacy = {
   pharmacyName: "Sample Pharmacy",
@@ -19,17 +41,28 @@ const pharmacy = {
 }
 
 describe("MedsCheckWizard", () => {
-  it("does not leave the patient step until the pharmacist confirms the patient agreed", async () => {
+  it("does not leave the patient step until the patient or agent has signed", async () => {
+    stubPad()
+    render(<MedsCheckWizard pharmacy={pharmacy} />)
+    expect(screen.getByText("Patient Acknowledgement")).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "Next" })).toBeDisabled()
+    await userEvent.click(screen.getByRole("button", { name: "Draw signature" }))
+    expect(screen.getByRole("button", { name: "Next" })).toBeEnabled()
+  })
+
+  it("lets the pharmacist record that the patient will sign the printed form instead", async () => {
+    stubPad()
     render(<MedsCheckWizard pharmacy={pharmacy} />)
     expect(screen.getByRole("button", { name: "Next" })).toBeDisabled()
-    fireEvent.click(screen.getByRole("checkbox", { name: /The patient or agent has agreed/ }))
+    await userEvent.click(screen.getByRole("button", { name: "Patient will sign the printed form" }))
     expect(screen.getByRole("button", { name: "Next" })).toBeEnabled()
   })
 
   it("keeps what was typed when going back a step", async () => {
     render(<MedsCheckWizard pharmacy={pharmacy} />)
+    stubPad()
     await userEvent.type(screen.getByLabelText("Patient last name"), "SMITH")
-    fireEvent.click(screen.getByRole("checkbox", { name: /The patient or agent has agreed/ }))
+    await userEvent.click(screen.getByRole("button", { name: "Draw signature" }))
     await userEvent.click(screen.getByRole("button", { name: "Next" }))
     expect(screen.getByLabelText("Paste from the pharmacy system")).toBeInTheDocument()
     await userEvent.click(screen.getByRole("button", { name: "Back" }))
@@ -55,6 +88,7 @@ describe("MedsCheckWizard", () => {
   })
 
   it("never logs patient data", async () => {
+    stubPad()
     const log = vi.spyOn(console, "log").mockImplementation(() => {})
     const error = vi.spyOn(console, "error").mockImplementation(() => {})
     render(<MedsCheckWizard pharmacy={pharmacy} />)

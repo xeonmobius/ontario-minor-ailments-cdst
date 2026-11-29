@@ -1,9 +1,15 @@
 "use client"
 
+import dynamic from "next/dynamic"
 import type { MedsCheckData, MedsCheckAddress } from "@/types"
-import { Checkbox } from "@/components/ui/checkbox"
-import { Label } from "@/components/ui/label"
+import { Button } from "@/components/ui/button"
 import { Field, Section } from "./fields"
+
+// signature_pad touches window/document; load the canvas client-only.
+const SignaturePad = dynamic(
+  () => import("@/components/consent/signature-pad").then((m) => m.SignaturePad),
+  { ssr: false },
+)
 
 interface StepProps {
   data: MedsCheckData
@@ -63,11 +69,10 @@ export function StepPatient({ data, onChange }: StepProps) {
         </div>
       </Section>
 
-      <Section title="Patient acknowledgement">
+      <Section title="Patient Acknowledgement">
         <p className="text-sm text-muted-foreground">
           MedsCheck is voluntary and paid for by the Government of Ontario. The completed Personal Medication Record is
-          shared with the patient&apos;s primary prescriber. The patient or agent signs the Acknowledgement form, in Reader or
-          on the printout.
+          shared with the patient&apos;s primary prescriber. The patient or agent signs here, or on the printed form.
         </p>
         <Field
           id="ack-date"
@@ -76,16 +81,41 @@ export function StepPatient({ data, onChange }: StepProps) {
           value={data.acknowledgementDate}
           onChange={(v) => onChange({ ...data, acknowledgementDate: v })}
         />
-        <div className="flex items-start gap-2">
-          <Checkbox
-            id="ack-confirmed"
-            checked={data.acknowledgementConfirmed}
-            onCheckedChange={(checked) => onChange({ ...data, acknowledgementConfirmed: checked === true })}
-          />
-          <Label htmlFor="ack-confirmed" className="font-normal leading-snug">
-            The patient or agent has agreed to the MedsCheck Annual service and will sign the acknowledgement
-          </Label>
-        </div>
+        {data.signatureOnPaper ? (
+          <div className="flex flex-col items-start gap-2">
+            <p className="text-sm">The patient will sign the printed Acknowledgement form with a pen.</p>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => onChange({ ...data, signatureOnPaper: false })}
+            >
+              Capture signature on screen instead
+            </Button>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-2">
+            <SignaturePad
+              ariaLabel="Patient or agent signature"
+              requireMeaningfulStroke
+              trim
+              hint="Sign above with a finger, stylus or mouse."
+              onChange={(signature) => onChange({ ...data, patientSignature: signature })}
+            />
+            <p className="text-xs text-muted-foreground">
+              Draw a full signature. A dot or a short mark does not count. Nothing drawn here is saved anywhere.
+            </p>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              className="self-start"
+              onClick={() => onChange({ ...data, signatureOnPaper: true, patientSignature: null })}
+            >
+              Patient will sign the printed form
+            </Button>
+          </div>
+        )}
       </Section>
     </div>
   )

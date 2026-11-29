@@ -5,7 +5,7 @@ import { inflateSync } from "node:zlib"
 import { describe, expect, it } from "vitest"
 import { fillStaticForm } from "@/lib/medscheck/fill-static"
 import { buildDatasetsNode } from "@/lib/medscheck/build-datasets"
-import { flattenFormValues } from "@/lib/medscheck/static-forms"
+import { flattenFormValues, STATIC_FIELDS } from "@/lib/medscheck/static-forms"
 import { everythingFilledMedsCheckData } from "@/lib/medscheck/fixtures"
 
 const artwork = (form: "4975-47e" | "4976-47e") =>
@@ -25,7 +25,27 @@ async function filled(form: "4975-47e" | "4976-47e", values: Record<string, stri
   return { doc, form: doc.getForm() }
 }
 
+/** A real 120x40 PNG of a pen stroke, as the signature pad produces. */
+const signatureDataUrl = `data:image/png;base64,${readFileSync("src/__tests__/fixtures/signature-stroke.png").toString("base64")}`
+
 describe("fillStaticForm", () => {
+  it("places the patient's drawn signature inside the acknowledgement's signature box", async () => {
+    const bare = await filled("4975-47e", {})
+    const signed = await filled("4975-47e", { "page1.signature.patientsSignature": signatureDataUrl })
+    const images = (doc: PDFDocument) => doc.getPage(0).node.Resources()!.lookup(PDFName.of("XObject"), PDFDict)!.keys()
+    expect(images(signed.doc).length).toBe(images(bare.doc).length + 1)
+    const box = STATIC_FIELDS["4975-47e"]!.find((f) => f.name === "page1.signature.patientsSignature")!
+    expect(box.kind).toBe("signature")
+    if (box.kind === "signature") expect(box.rect.width).toBeGreaterThan(400)
+  })
+
+  it("ignores anything that is not a PNG image for the signature box", async () => {
+    const { doc } = await filled("4975-47e", { "page1.signature.patientsSignature": "not an image" })
+    const bare = await filled("4975-47e", {})
+    const count = (d: PDFDocument) => d.getPage(0).node.Resources()!.lookup(PDFName.of("XObject"), PDFDict)!.keys().length
+    expect(count(doc)).toBe(count(bare.doc))
+  })
+
   it("writes each value into the box named by its ministry path", async () => {
     const values = flattenFormValues(buildDatasetsNode("4975-47e", everythingFilledMedsCheckData()))
     const { form } = await filled("4975-47e", values)

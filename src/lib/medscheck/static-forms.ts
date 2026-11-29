@@ -22,6 +22,7 @@ export interface Rect {
 export type StaticField =
   | { name: string; kind: "text"; rect: Rect; multiline?: boolean }
   | { name: string; kind: "checkbox"; rect: Rect }
+  | { name: string; kind: "signature"; rect: Rect }
   | { name: string; kind: "radio"; options: { value: string; rect: Rect }[] }
 
 /**
@@ -86,6 +87,8 @@ const ACKNOWLEDGEMENT: StaticField[] = [
   check("page1.services.service.medsCheckDiabetesAnnual", 248.1, 437.8),
   check("page1.services.service.medsCheckDiabetes", 406.5, 437.8),
   check("page1.services.service.medsCheckAtHome", 21.3, 459.4),
+  // The signature box: the cell above the line, under its small label.
+  { name: "page1.signature.patientsSignature", kind: "signature", rect: { x: 18, y: 792 - 724, width: 450, height: 17.5 } },
   entry("page1.signature.Date", 468, 594, 724),
   entry("page1.signature.comments", 18, 594, 753),
 ]

@@ -349,7 +349,10 @@ export interface MedsCheckData {
   provider: MedsCheckProvider
   allergies: string
   noKnownAllergies: boolean
-  acknowledgementConfirmed: boolean
+  /** The patient's or agent's drawn signature, as a PNG image. Held in memory only; never persisted or logged. */
+  patientSignature: string | null
+  /** Set when the patient cannot sign on screen and will sign the printed Acknowledgement with a pen. */
+  signatureOnPaper: boolean
   acknowledgementDate: string
   medications: MedsCheckMedication[]
   /** Set once the pharmacist confirms the patient qualifies despite fewer than three prescriptions. */

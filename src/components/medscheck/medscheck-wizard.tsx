@@ -15,7 +15,7 @@ import { StepGenerate } from "./step-generate"
 const STEP_LABELS = ["Patient", "Medications", "Review notes", "Generate"]
 
 const STEP_HELP = [
-  "Patient, primary care provider and the annual acknowledgement.",
+  "Patient, primary care provider, and the patient's signature on the acknowledgement.",
   "Every medication the patient takes, entered once.",
   "The pharmacist's review, in the ministry's own wording.",
   "Nothing is saved. Download the forms, then sign them in Adobe Reader.",
@@ -37,12 +37,12 @@ export function MedsCheckWizard({ pharmacy }: { pharmacy: PharmacyDefaults | nul
     }),
   )
 
-  // Step 0 waits for the acknowledgement; step 1 waits for a medication list
+  // Step 0 waits for the patient's signature (or the choice to sign on paper); step 1 waits for a medication list
   // and, if the prescription count is low, for the pharmacist's confirmation.
   const needsEligibilityConfirmation =
     step === 1 && data.medications.length > 0 && eligibilityWarning(data) !== null && !data.eligibilityConfirmed
   const canNext =
-    step === 0 ? data.acknowledgementConfirmed : step === 1 ? data.medications.length > 0 && !needsEligibilityConfirmation : true
+    step === 0 ? data.patientSignature !== null || data.signatureOnPaper : step === 1 ? data.medications.length > 0 && !needsEligibilityConfirmation : true
 
   return (
     <div className="flex flex-col gap-6">

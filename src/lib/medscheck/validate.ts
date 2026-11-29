@@ -10,6 +10,12 @@ const PRESCRIPTION_MINIMUM = 3
 
 const hasText = (value: string) => value.trim() !== ""
 
+/** Only an image that came from the signature pad is accepted for the signature box. */
+function isPngDataUrl(value: string): boolean {
+  const header = value.slice(0, 22)
+  return header.startsWith("data:image/png;base64,") && value.length > header.length
+}
+
 /**
  * The gate on the generate step. The four ministry forms are only
  * complete when every field here has a value.
@@ -30,7 +36,12 @@ export function validateMedsCheck(data: MedsCheckData): MedsCheckValidationIssue
   need("provider.faxNumber", "Primary care provider fax number is required (the Notification is faxed there)", hasText(provider.faxNumber))
   need("pharmacistName", "Pharmacist name is required", hasText(data.pharmacistName))
   need("pharmacistLicense", "Pharmacist licence (OCP) number is required", hasText(data.pharmacistLicense))
-  need("acknowledgementConfirmed", "Confirm the patient or agent has agreed to the service", data.acknowledgementConfirmed)
+  const signedOnScreen = data.patientSignature !== null && isPngDataUrl(data.patientSignature)
+  need(
+    "patientSignature",
+    "The patient or agent must sign, or choose that they will sign the printed form",
+    signedOnScreen || data.signatureOnPaper,
+  )
 
   if (data.medications.length === 0) {
     issues.push({ field: "medications", message: "Add at least one medication" })

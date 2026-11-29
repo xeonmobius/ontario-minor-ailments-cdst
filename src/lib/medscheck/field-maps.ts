@@ -86,12 +86,9 @@ export interface LeftEmptyField {
   reason: string
 }
 
-const SIGNATURE = { label: "Signature", reason: "Read-only text box, not bound to data. Signed in Reader or by pen." } as const
-
 export const LEFT_EMPTY: Record<"4975-47e" | "4967-47e" | "4968-47e" | "4976-47e", LeftEmptyField[]> = {
   "4975-47e": [
     { path: "page1.Header.TextField1", label: "Header text field", reason: "Internal bookmark target used by the form's own scripts." },
-    { path: "page1.signature.patientsSignature", ...SIGNATURE },
     { path: "page1.signature.comments", label: "Comments", reason: "Optional free comment. Pharmacist adds it in Reader if needed." },
     { path: "page1.pharmacyInformation.address.email", label: "Pharmacy email", reason: "The app does not hold the pharmacy's email address." },
     { path: "page1.services.service.medsCheckFollowUp", label: "MedsCheck Follow-up", reason: "Not a MedsCheck Annual service." },

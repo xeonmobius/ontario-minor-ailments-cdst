@@ -36,7 +36,8 @@ export function fullMedsCheckData(): MedsCheckData {
   data.caregiver = { lastName: "AGENT", firstName: "FAKE", phone: "555-555-0003", email: "", notes: "Test note" }
   data.provider = { lastName: "Doe", firstName: "Jane", designation: "MD", phone: "555-555-0004", faxNumber: "555-555-5556", email: "" }
   data.allergies = "PENICILLIN - RASH"
-  data.acknowledgementConfirmed = true
+  // A real 120x40 PNG of a pen stroke, standing in for a drawn signature.
+  data.patientSignature = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAAoCAYAAAA16j4lAAABuUlEQVR4nO2ay3HEMAxDHdbAQ4pJ+SkmB/WQTA6e2XGsPyDJCt5pL0vYBEnTGh+HEEIIIYQQQgjxf3hDBvP3j+/zd/j6hMYWbdhBMBcNM/buwAxmmPIb44wjkycavFvyfaOignfw67O3J0F3/x2RcL+Y+3ST7WmL1YxnvQ8ymVFUlGdwr9G5opnRVU7WZE0OY3cv4kJnTIYwsLCYk4O2RaOL5ppwZLI9Yu4Ik3PxevWM1b2oZSsWExXXMzGYJt/FQest1cEtCxt6Uw+ZYkXo5rSResY0YkQXs81l7AEl2iiTbZXXopq4jFEdCu4FoVtTWAiTlxrRNfQk2ws2ZrTu67FrjXavycbuXsaYjlES3zvMbdWNGduSw1LNpTq4dezXmuPEPaDmXbalqFpNthHPXmYXl45MByU69d+rxgzN5ToYsbTlTHZwolMxUkeNbM1mgxkmsEnddABeS2nCmZqp2FM6+K7KexNQehYeCIXWsgmjNHOxbafvrHKjOhCvv+Zdlq05rYNjyxZ7ZI7i2lUrNITt0r05wqDrX8ncaZynOiO+zvCHf3LTy/TXJBbqJCGEEEIIIYQQx19+ALndlnrjpP+iAAAAAElFTkSuQmCC"
   data.eligibilityConfirmed = true
   data.medications = [
     { ...newMedication(), name: "ATORVASTATIN", strength: "20MG", dosageForm: "TABLET", directions: "1 tablet nightly", indication: "Cholesterol", type: "rx", adherenceIssue: "no", recordComments: "Take at bedtime" },

@@ -20,7 +20,7 @@ describe("validateMedsCheck", () => {
     ["provider.faxNumber", (d: MedsCheckData) => (d.provider.faxNumber = "")],
     ["pharmacistName", (d: MedsCheckData) => (d.pharmacistName = "")],
     ["pharmacistLicense", (d: MedsCheckData) => (d.pharmacistLicense = "")],
-    ["acknowledgementConfirmed", (d: MedsCheckData) => (d.acknowledgementConfirmed = false)],
+    ["patientSignature", (d: MedsCheckData) => (d.patientSignature = null)],
   ])("names %s when it is missing", (field, remove) => {
     const data = fullMedsCheckData()
     remove(data)
@@ -42,6 +42,20 @@ describe("validateMedsCheck", () => {
     expect(fields(data)).toContain("allergies")
     data.noKnownAllergies = true
     expect(fields(data)).not.toContain("allergies")
+  })
+
+  it("accepts a signature taken on paper in place of one drawn on screen", () => {
+    const data = fullMedsCheckData()
+    data.patientSignature = null
+    expect(fields(data)).toEqual(["patientSignature"])
+    data.signatureOnPaper = true
+    expect(fields(data)).toEqual([])
+  })
+
+  it("blocks a signature that is not a PNG image", () => {
+    const data = fullMedsCheckData()
+    data.patientSignature = "data:image/jpeg;base64,AAAA"
+    expect(fields(data)).toEqual(["patientSignature"])
   })
 
   it("gives each issue a message a pharmacist can act on", () => {
