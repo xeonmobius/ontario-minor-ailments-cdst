@@ -1,4 +1,5 @@
 import { AilmentGrid } from "@/components/ailment-grid"
+import { MedsCheckEntry } from "@/components/medscheck-entry"
 import { VaccinationEntry } from "@/components/vaccination-entry"
 import { AppShell } from "@/components/app-shell"
 import { loadPharmacyContext } from "@/lib/pharmacy-context"
@@ -23,6 +24,9 @@ export default async function Home() {
       <AilmentGrid />
       <div className="mt-8">
         <VaccinationEntry />
+      </div>
+      <div className="mt-8">
+        <MedsCheckEntry />
       </div>
     </AppShell>
   )
