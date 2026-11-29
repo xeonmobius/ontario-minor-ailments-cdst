@@ -9,10 +9,9 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
-import { buildDatasets } from "../src/lib/medscheck/build-datasets"
 import { everythingFilledMedsCheckData } from "../src/lib/medscheck/fixtures"
-import { MEDSCHECK_FILE_NAMES, MEDSCHECK_FORM_IDS, fillTemplate, isLockedFormError } from "../src/lib/medscheck/fill"
-
+import { MEDSCHECK_FILE_NAMES, MEDSCHECK_FORM_IDS } from "../src/lib/medscheck/fill"
+import { fillMinistryForm, WorksheetNotReadyError } from "../src/lib/medscheck/generate"
 const outDir = join(process.cwd(), ".medscheck-fixture")
 mkdirSync(outDir, { recursive: true })
 
@@ -21,12 +20,12 @@ async function main() {
   for (const form of MEDSCHECK_FORM_IDS) {
     const template = new Uint8Array(readFileSync(join(process.cwd(), "public/medscheck", `${form}.pdf`)))
     try {
-      const filled = await fillTemplate(template, buildDatasets(form, data))
+      const filled = await fillMinistryForm(form, template, data)
       writeFileSync(join(outDir, MEDSCHECK_FILE_NAMES[form]), filled)
       console.log(`wrote   ${MEDSCHECK_FILE_NAMES[form]}`)
     } catch (error) {
-      if (isLockedFormError(error)) {
-        console.log(`LOCKED  ${MEDSCHECK_FILE_NAMES[form]} — the Ministry encrypted this form; the app cannot write to it`)
+      if (error instanceof WorksheetNotReadyError) {
+        console.log(`PENDING ${MEDSCHECK_FILE_NAMES[form]} — its repeating rows cannot be generated yet`)
       } else {
         throw error
       }

@@ -129,7 +129,6 @@ export const LEFT_EMPTY: Record<"4975-47e" | "4967-47e" | "4968-47e" | "4976-47e
   ],
   "4976-47e": [
     { path: "page1.Header.TextField1", label: "Header text field", reason: "Internal bookmark target used by the form's own scripts." },
-    { path: "page1.issues.pharmacistFullName", label: "Pharmacist Name", reason: "Not bound to data; the form ignores written values." },
     { path: "page1.address.pages", label: "Pages", reason: "The pharmacist counts the pages being faxed." },
   ],
 }

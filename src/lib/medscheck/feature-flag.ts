@@ -1,13 +1,12 @@
 /**
  * Whether MedsCheck Annual can be offered to pharmacists.
  *
- * False until every shipped ministry template can be filled by the app and
- * the filled forms have been checked in Adobe Reader. Three of the four
- * ministry forms are encrypted, which `pdf-lib` cannot open, so only the
- * Personal Medication Record fills today. The `/medscheck` route still
- * exists; only the dashboard tile is hidden.
+ * False until every form can be generated and the filled forms have been
+ * checked against the Ministry's own forms in Adobe Acrobat:
+ * - the Pharmacist's Worksheet still needs its repeating rows built;
+ * - nobody has yet compared the generated forms with the Ministry's.
  *
- * Set to true once the templates are sorted out (see `notes.md`) and the
- * Reader check in the plan's Task 5 has been done.
+ * The `/medscheck` route still exists; only the dashboard tile is hidden.
+ * Set to true once both are done (see `notes.md`).
  */
 export const MEDSCHECK_READY = false

@@ -20,16 +20,16 @@ const TICKED = 1
  * Empty values are omitted by `toDataXml`, so an unanswered field simply
  * stays blank on the form.
  */
+/** The `form1` element of a form's data section, before serialising. */
+export function buildDatasetsNode(form: MedsCheckFormId, data: MedsCheckData): DataNode {
+  if (form === "4975-47e") return buildAcknowledgementNode(data)
+  if (form === "4967-47e") return buildWorksheetNode(data)
+  if (form === "4968-47e") return buildRecordNode(data)
+  return buildNotificationNode(data)
+}
+
 export function buildDatasets(form: MedsCheckFormId, data: MedsCheckData): string {
-  const form1 =
-    form === "4975-47e"
-      ? buildAcknowledgementNode(data)
-      : form === "4967-47e"
-        ? buildWorksheetNode(data)
-        : form === "4968-47e"
-          ? buildRecordNode(data)
-          : buildNotificationNode(data)
-  return toDataXml({ form1 })
+  return toDataXml({ form1: buildDatasetsNode(form, data) })
 }
 
 const findFlag = (flags: MedsCheckFlag[], key: string): MedsCheckFlag | undefined => flags.find((f) => f.key === key)
@@ -190,7 +190,7 @@ export function buildNotificationNode(data: MedsCheckData): DataNode {
       dateOfMedsCheckReview: data.reviewDate,
       // The two statements are a radio-style choice: 1 = no issues, 2 = issues attached.
       medsCheckPro: { inspectiongrp: hasIssues ? "2" : "1" },
-      issues: hasIssues ? { issues: issueText(data.issues) } : undefined,
+      issues: { issues: hasIssues ? issueText(data.issues) : undefined, pharmacistFullName: data.pharmacistName },
     },
   }
 }

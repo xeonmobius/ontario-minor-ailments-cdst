@@ -3,46 +3,31 @@
 import { useState } from "react"
 import { CircleAlert } from "lucide-react"
 import type { MedsCheckData } from "@/types"
-import { buildDatasets } from "@/lib/medscheck/build-datasets"
-import {
-  MEDSCHECK_FORM_IDS,
-  downloadFilledForm,
-  fillTemplate,
-  isLockedFormError,
-  loadTemplate,
-  type MedsCheckFormId,
-} from "@/lib/medscheck/fill"
+import { MEDSCHECK_FORM_IDS, downloadFilledForm, loadTemplate } from "@/lib/medscheck/fill"
+import { fillMinistryForm, WorksheetNotReadyError } from "@/lib/medscheck/generate"
 import { validateMedsCheck } from "@/lib/medscheck/validate"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 
 /** Why the last download attempt produced nothing. */
-type Failure = "locked" | "load"
+type Failure = "not-ready" | "load"
 
 /**
  * Loads all four ministry forms before writing anything, so a failed
  * download never leaves the pharmacist with some forms filled and others not.
- * A template the library cannot open because the Ministry locked it is
- * reported as locked, not as a connection problem.
  */
-async function generateForms(data: MedsCheckData): Promise<void> {
+async function generateForms(data: MedsCheckData): Promise<"not-ready" | "done"> {
   const templates = await Promise.all(MEDSCHECK_FORM_IDS.map(loadTemplate))
+  let notReady = false
   for (const [index, form] of MEDSCHECK_FORM_IDS.entries()) {
     try {
-      const filled = await fillTemplate(templates[index], buildDatasets(form, data))
-      downloadFilledForm(filled, form)
+      downloadFilledForm(await fillMinistryForm(form, templates[index], data), form)
     } catch (error) {
-      if (isLockedFormError(error)) throw new MedscheckLockedFormError(form)
-      throw error
+      if (!(error instanceof WorksheetNotReadyError)) throw error
+      notReady = true
     }
   }
-}
-
-class MedscheckLockedFormError extends Error {
-  constructor(form: MedsCheckFormId) {
-    super(`Ministry form ${form} is encrypted`)
-    this.name = "MedscheckLockedFormError"
-  }
+  return notReady ? "not-ready" : "done"
 }
 
 export function StepGenerate({ data }: { data: MedsCheckData }) {
@@ -56,11 +41,12 @@ export function StepGenerate({ data }: { data: MedsCheckData }) {
     setFailure(null)
     setDone(false)
     try {
-      await generateForms(data)
-      setDone(true)
-    } catch (error) {
+      const result = await generateForms(data)
+      setFailure(result === "not-ready" ? "not-ready" : null)
+      setDone(result === "done")
+    } catch {
       // The error carries no patient data; nothing about it is logged.
-      setFailure(error instanceof MedscheckLockedFormError ? "locked" : "load")
+      setFailure("load")
     } finally {
       setBusy(false)
     }
@@ -79,10 +65,11 @@ export function StepGenerate({ data }: { data: MedsCheckData }) {
       <div role="note" className="flex items-start gap-2 rounded-lg border bg-card px-2.5 py-2 text-sm">
         <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
         <div className="flex flex-col gap-0.5">
-          <span className="font-medium">These forms open only in Adobe Reader or Acrobat</span>
+          <span className="font-medium">The Personal Medication Record opens only in Adobe Reader or Acrobat</span>
           <span className="text-muted-foreground">
-            Mac Preview, phones and most fax portals show only a &quot;requires Adobe Reader&quot; page. Open each form in Reader,
-            check it, sign it, then print or save it from Reader before filing or faxing.
+            The Acknowledgement, Worksheet and Notification open in any PDF viewer. Mac Preview, phones and most fax
+            portals show only a &quot;requires Adobe Reader&quot; page for the Record, so open it in Reader, check it, sign
+            it, then print or save it from Reader before filing or faxing.
           </span>
         </div>
       </div>
@@ -98,13 +85,12 @@ export function StepGenerate({ data }: { data: MedsCheckData }) {
         </section>
       ) : null}
 
-      {failure === "locked" ? (
+      {failure === "not-ready" ? (
         <Alert variant="destructive" role="alert">
           <CircleAlert aria-hidden="true" />
-          <AlertTitle>A ministry form is locked and cannot be filled</AlertTitle>
+          <AlertTitle>The Pharmacist&apos;s Worksheet could not be generated</AlertTitle>
           <AlertDescription>
-            At least one of the Ministry&apos;s forms is encrypted, so the app cannot write to it. Nothing was downloaded.
-            Use the Ministry&apos;s blank forms for this review.
+            The other three forms downloaded, but the Worksheet was not. This feature is not ready for use with a patient.
           </AlertDescription>
         </Alert>
       ) : null}

@@ -1,0 +1,1688 @@
+{
+ "4975-47e": {
+  "name": "Acknowledgement",
+  "ministryFileSha256": "25ba32419b9ccb2607588255cf29deffe627f4a2976a9f8868bd61780a99c692",
+  "fields": [
+   {
+    "path": "page1.Header.TextField1",
+    "kind": "textEdit",
+    "caption": "Text Field",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.lastName",
+    "kind": "textEdit",
+    "caption": "Last Name",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.firstName",
+    "kind": "textEdit",
+    "caption": "First Name",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.address.unitNo",
+    "kind": "textEdit",
+    "caption": "Unit Number",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.address.streetNo",
+    "kind": "textEdit",
+    "caption": "Street Number",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.address.streetName",
+    "kind": "textEdit",
+    "caption": "Street Name",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.address.poBox",
+    "kind": "textEdit",
+    "caption": "PO Box",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.address.city",
+    "kind": "textEdit",
+    "caption": "City/Town",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.address.province",
+    "kind": "textEdit",
+    "caption": "Province",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.address.postalCode",
+    "kind": "textEdit",
+    "caption": "Postal Code",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.address.telephoneNo",
+    "kind": "textEdit",
+    "caption": "Telephone Number",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.address.email",
+    "kind": "textEdit",
+    "caption": "Email Address (if available)",
+    "readOnly": false
+   },
+   {
+    "path": "page1.pharmacyInformation.pharmacyName",
+    "kind": "textEdit",
+    "caption": "Pharmacy Name",
+    "readOnly": false
+   },
+   {
+    "path": "page1.pharmacyInformation.address.unitNo",
+    "kind": "textEdit",
+    "caption": "Unit Number",
+    "readOnly": false
+   },
+   {
+    "path": "page1.pharmacyInformation.address.streetNo",
+    "kind": "textEdit",
+    "caption": "Street Number",
+    "readOnly": false
+   },
+   {
+    "path": "page1.pharmacyInformation.address.streetName",
+    "kind": "textEdit",
+    "caption": "Street Name",
+    "readOnly": false
+   },
+   {
+    "path": "page1.pharmacyInformation.address.poBox",
+    "kind": "textEdit",
+    "caption": "PO Box",
+    "readOnly": false
+   },
+   {
+    "path": "page1.pharmacyInformation.address.city",
+    "kind": "textEdit",
+    "caption": "City/Town",
+    "readOnly": false
+   },
+   {
+    "path": "page1.pharmacyInformation.address.province",
+    "kind": "textEdit",
+    "caption": "Province",
+    "readOnly": false
+   },
+   {
+    "path": "page1.pharmacyInformation.address.postalCode",
+    "kind": "textEdit",
+    "caption": "Postal Code",
+    "readOnly": false
+   },
+   {
+    "path": "page1.pharmacyInformation.address.telephoneNo",
+    "kind": "textEdit",
+    "caption": "Telephone Number",
+    "readOnly": false
+   },
+   {
+    "path": "page1.pharmacyInformation.address.faxNumber",
+    "kind": "textEdit",
+    "caption": "Fax Number",
+    "readOnly": false
+   },
+   {
+    "path": "page1.pharmacyInformation.address.email",
+    "kind": "textEdit",
+    "caption": "Email Address (if available)",
+    "readOnly": false
+   },
+   {
+    "path": "page1.services.service.medsCheckAnnual",
+    "kind": "checkButton",
+    "caption": "MedsCheck Annual",
+    "readOnly": false
+   },
+   {
+    "path": "page1.services.service.medsCheckFollowUp",
+    "kind": "checkButton",
+    "caption": "MedsCheck Follow-up",
+    "readOnly": false
+   },
+   {
+    "path": "page1.services.service.medsCheckDiabetesAnnual",
+    "kind": "checkButton",
+    "caption": "MedsCheck for Diabetes Annual",
+    "readOnly": false
+   },
+   {
+    "path": "page1.services.service.medsCheckDiabetes",
+    "kind": "checkButton",
+    "caption": "Diabetes Education Follow-up",
+    "readOnly": false
+   },
+   {
+    "path": "page1.services.service.medsCheckAtHome",
+    "kind": "checkButton",
+    "caption": "MedsCheck at Home (also includes a medication cabinet clean-up and pharmacist disposal of unused medication from the patient’s home with the patient’s understanding)",
+    "readOnly": false
+   },
+   {
+    "path": "page1.signature.patientsSignature",
+    "kind": "textEdit",
+    "caption": "Patient/ Agent Signature",
+    "readOnly": true
+   },
+   {
+    "path": "page1.signature.Date",
+    "kind": "dateTimeEdit",
+    "caption": "Date (yyyy/mm/dd)",
+    "readOnly": false
+   },
+   {
+    "path": "page1.signature.comments",
+    "kind": "textEdit",
+    "caption": "Comments",
+    "readOnly": false
+   }
+  ]
+ },
+ "4967-47e": {
+  "name": "Worksheet",
+  "ministryFileSha256": "5625dc8632f6640e1b1d032c465f532998b391d133992dedac20b36b11490eb9",
+  "fields": [
+   {
+    "path": "page1.header.TextField1",
+    "kind": "textEdit",
+    "caption": "Text Field",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.medsCheck",
+    "kind": "choiceList",
+    "caption": "MedsCheck Service Provided",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.medsCheckHome.consent.inspectiongrp",
+    "kind": "exclGroup",
+    "caption": "",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.medsCheckHome.consent.inspectiongrp.yes",
+    "kind": "checkButton",
+    "caption": "Yes",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.medsCheckHome.consent.inspectiongrp.no",
+    "kind": "checkButton",
+    "caption": "No",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.medsCheckHome.storageAreas",
+    "kind": "textEdit",
+    "caption": "Medication Storage Areas Reviewed",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.medsCheckHome.observations",
+    "kind": "textEdit",
+    "caption": "Observations",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.medsCheckHome.detailsOfProductsRemoved",
+    "kind": "textEdit",
+    "caption": "Details of Products removed from the home",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.lastName",
+    "kind": "textEdit",
+    "caption": "Last Name",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.firstName",
+    "kind": "textEdit",
+    "caption": "First Name",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.gender",
+    "kind": "textEdit",
+    "caption": "Gender",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.dateOfBirth",
+    "kind": "dateTimeEdit",
+    "caption": "Date of Birth (yyyy/mm/dd)",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.healthCardNumber",
+    "kind": "textEdit",
+    "caption": "Health Card Number",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.telephoneNo",
+    "kind": "textEdit",
+    "caption": "Telephone Number",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.patientAddress.UnitNo",
+    "kind": "textEdit",
+    "caption": "Unit Number",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.patientAddress.StreetNo",
+    "kind": "textEdit",
+    "caption": "Street Number",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.patientAddress.StreetName",
+    "kind": "textEdit",
+    "caption": "Street Name",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.patientAddress.PoBox",
+    "kind": "textEdit",
+    "caption": "PO Box",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.patientAddress.City",
+    "kind": "textEdit",
+    "caption": "City/Town",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.patientAddress.Province",
+    "kind": "textEdit",
+    "caption": "Province",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.patientAddress.PostalCode",
+    "kind": "textEdit",
+    "caption": "Postal Code",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.email",
+    "kind": "textEdit",
+    "caption": "Email Address",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.datePatientSignedAcknowledgementForm",
+    "kind": "dateTimeEdit",
+    "caption": "Date Patient Signed Annual Acknowledgement Form (yyyy/mm/dd)",
+    "readOnly": false
+   },
+   {
+    "path": "page1.caregiverPatientsAgentInfo.lastName",
+    "kind": "textEdit",
+    "caption": "Last Name",
+    "readOnly": false
+   },
+   {
+    "path": "page1.caregiverPatientsAgentInfo.firstName",
+    "kind": "textEdit",
+    "caption": "First Name",
+    "readOnly": false
+   },
+   {
+    "path": "page1.caregiverPatientsAgentInfo.telephoneNo",
+    "kind": "textEdit",
+    "caption": "Telephone Number",
+    "readOnly": false
+   },
+   {
+    "path": "page1.caregiverPatientsAgentInfo.email",
+    "kind": "textEdit",
+    "caption": "Email Address",
+    "readOnly": false
+   },
+   {
+    "path": "page1.caregiverPatientsAgentInfo.notes",
+    "kind": "textEdit",
+    "caption": "Notes",
+    "readOnly": false
+   },
+   {
+    "path": "page1.primaryCareProvider.lastName",
+    "kind": "textEdit",
+    "caption": "Last Name",
+    "readOnly": false
+   },
+   {
+    "path": "page1.primaryCareProvider.firstName",
+    "kind": "textEdit",
+    "caption": "First Name",
+    "readOnly": false
+   },
+   {
+    "path": "page1.primaryCareProvider.designation",
+    "kind": "textEdit",
+    "caption": "Designation",
+    "readOnly": false
+   },
+   {
+    "path": "page1.primaryCareProvider.telephoneNo",
+    "kind": "textEdit",
+    "caption": "Telephone Number",
+    "readOnly": false
+   },
+   {
+    "path": "page1.primaryCareProvider.faxNumber",
+    "kind": "textEdit",
+    "caption": "Fax Number",
+    "readOnly": false
+   },
+   {
+    "path": "page1.primaryCareProvider.email",
+    "kind": "textEdit",
+    "caption": "Email Address",
+    "readOnly": false
+   },
+   {
+    "path": "page1.knownAllergiesAndIntolerances.noContactWithSpecificPractitioner",
+    "kind": "checkButton",
+    "caption": "Select if there are no known allergies or intolerances",
+    "readOnly": false
+   },
+   {
+    "path": "page1.knownAllergiesAndIntolerances.allergies",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": false
+   },
+   {
+    "path": "page1.interview.pharmacy.pharmacy",
+    "kind": "checkButton",
+    "caption": "Pharmacy",
+    "readOnly": false
+   },
+   {
+    "path": "page1.interview.pharmacy.pharmacyName",
+    "kind": "textEdit",
+    "caption": "Pharmacy Name",
+    "readOnly": true
+   },
+   {
+    "path": "page1.interview.pharmacy.unitNo",
+    "kind": "textEdit",
+    "caption": "Unit Number",
+    "readOnly": true
+   },
+   {
+    "path": "page1.interview.pharmacy.streetNo",
+    "kind": "textEdit",
+    "caption": "Street Number",
+    "readOnly": true
+   },
+   {
+    "path": "page1.interview.pharmacy.streetName",
+    "kind": "textEdit",
+    "caption": "Street Name",
+    "readOnly": true
+   },
+   {
+    "path": "page1.interview.pharmacy.poBox",
+    "kind": "textEdit",
+    "caption": "PO Box",
+    "readOnly": true
+   },
+   {
+    "path": "page1.interview.pharmacy.city",
+    "kind": "textEdit",
+    "caption": "City/Town",
+    "readOnly": true
+   },
+   {
+    "path": "page1.interview.pharmacy.province",
+    "kind": "textEdit",
+    "caption": "Province",
+    "readOnly": true
+   },
+   {
+    "path": "page1.interview.pharmacy.postalCode",
+    "kind": "textEdit",
+    "caption": "Postal Code",
+    "readOnly": true
+   },
+   {
+    "path": "page1.interview.patientHome.patient",
+    "kind": "checkButton",
+    "caption": "Patient's Home",
+    "readOnly": false
+   },
+   {
+    "path": "page1.interview.patientHome.unitNo",
+    "kind": "textEdit",
+    "caption": "Unit Number",
+    "readOnly": true
+   },
+   {
+    "path": "page1.interview.patientHome.streetNo",
+    "kind": "textEdit",
+    "caption": "Street Number",
+    "readOnly": true
+   },
+   {
+    "path": "page1.interview.patientHome.streetName",
+    "kind": "textEdit",
+    "caption": "Street Name",
+    "readOnly": true
+   },
+   {
+    "path": "page1.interview.patientHome.poBox",
+    "kind": "textEdit",
+    "caption": "PO Box",
+    "readOnly": true
+   },
+   {
+    "path": "page1.interview.patientHome.city",
+    "kind": "textEdit",
+    "caption": "City/Town",
+    "readOnly": true
+   },
+   {
+    "path": "page1.interview.patientHome.province",
+    "kind": "textEdit",
+    "caption": "Province",
+    "readOnly": true
+   },
+   {
+    "path": "page1.interview.patientHome.postalCode",
+    "kind": "textEdit",
+    "caption": "Postal Code",
+    "readOnly": true
+   },
+   {
+    "path": "page1.lifeStyleInformation.tobacco.tobacco",
+    "kind": "checkButton",
+    "caption": "Tobacco",
+    "readOnly": false
+   },
+   {
+    "path": "page1.lifeStyleInformation.tobacco.inspectiongrp",
+    "kind": "exclGroup",
+    "caption": "",
+    "readOnly": false
+   },
+   {
+    "path": "page1.lifeStyleInformation.tobacco.inspectiongrp.yes",
+    "kind": "checkButton",
+    "caption": "Yes",
+    "readOnly": false
+   },
+   {
+    "path": "page1.lifeStyleInformation.tobacco.inspectiongrp.no",
+    "kind": "checkButton",
+    "caption": "No",
+    "readOnly": false
+   },
+   {
+    "path": "page1.lifeStyleInformation.tobacco.cigarettesPerDay",
+    "kind": "textEdit",
+    "caption": "cig/day",
+    "readOnly": true
+   },
+   {
+    "path": "page1.lifeStyleInformation.cessation.smoking",
+    "kind": "checkButton",
+    "caption": "Smoking Cessation status",
+    "readOnly": false
+   },
+   {
+    "path": "page1.lifeStyleInformation.cessation.status",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page1.lifeStyleInformation.recreational.recreationalDrugUse",
+    "kind": "checkButton",
+    "caption": "Recreational Drug Use",
+    "readOnly": false
+   },
+   {
+    "path": "page1.lifeStyleInformation.recreational.inspectiongrp",
+    "kind": "exclGroup",
+    "caption": "",
+    "readOnly": false
+   },
+   {
+    "path": "page1.lifeStyleInformation.recreational.inspectiongrp.yes",
+    "kind": "checkButton",
+    "caption": "Yes",
+    "readOnly": false
+   },
+   {
+    "path": "page1.lifeStyleInformation.recreational.inspectiongrp.no",
+    "kind": "checkButton",
+    "caption": "No",
+    "readOnly": false
+   },
+   {
+    "path": "page1.lifeStyleInformation.recreational.frequency",
+    "kind": "textEdit",
+    "caption": "Frequency",
+    "readOnly": true
+   },
+   {
+    "path": "page1.lifeStyleInformation.alcohol.alcoholUse",
+    "kind": "checkButton",
+    "caption": "Alcohol Use",
+    "readOnly": false
+   },
+   {
+    "path": "page1.lifeStyleInformation.alcohol.inspectiongrp",
+    "kind": "exclGroup",
+    "caption": "",
+    "readOnly": false
+   },
+   {
+    "path": "page1.lifeStyleInformation.alcohol.inspectiongrp.yes",
+    "kind": "checkButton",
+    "caption": "Yes",
+    "readOnly": false
+   },
+   {
+    "path": "page1.lifeStyleInformation.alcohol.inspectiongrp.no",
+    "kind": "checkButton",
+    "caption": "No",
+    "readOnly": false
+   },
+   {
+    "path": "page1.lifeStyleInformation.alcohol.frequency",
+    "kind": "textEdit",
+    "caption": "Frequency",
+    "readOnly": true
+   },
+   {
+    "path": "page1.lifeStyleInformation.exerciseRegimen.exercise",
+    "kind": "checkButton",
+    "caption": "Exercise Regimen",
+    "readOnly": false
+   },
+   {
+    "path": "page1.lifeStyleInformation.exerciseRegimen.regimen",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page1.lifeStyleInformation.other.other",
+    "kind": "checkButton",
+    "caption": "Other (Specify)",
+    "readOnly": false
+   },
+   {
+    "path": "page1.lifeStyleInformation.other.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page1.comorbidities.comorbidities",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": false
+   },
+   {
+    "path": "page1.clinicalNeedForService.sourceOfService.comorbidities",
+    "kind": "textEdit",
+    "caption": "Why are you [the pharmacist] conducting this MedsCheck service?",
+    "readOnly": false
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.chronic.threeOrMoreChronicMeds",
+    "kind": "checkButton",
+    "caption": "3 or more chronic medications",
+    "readOnly": false
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.chronic.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.multipleAcute.multipleAcuteConditions",
+    "kind": "checkButton",
+    "caption": "Multiple acute conditions and/or one or more chronic diseases",
+    "readOnly": false
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.multipleAcute.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.medicationRegimen.medicationRegimenPrescriptionMeds",
+    "kind": "checkButton",
+    "caption": "Medication regimen that includes one or more non prescription medications",
+    "readOnly": false
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.medicationRegimen.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.naturalHealthRegimen.medicationRegimenNaturalHealthProducts",
+    "kind": "checkButton",
+    "caption": "Medication regimen that includes one or more natural health products",
+    "readOnly": false
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.naturalHealthRegimen.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.unaddressedSymptoms.unaddressedSymptoms",
+    "kind": "checkButton",
+    "caption": "Symptoms that seem unaddressed by current pharmacotherapy",
+    "readOnly": false
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.unaddressedSymptoms.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.potentialDrugProblem.potentialDrugTherapyProblem",
+    "kind": "checkButton",
+    "caption": "Potential drug therapy problem that may be prevented",
+    "readOnly": false
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.potentialDrugProblem.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.multiplePrescribers.multiplePrescribers",
+    "kind": "checkButton",
+    "caption": "Multiple prescribers",
+    "readOnly": false
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.multiplePrescribers.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.issues.issuesRelatingToEarlyRefills",
+    "kind": "checkButton",
+    "caption": "Issues relating to early +/or late refills",
+    "readOnly": false
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.issues.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.nonAdherence.nonAdherence",
+    "kind": "checkButton",
+    "caption": "Non-adherence",
+    "readOnly": false
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.nonAdherence.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.confused.patientSeemsConfused",
+    "kind": "checkButton",
+    "caption": "Patient seems confused about medication regimen",
+    "readOnly": false
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.confused.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.labMonitoring.medicationsRoutineLaboratoryMonitoring",
+    "kind": "checkButton",
+    "caption": "Medication(s) that require routine laboratory monitoring",
+    "readOnly": false
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.labMonitoring.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.abnormalResults.adnormalLabResults",
+    "kind": "checkButton",
+    "caption": "Abnormal lab results (blood work, creatinine clearance, etc)",
+    "readOnly": false
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.abnormalResults.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.plannedAdmission.plannedAdmissionToAHospital",
+    "kind": "checkButton",
+    "caption": "Planned admission to a hospital or other health institution (i.e. – long-term care facility)",
+    "readOnly": false
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.plannedAdmission.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.discharge.dischargeFromHospitalToCommunity",
+    "kind": "checkButton",
+    "caption": "Discharge/transition from hospital to community or other healthcare institution (i.e. – long-term care facility)",
+    "readOnly": false
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.discharge.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.initiating.initiatingCompliancePackaging",
+    "kind": "checkButton",
+    "caption": "Initiating compliance packaging",
+    "readOnly": false
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.initiating.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.unstableRenal.unstableRenalFunction",
+    "kind": "checkButton",
+    "caption": "Known or suspected poor or unstable renal function",
+    "readOnly": false
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.unstableRenal.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.unstableLiver.unstableLiverFunction",
+    "kind": "checkButton",
+    "caption": "Known or suspected poor or unstable liver function",
+    "readOnly": false
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.unstableLiver.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.other.other",
+    "kind": "checkButton",
+    "caption": "Other (Specify)",
+    "readOnly": false
+   },
+   {
+    "path": "page1.clinicalNeedForService.patientCharacteristics.other.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page2.sourcesConsulted.sourcesConsulted",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": false
+   },
+   {
+    "path": "page2.sourcesConsulted.pharmacyProfil.threeOrMoreChronicMeds",
+    "kind": "checkButton",
+    "caption": "Pharmacy Profile",
+    "readOnly": false
+   },
+   {
+    "path": "page2.sourcesConsulted.pharmacyProfil.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page2.sourcesConsulted.physician.threeOrMoreChronicMeds",
+    "kind": "checkButton",
+    "caption": "Physician / Nurse Practitioner",
+    "readOnly": false
+   },
+   {
+    "path": "page2.sourcesConsulted.physician.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page2.sourcesConsulted.patient.threeOrMoreChronicMeds",
+    "kind": "checkButton",
+    "caption": "Patient",
+    "readOnly": false
+   },
+   {
+    "path": "page2.sourcesConsulted.patient.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page2.sourcesConsulted.caregiver.threeOrMoreChronicMeds",
+    "kind": "checkButton",
+    "caption": "Caregiver / Agent",
+    "readOnly": false
+   },
+   {
+    "path": "page2.sourcesConsulted.caregiver.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page2.sourcesConsulted.anotherPharmacy.threeOrMoreChronicMeds",
+    "kind": "checkButton",
+    "caption": "Another Pharmacy",
+    "readOnly": false
+   },
+   {
+    "path": "page2.sourcesConsulted.anotherPharmacy.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page2.sourcesConsulted.medicationPackages.threeOrMoreChronicMeds",
+    "kind": "checkButton",
+    "caption": "Medication Packages",
+    "readOnly": false
+   },
+   {
+    "path": "page2.sourcesConsulted.medicationPackages.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page2.sourcesConsulted.lab.threeOrMoreChronicMeds",
+    "kind": "checkButton",
+    "caption": "Laboratory / Test Values",
+    "readOnly": false
+   },
+   {
+    "path": "page2.sourcesConsulted.lab.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page2.sourcesConsulted.electronic.threeOrMoreChronicMeds",
+    "kind": "checkButton",
+    "caption": "Electronic Health Record",
+    "readOnly": false
+   },
+   {
+    "path": "page2.sourcesConsulted.electronic.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page2.sourcesConsulted.hospital.threeOrMoreChronicMeds",
+    "kind": "checkButton",
+    "caption": "Hospital / Other Facility",
+    "readOnly": false
+   },
+   {
+    "path": "page2.sourcesConsulted.hospital.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page2.sourcesConsulted.other.other",
+    "kind": "checkButton",
+    "caption": "Other (Specify)",
+    "readOnly": false
+   },
+   {
+    "path": "page2.sourcesConsulted.other.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page2.currentMedication.medication.heading",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page2.currentMedication.medication.nameOfProduct",
+    "kind": "textEdit",
+    "caption": "Name of Drug/Product (generic/brand)",
+    "readOnly": false
+   },
+   {
+    "path": "page2.currentMedication.medication.strengthOfProduct",
+    "kind": "textEdit",
+    "caption": "Strength of Drug/Product",
+    "readOnly": false
+   },
+   {
+    "path": "page2.currentMedication.medication.dosageForm",
+    "kind": "textEdit",
+    "caption": "Dosage Form",
+    "readOnly": false
+   },
+   {
+    "path": "page2.currentMedication.medication.directionsForUse",
+    "kind": "textEdit",
+    "caption": "Directions for Use",
+    "readOnly": false
+   },
+   {
+    "path": "page2.currentMedication.medication.indication",
+    "kind": "textEdit",
+    "caption": "Indication",
+    "readOnly": false
+   },
+   {
+    "path": "page2.currentMedication.medication.adherenceIssue.yes",
+    "kind": "checkButton",
+    "caption": "Yes",
+    "readOnly": false
+   },
+   {
+    "path": "page2.currentMedication.medication.adherenceIssue.no",
+    "kind": "checkButton",
+    "caption": "No",
+    "readOnly": false
+   },
+   {
+    "path": "page2.currentMedication.medication.rX",
+    "kind": "textEdit",
+    "caption": "Rx? OTC? NHP?",
+    "readOnly": false
+   },
+   {
+    "path": "page2.currentMedication.medication.patientsComments",
+    "kind": "textEdit",
+    "caption": "Patient Comments (ie/ how they actually take it, side effects, etc.)",
+    "readOnly": false
+   },
+   {
+    "path": "page2.currentMedication.medication.pharmacistNotes",
+    "kind": "textEdit",
+    "caption": "Pharmacist Notes (ie/ disposition of drug therapy problem, recommendations, etc.)",
+    "readOnly": false
+   },
+   {
+    "path": "page2.currentMedication.medication.commentsForMedsCheck",
+    "kind": "textEdit",
+    "caption": "Comments for MedsCheck Record",
+    "readOnly": false
+   },
+   {
+    "path": "page2.clinicallyRelevantMedications.medication.heading",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page2.clinicallyRelevantMedications.medication.nameOfProduct",
+    "kind": "textEdit",
+    "caption": "Name of Drug/Product, Strength, Dosage Form, Directions for use on Previous Record",
+    "readOnly": false
+   },
+   {
+    "path": "page2.clinicallyRelevantMedications.medication.notes",
+    "kind": "textEdit",
+    "caption": "Notes (if applicable)",
+    "readOnly": false
+   },
+   {
+    "path": "page2.therapeuticIssuesNotAddressed.therapeuticIssue.heading",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page2.therapeuticIssuesNotAddressed.therapeuticIssue.symptomOrConditionNotAddressed",
+    "kind": "choiceList",
+    "caption": "",
+    "readOnly": false
+   },
+   {
+    "path": "page2.therapeuticIssuesNotAddressed.therapeuticIssue.specify",
+    "kind": "textEdit",
+    "caption": "Outline Symptom or Condition not Addressed",
+    "readOnly": false
+   },
+   {
+    "path": "page2.therapeuticIssuesNotAddressed.therapeuticIssue.suggestedTherapy",
+    "kind": "textEdit",
+    "caption": "Suggested Therapy",
+    "readOnly": false
+   },
+   {
+    "path": "page2.therapeuticIssuesNotAddressed.therapeuticIssue.actionTaken",
+    "kind": "textEdit",
+    "caption": "Action Taken",
+    "readOnly": false
+   },
+   {
+    "path": "page2.therapeuticIssuesNotAddressed.notes",
+    "kind": "textEdit",
+    "caption": "Notes",
+    "readOnly": false
+   },
+   {
+    "path": "page3.checklistOfCompleteness.rXMeds.rXMedications",
+    "kind": "checkButton",
+    "caption": "Asked about Rx medications from other individuals, MD samples, pharmacies and care providers",
+    "readOnly": false
+   },
+   {
+    "path": "page3.checklistOfCompleteness.rXMeds.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page3.checklistOfCompleteness.MedList.listOfMeds",
+    "kind": "checkButton",
+    "caption": "List of meds removed from home if applicable",
+    "readOnly": false
+   },
+   {
+    "path": "page3.checklistOfCompleteness.MedList.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page3.checklistOfCompleteness.OTC.OTCProducts",
+    "kind": "checkButton",
+    "caption": "Asked about OTC products purchased or obtained from another individual (including specifically ASA)",
+    "readOnly": false
+   },
+   {
+    "path": "page3.checklistOfCompleteness.OTC.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page3.checklistOfCompleteness.herbal.herbalOrNaturalHealthProducts",
+    "kind": "checkButton",
+    "caption": "Asked about herbal or natural health products purchased or obtained from another individual",
+    "readOnly": false
+   },
+   {
+    "path": "page3.checklistOfCompleteness.herbal.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page3.checklistOfCompleteness.prompted.specificDosage",
+    "kind": "checkButton",
+    "caption": "Prompted for specific dosage forms which are often forgotten (ie/ inhalers, topicals, eye drops, nasal sprays, patches, injectables, etc.)",
+    "readOnly": false
+   },
+   {
+    "path": "page3.checklistOfCompleteness.prompted.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page3.checklistOfCompleteness.anti.antibiotics",
+    "kind": "checkButton",
+    "caption": "Asked about anti-infectives used in the last 3 months.",
+    "readOnly": false
+   },
+   {
+    "path": "page3.checklistOfCompleteness.anti.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page3.checklistOfCompleteness.ref.referencesAttachedNotes",
+    "kind": "checkButton",
+    "caption": "Referenced attached notes, results, references as appropriate",
+    "readOnly": false
+   },
+   {
+    "path": "page3.checklistOfCompleteness.ref.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page3.checklistOfCompleteness.circle.circleOfCare",
+    "kind": "checkButton",
+    "caption": "Discussed circle of care, sharing information with other providers and the patient’s responsibility for providing accurate information",
+    "readOnly": false
+   },
+   {
+    "path": "page3.checklistOfCompleteness.circle.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page3.checklistOfCompleteness.anticipated.anticipatedDateOfCompletion",
+    "kind": "checkButton",
+    "caption": "Discussed anticipated date of completion of patient’s MedsCheck Personal Medication Record (if not available at the time of the MedsCheck)",
+    "readOnly": false
+   },
+   {
+    "path": "page3.checklistOfCompleteness.anticipated.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page3.checklistOfCompleteness.relevant.clinicallyRelevantInformation",
+    "kind": "checkButton",
+    "caption": "Ensure clinically relevant information is documented and readily retrievable for continuity of care and for audit purposes",
+    "readOnly": false
+   },
+   {
+    "path": "page3.checklistOfCompleteness.relevant.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page3.checklistOfCompleteness.other.other",
+    "kind": "checkButton",
+    "caption": "Other (Specify)",
+    "readOnly": false
+   },
+   {
+    "path": "page3.checklistOfCompleteness.other.specify",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page3.planForFollowUp.communicate.healthCareProvidersToCommunicate",
+    "kind": "checkButton",
+    "caption": "Healthcare providers with whom to communicate",
+    "readOnly": false
+   },
+   {
+    "path": "page3.planForFollowUp.communicate.healthCareProvider1.heading",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": true
+   },
+   {
+    "path": "page3.planForFollowUp.communicate.healthCareProvider1.lastName",
+    "kind": "textEdit",
+    "caption": "Last Name",
+    "readOnly": true
+   },
+   {
+    "path": "page3.planForFollowUp.communicate.healthCareProvider1.firstName",
+    "kind": "textEdit",
+    "caption": "First Name",
+    "readOnly": true
+   },
+   {
+    "path": "page3.planForFollowUp.communicate.healthCareProvider1.specialty",
+    "kind": "textEdit",
+    "caption": "Health Related Specialty",
+    "readOnly": true
+   },
+   {
+    "path": "page3.summaryAndGoals.summaryOfTodaysDiscussion",
+    "kind": "textEdit",
+    "caption": "Summary of today's discussion",
+    "readOnly": false
+   },
+   {
+    "path": "page3.summaryAndGoals.patientGoals",
+    "kind": "textEdit",
+    "caption": "Patient Goals",
+    "readOnly": false
+   },
+   {
+    "path": "page3.summaryAndGoals.whatIWillDo",
+    "kind": "textEdit",
+    "caption": "What I will Do to Get There",
+    "readOnly": false
+   },
+   {
+    "path": "page3.summaryAndGoals.listOfResources",
+    "kind": "textEdit",
+    "caption": "List of resources and contacts provided",
+    "readOnly": false
+   },
+   {
+    "path": "page3.summaryAndGoals.otherFollowUp",
+    "kind": "textEdit",
+    "caption": "Other Follow-up Planning and referrals",
+    "readOnly": false
+   },
+   {
+    "path": "page3.preparedBy.pharmacistFullName",
+    "kind": "textEdit",
+    "caption": "Pharmacist Full Name (Last Name, First Name)",
+    "readOnly": false
+   },
+   {
+    "path": "page3.preparedBy.ocpNumber",
+    "kind": "textEdit",
+    "caption": "OCP Number",
+    "readOnly": false
+   },
+   {
+    "path": "page3.preparedBy.dateOfMedsCheckReview",
+    "kind": "dateTimeEdit",
+    "caption": "Date of MedsCheck Review (MedsCheck is billed on the day of the consultation) (yyyy/mm/dd)",
+    "readOnly": false
+   },
+   {
+    "path": "page3.preparedBy.appointmentTimeOfMedsCheckReview",
+    "kind": "textEdit",
+    "caption": "Appointment Time of MedsCheck Review",
+    "readOnly": false
+   },
+   {
+    "path": "page3.preparedBy.dateMedsCheckDocumentationComplete",
+    "kind": "dateTimeEdit",
+    "caption": "Date MedsCheck Documentation Completed (yyyy/mm/dd)",
+    "readOnly": false
+   }
+  ]
+ },
+ "4968-47e": {
+  "name": "Record",
+  "ministryFileSha256": "0d7e31e6cdad7f5d322c52cec7207c3e00688e3214b7de0c50f9482bfc9d7b72",
+  "fields": [
+   {
+    "path": "page1.header.TextField1",
+    "kind": "textEdit",
+    "caption": "Text Field",
+    "readOnly": false
+   },
+   {
+    "path": "page1.medsCheck",
+    "kind": "choiceList",
+    "caption": "MedsCheck Service Provided",
+    "readOnly": false
+   },
+   {
+    "path": "page1.location",
+    "kind": "textEdit",
+    "caption": "Location (Pharmacy / Patient’s Home)",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.lastName",
+    "kind": "textEdit",
+    "caption": "Patient Last Name",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.firstName",
+    "kind": "textEdit",
+    "caption": "Patient First Name",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.dateOfBirth",
+    "kind": "dateTimeEdit",
+    "caption": "Date of Birth (yyyy/mm/dd)",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.address.UnitNo",
+    "kind": "textEdit",
+    "caption": "Unit Number",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.address.StreetNo",
+    "kind": "textEdit",
+    "caption": "Street Number",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.address.StreetName",
+    "kind": "textEdit",
+    "caption": "Street Name",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.address.PoBox",
+    "kind": "textEdit",
+    "caption": "PO Box",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.address.City",
+    "kind": "textEdit",
+    "caption": "City/Town",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.address.Province",
+    "kind": "textEdit",
+    "caption": "Province",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.address.PostalCode",
+    "kind": "textEdit",
+    "caption": "Postal Code",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.telephoneNo",
+    "kind": "textEdit",
+    "caption": "Telephone Number",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.dateOfInterview",
+    "kind": "dateTimeEdit",
+    "caption": "Date of Interview (yyyy/mm/dd)",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.email",
+    "kind": "textEdit",
+    "caption": "Email Address",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.sourcesCaregiverOrContactName.lastName",
+    "kind": "textEdit",
+    "caption": "Last Name",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.sourcesCaregiverOrContactName.firstName",
+    "kind": "textEdit",
+    "caption": "First Name",
+    "readOnly": false
+   },
+   {
+    "path": "page1.patientInformation.sourcesCaregiverOrContactName.telephoneNo",
+    "kind": "textEdit",
+    "caption": "Telephone Number",
+    "readOnly": false
+   },
+   {
+    "path": "page1.primaryCareProvider.lastName",
+    "kind": "textEdit",
+    "caption": "Last Name",
+    "readOnly": false
+   },
+   {
+    "path": "page1.primaryCareProvider.firstName",
+    "kind": "textEdit",
+    "caption": "First Name",
+    "readOnly": false
+   },
+   {
+    "path": "page1.primaryCareProvider.telephoneNo",
+    "kind": "textEdit",
+    "caption": "Telephone Number",
+    "readOnly": false
+   },
+   {
+    "path": "page1.primaryCareProvider.faxNumber",
+    "kind": "textEdit",
+    "caption": "Fax Number",
+    "readOnly": false
+   },
+   {
+    "path": "page1.knownAllergiesAndIntolerances.allergies",
+    "kind": "textEdit",
+    "caption": "Known Allergies and/or Intolerances",
+    "readOnly": false
+   },
+   {
+    "path": "page1.knownAllergiesAndIntolerances.patientNotTakingNonPrescriptionProducts",
+    "kind": "checkButton",
+    "caption": "Select only if patient is not taking any non-prescription products (ie/ vitamins, natural health products, over-the-counter)",
+    "readOnly": false
+   },
+   {
+    "path": "page1.Table1.Row1.Cell1",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": false
+   },
+   {
+    "path": "page1.Table1.Row1.Cell2",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": false
+   },
+   {
+    "path": "page1.Table1.Row1.Cell3",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": false
+   },
+   {
+    "path": "page1.Table1.Row1.Cell4",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": false
+   },
+   {
+    "path": "page1.Table1.Row2.Cell1",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": false
+   },
+   {
+    "path": "page1.Table1.Row2.Cell2",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": false
+   },
+   {
+    "path": "page1.Table1.Row2.Cell3",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": false
+   },
+   {
+    "path": "page1.Table1.Row2.Cell4",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": false
+   },
+   {
+    "path": "page1.Table1.Row3.Cell1",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": false
+   },
+   {
+    "path": "page1.Table1.Row3.Cell2",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": false
+   },
+   {
+    "path": "page1.Table1.Row3.Cell3",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": false
+   },
+   {
+    "path": "page1.Table1.Row3.Cell4",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": false
+   },
+   {
+    "path": "page1.Table1.Row8.Cell1",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": false
+   },
+   {
+    "path": "page1.Table1.Row8.Cell2",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": false
+   },
+   {
+    "path": "page1.Table1.Row8.Cell3",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": false
+   },
+   {
+    "path": "page1.Table1.Row8.Cell4",
+    "kind": "textEdit",
+    "caption": "",
+    "readOnly": false
+   }
+  ]
+ },
+ "4976-47e": {
+  "name": "Notification",
+  "ministryFileSha256": "2cf6ae9517efa0311905d740e90b35fb7935d0d8178d892fee3675812a11ef35",
+  "fields": [
+   {
+    "path": "page1.Header.TextField1",
+    "kind": "textEdit",
+    "caption": "Text Field",
+    "readOnly": false
+   },
+   {
+    "path": "page1.address.to",
+    "kind": "textEdit",
+    "caption": "To",
+    "readOnly": false
+   },
+   {
+    "path": "page1.address.faxNumber",
+    "kind": "textEdit",
+    "caption": "Fax Number",
+    "readOnly": false
+   },
+   {
+    "path": "page1.address.telephoneNo",
+    "kind": "textEdit",
+    "caption": "Telephone Number",
+    "readOnly": false
+   },
+   {
+    "path": "page1.address.pages",
+    "kind": "textEdit",
+    "caption": "Pages",
+    "readOnly": false
+   },
+   {
+    "path": "page1.address.email",
+    "kind": "textEdit",
+    "caption": "Email Address",
+    "readOnly": false
+   },
+   {
+    "path": "page1.address.dateOfMedsCheckReview",
+    "kind": "dateTimeEdit",
+    "caption": "Date (yyyy/mm/dd)",
+    "readOnly": false
+   },
+   {
+    "path": "page1.address.patientsName",
+    "kind": "textEdit",
+    "caption": "Patient's Name",
+    "readOnly": false
+   },
+   {
+    "path": "page1.address.patientsAddress",
+    "kind": "textEdit",
+    "caption": "Patient's Address",
+    "readOnly": false
+   },
+   {
+    "path": "page1.address.patientTelephoneNo",
+    "kind": "textEdit",
+    "caption": "Telephone Number",
+    "readOnly": false
+   },
+   {
+    "path": "page1.dateOfMedsCheckReview",
+    "kind": "dateTimeEdit",
+    "caption": "Date (yyyy/mm/dd)",
+    "readOnly": false
+   },
+   {
+    "path": "page1.medsCheckPro.inspectiongrp",
+    "kind": "exclGroup",
+    "caption": "",
+    "readOnly": false
+   },
+   {
+    "path": "page1.issues.issues",
+    "kind": "textEdit",
+    "caption": "Issues",
+    "readOnly": false
+   },
+   {
+    "path": "page1.issues.pharmacistFullName",
+    "kind": "textEdit",
+    "caption": "Pharmacist Name",
+    "readOnly": false
+   }
+  ]
+ }
+}
