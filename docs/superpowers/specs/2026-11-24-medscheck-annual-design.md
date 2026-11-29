@@ -191,7 +191,7 @@ All sections come from the Worksheet. Each is shown with its ministry wording.
 - **Therapeutic issues:** optional repeating rows (issue type from the ministry's list, condition not addressed, suggested therapy, action taken).
 - **No therapeutic issues identified:** one toggle. When on, the issues section is hidden and the Notification form is set to "no follow-up issues have been identified". When off and issues exist, the Notification is set to "follow-up issues have been identified" and lists them.
 - **Checklist for completeness:** eleven checkboxes, starting unticked.
-- **Follow-up:** a checkbox for communicating with other providers, and optional provider rows (name, specialty). The primary care provider from step 1 is always written to the follow-up section.
+- **Follow-up:** a checkbox for communicating with other providers, and optional provider rows (name, specialty). A provider row is written only when the pharmacist adds one. The primary care provider from step 1 is not written here, because this section means follow-up communication planned beyond the notification.
 - **Summary and goals:** four free-text boxes.
 
 Free-text boxes that belong to a "no" answer are left out of the output when the answer is "no".
