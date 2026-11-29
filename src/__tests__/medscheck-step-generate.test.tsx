@@ -47,6 +47,19 @@ describe("StepGenerate", () => {
     expect(downloadFilledForm).not.toHaveBeenCalled()
   })
 
+  it("says a form is locked, rather than blaming the connection, when a template is encrypted", async () => {
+    // The real Acknowledgement is encrypted; load it so the test uses the library's real error.
+    const locked = readFileSync("public/medscheck/4975-47e.pdf")
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({ ok: true, arrayBuffer: async () => new Uint8Array(locked).buffer }),
+    )
+    render(<StepGenerate data={everythingFilledMedsCheckData()} />)
+    await userEvent.click(screen.getByRole("button", { name: "Download forms" }))
+    expect(await screen.findByRole("alert")).toHaveTextContent("locked")
+    expect(downloadFilledForm).not.toHaveBeenCalled()
+  })
+
   it("downloads all four forms in ministry order once every template has loaded", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, arrayBuffer: async () => new Uint8Array(templateBytes()).buffer }))
     render(<StepGenerate data={everythingFilledMedsCheckData()} />)

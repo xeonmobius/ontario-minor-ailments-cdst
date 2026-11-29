@@ -1,4 +1,4 @@
-import { PDFArray, PDFDocument, PDFName, PDFRawStream } from "pdf-lib"
+import { EncryptedPDFError, PDFArray, PDFDocument, PDFName, PDFRawStream } from "pdf-lib"
 
 /**
  * The four Ontario ministry MedsCheck forms (2022/11 editions). Each is a
@@ -64,6 +64,17 @@ export async function fillTemplate(template: Uint8Array, dataXml: string): Promi
   const stream = pdf.context.register(PDFRawStream.of(pdf.context.obj({ Length: bytes.length }), bytes))
   xfa.set(index + 1, stream)
   return pdf.save()
+}
+
+/**
+ * True when a template could not be opened because the Ministry encrypted
+ * it. Depending on which copy of pdf-lib resolves, the library raises its
+ * EncryptedPDFError or a plain Error carrying the same message, so both are
+ * recognised.
+ */
+export function isLockedFormError(error: unknown): boolean {
+  if (error instanceof EncryptedPDFError) return true
+  return error instanceof Error && /`PDFDocument\.load` is encrypted/.test(error.message)
 }
 
 /** Triggers a browser download of a filled form. */

@@ -2,6 +2,7 @@ import { AilmentGrid } from "@/components/ailment-grid"
 import { MedsCheckEntry } from "@/components/medscheck-entry"
 import { VaccinationEntry } from "@/components/vaccination-entry"
 import { AppShell } from "@/components/app-shell"
+import { MEDSCHECK_READY } from "@/lib/medscheck/feature-flag"
 import { loadPharmacyContext } from "@/lib/pharmacy-context"
 
 export default async function Home() {
@@ -25,9 +26,11 @@ export default async function Home() {
       <div className="mt-8">
         <VaccinationEntry />
       </div>
-      <div className="mt-8">
-        <MedsCheckEntry />
-      </div>
+      {MEDSCHECK_READY ? (
+        <div className="mt-8">
+          <MedsCheckEntry />
+        </div>
+      ) : null}
     </AppShell>
   )
 }

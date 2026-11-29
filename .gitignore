@@ -41,3 +41,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 opencode.json
+
+# Filled MedsCheck forms with fake data, for the Adobe Reader check
+.medscheck-fixture/

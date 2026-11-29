@@ -6,6 +6,7 @@ import {
   fillTemplate,
   readTemplatePacket,
   loadTemplate,
+  isLockedFormError,
   MedscheckTemplateError,
 } from "@/lib/medscheck/fill"
 
@@ -33,5 +34,12 @@ describe("loadTemplate", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 404 }))
     await expect(loadTemplate("4968-47e")).rejects.toBeInstanceOf(MedscheckTemplateError)
     vi.unstubAllGlobals()
+  })
+
+  it("treats a plain error with the library's encryption message as a locked form", () => {
+    expect(isLockedFormError(new Error("Input document to `PDFDocument.load` is encrypted."))).toBe(true)
+    expect(isLockedFormError(new Error("Input document to `PDFDocument.load` is encrypted"))).toBe(true)
+    expect(isLockedFormError(new Error("Unexpected end of file"))).toBe(false)
+    expect(isLockedFormError("encrypted")).toBe(false)
   })
 })
