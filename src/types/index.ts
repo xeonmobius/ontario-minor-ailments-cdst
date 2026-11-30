@@ -319,6 +319,8 @@ export interface AdaptationNotification {
 }
 
 export interface AdaptationData {
+  /** The date the adapted/renewed prescription is issued — the date of the service. */
+  dateIssued: string
   original: AdaptationOriginalRx
   patient: AdaptationPatient
   decision: AdaptationDecision

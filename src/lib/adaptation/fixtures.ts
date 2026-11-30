@@ -13,6 +13,7 @@ export function createEmptyAdaptation(input: {
 }): AdaptationData {
   const { pharmacy } = input
   return {
+    dateIssued: input.today,
     original: {
       drugName: "",
       strength: "",
