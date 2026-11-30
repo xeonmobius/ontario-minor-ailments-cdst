@@ -1,8 +1,8 @@
 # Prescription Adaptation and Renewal — Design
 
 **Date:** 2026-11-29
-**Status:** Draft (pending product-owner review)
-**Scope:** Adapting and renewing existing prescriptions, in one workflow
+**Status:** Approved scope, pending spec review
+**Scope:** Two parallel flows — one for renewals, one for adaptations
 
 ---
 
@@ -10,7 +10,7 @@
 
 Ontario pharmacists can adapt an existing prescription (change dose, dosage form, regimen or route) or renew one (continue therapy for continuity of care). Doing either makes the pharmacist the prescriber: they must assess the patient, obtain informed consent, issue a new prescription document carrying their own name and College number, document their rationale, and notify the original prescriber. Today the pharmacist does this by hand, outside the CDST.
 
-This feature adds a **prescription adaptation and renewal workflow** to the CDST: one guided form that captures what OCP requires, checks the College's hard limits, and produces the documents the pharmacist needs — a new prescription PDF and a prescriber notification PDF, both in the app's house style.
+This feature adds **two parallel flows** to the CDST — **Renew a prescription** and **Adapt a prescription** — each a guided form that captures what OCP requires, checks the College's hard limits, and produces the documents the pharmacist needs: a new prescription PDF and a prescriber notification PDF, both in the app's house style. The flows are separate so each screen has one job (a renewal is a continuity refill; an adaptation is a therapy change), but they share the same data model, the same rules, and most of the same steps.
 
 **Success looks like:** the pharmacist completes an adaptation or renewal at the counter in a few minutes, with every OCP-required element captured and the two PDFs complete on the first pass.
 
@@ -56,28 +56,30 @@ Sources: OCP's *Pharmacist Prescribing: Initiating, Adapting and Renewing Prescr
 
 ## 4. Design
 
-### 4.1 Flow
+### 4.1 The two flows
 
-An "Adapt or Renew" tile on the dashboard opens `/adapt`, a wizard in `AppShell` with five steps:
+Two dashboard tiles open two routes: **"Renew a prescription"** opens `/renew`, and **"Adapt a prescription"** opens `/adapt`. Each renders the same five-step wizard shape with the decision step dedicated to its own service type, so every screen has one job:
 
-| Step | Name | What happens |
+| Step | Renewal flow | Adaptation flow |
 |---|---|---|
-| 1 | Service and original prescription | First the service type — Renewal or Adaptation — then the drug name, strength, dosage form, original prescriber's name and contact, date written, date the pharmacy received it, original quantity and refills, and which permitted source applies (in hand / pharmacy copy / verbal confirmation / medical record) |
-| 2 | Patient | Demographics, pregnancy and lactation status, relevant conditions, allergies and intolerances, current medications of concern, why the patient needs this (the trigger: prescriber unreachable, dose change requested, continuity of care, and so on) |
-| 3 | Controlled substance | Two yes/no questions: is the drug a controlled substance, and (for adaptation) what elements change. A "yes" enables the CS rules |
-| 4 | Decision | Branches on the service type chosen in step 1 — see §4.2 and §4.3. Includes the informed-consent confirmation |
-| 5 | Notify and generate | Prescriber and (optionally) primary care provider contact details, the patient-advised confirmation, then download |
+| 1 | Original prescription | Original prescription |
+| 2 | Patient | Patient |
+| 3 | Controlled substance | Controlled substance |
+| 4 | Renewal decision | Adaptation decision |
+| 5 | Notify and generate | Notify and generate |
+
+Steps 1 to 3 and 5 are the same components in both flows. The service type is not chosen on screen — the flow the pharmacist opened *is* the service type, which removes one decision and one wrong-turn risk.
 
 The order follows the guideline: know what you hold, know the patient, decide, then document and notify. State lives in memory only; leaving the route discards it.
 
-### 4.2 Renewal branch
+### 4.2 Renewal flow
 
 - Quantity to renew and days supply. Validation blocks a days supply above 365 (the 12-month limit) and warns when the quantity exceeds the original quantity including refills. A warning, not a block: the "lesser of" limit is the rule, but the app cannot know about dispensed quantities since the original was written, so the pharmacist confirms.
 - For a controlled substance: the date received (step 1) must be within the last 2 years or Generate is blocked, naming the reason.
 - Refills to authorize: optional.
 - Continuity rationale: required free text (why continuing without a new assessment from the prescriber is safe — e.g. "stable chronic therapy, prescriber on leave").
 
-### 4.3 Adaptation branch
+### 4.3 Adaptation flow
 
 - A change table with one row per element: dose, dosage form, regimen (frequency), route. Each row shows the original value from step 1 and takes the new value. At least one row must change or Generate is blocked.
 - The route row is disabled when the drug is flagged as a controlled substance (its label explains why).
@@ -105,14 +107,14 @@ Generate is blocked, naming each failing field on screen, when any of these is m
 
 ### 4.6 Data, modules and files
 
-- `src/types/index.ts`: an `AdaptationData` type (patient, original prescription, decision, notification, pharmacy/pharmacist context). `PatientInfo` is untouched; allergy and medication fields live here, in the MedsCheck pattern.
+- `src/types/index.ts`: an `AdaptationData` type (patient, original prescription, decision, notification, pharmacy/pharmacist context), shared by both flows. `PatientInfo` is untouched; allergy and medication fields live here, in the MedsCheck pattern.
 - `src/lib/adaptation/`:
   - `rules.ts`: the College's hard limits as pure functions — renewal quantity and days-supply limits, CS route prohibition, CS 2-year renewal window, "at least one element changed".
   - `validate.ts`: the generate-time gate in §4.5, composed from `rules.ts` checks.
-- `src/components/adaptation/`: `adaptation-wizard.tsx` and one component per step, reusing the MedsCheck field components where they fit.
-- `src/app/adapt/page.tsx`: the route, loading pharmacy and profile exactly as `/assess` does.
-- `src/components/adaptation-entry.tsx` and one line in `src/app/page.tsx`: the dashboard tile.
-- `src/components/adaptation/adaptation-prescription-pdf.tsx` and `adaptation-notification-pdf.tsx`: the two documents.
+- `src/components/adaptation/`: `renewal-wizard.tsx` and `adaptation-wizard.tsx` (two thin shells that fix the service type), the shared steps `step-original.tsx`, `step-patient.tsx`, `step-controlled.tsx`, `step-notify.tsx`, and the two decision steps `step-renewal.tsx` and `step-adaptation.tsx`, plus `fields.tsx` for the shared field components.
+- `src/app/renew/page.tsx` and `src/app/adapt/page.tsx`: the two routes, each loading pharmacy and profile exactly as `/assess` does.
+- `src/components/adaptation-entry.tsx`: two dashboard tiles, `RenewalEntry` and `AdaptationEntry`, linked to `/renew` and `/adapt`.
+- `src/components/adaptation/adaptation-prescription-pdf.tsx` and `adaptation-notification-pdf.tsx`: the two documents (§4.4).
 - `src/lib/adaptation-actions.ts`: one audit write per generation, in the MedsCheck pattern (event `adaptation.performed`, carrying service type and whether prescriber notification is required — no patient data).
 - `supabase/migrations/…_audit_event_type_adaptation.sql`: one line, added to `APPLY-ALL.sql`, run by the product owner.
 - Workspace `AGENTS.md`: the PMS-field exception wording gains adaptation alongside MedsCheck.
@@ -124,6 +126,8 @@ Identical to the MedsCheck pattern: everything client-side, nothing persisted, n
 ---
 
 ## 5. Approach considered and rejected
+
+**One wizard with a branch** (the original design). The product owner chose **two separate flows** instead: a renewal and an adaptation are different transactions with different decision screens, and two tiles make the choice at the dashboard rather than inside a wizard. The flows share the data model, the rules, the validation and four of the five steps, so the cost is one extra thin shell.
 
 **Reusing the minor-ailments wizard.** The existing four-step wizard is shaped around red flags and an `Ailment` catalog; adaptation has no red-flag gate, no catalog, and a different decision shape (renew or change, not select an Rx option). Forcing it in would corrupt both semantics, the same reason MedsCheck got a parallel wizard. Rejected.
 
@@ -142,7 +146,7 @@ Follows `PRODUCT.md`: WCAG 2.1 AA, large targets, no colour-only state, one job 
 ## 7. Testing
 
 - **Unit (vitest):** `rules.ts` — renewal quantity and days-supply limits at the boundary (365 and 366 days; quantity equal to and one above the original total), CS route prohibition, CS 2-year window at the boundary (exactly 2 years passes, a day over fails), "no element changed" rejection. `validate.ts` — each blocking condition, and the missing-fields list naming everything at once.
-- **Components:** the wizard gates (Next disabled until the step's requirements are met), the branch behaviour (route field disabled for CS), the change table, and both PDFs rendering with every OCP-required element present.
+- **Components:** both wizards' gates (Next disabled until the step's requirements are met), the route field disabled for CS, the change table, and both PDFs rendering with every OCP-required element present.
 - **No console output containing wizard values.**
 - **Gates:** `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build` all pass.
 - **Owner check (manual):** one filled prescription and notification compared by eye against the OCP prescription-contents list before clinical use.
@@ -172,8 +176,8 @@ Follows `PRODUCT.md`: WCAG 2.1 AA, large targets, no colour-only state, one job 
 
 ---
 
-## 10. Open questions for the product owner
+## 10. Decisions taken by the product owner (2026-11-29)
 
-1. Confirm v1 covers **both renewal and adaptation** in one flow (recommended; the guideline treats them together).
-2. The prescription PDF prints the pharmacist's name and College number for a **pen signature**. The app has an enrolled pharmacist e-signature; stamp it on this PDF too, or keep pen for v1?
-3. Should the notification PDF default to being **addressed to the original prescriber only**, with the primary-care-provider copy printed only when a separate PCP is named (recommended), or always print both?
+1. **Two flows**: separate Renewal and Adaptation wizards and routes, sharing the data model, rules, validation and the non-decision steps.
+2. **Pen signature**: the prescription PDF prints the pharmacist's name and College number for a pen signature; the e-signature credential is not used here.
+3. **Notification**: the notification PDF always prints both copies — one addressed to the original prescriber, one to the primary care provider — with the PCP block left for hand entry when no PCP is named in the app.
