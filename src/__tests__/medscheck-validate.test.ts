@@ -20,7 +20,7 @@ describe("validateMedsCheck", () => {
     ["provider.faxNumber", (d: MedsCheckData) => (d.provider.faxNumber = "")],
     ["pharmacistName", (d: MedsCheckData) => (d.pharmacistName = "")],
     ["pharmacistLicense", (d: MedsCheckData) => (d.pharmacistLicense = "")],
-    ["patientSignature", (d: MedsCheckData) => (d.patientSignature = null)],
+    ["patientSignature", (d: MedsCheckData) => { d.patientSignature = null; d.signatureOnPaper = false }],
   ])("names %s when it is missing", (field, remove) => {
     const data = fullMedsCheckData()
     remove(data)
@@ -47,6 +47,7 @@ describe("validateMedsCheck", () => {
   it("accepts a signature taken on paper in place of one drawn on screen", () => {
     const data = fullMedsCheckData()
     data.patientSignature = null
+    data.signatureOnPaper = false
     expect(fields(data)).toEqual(["patientSignature"])
     data.signatureOnPaper = true
     expect(fields(data)).toEqual([])
@@ -55,6 +56,7 @@ describe("validateMedsCheck", () => {
   it("blocks a signature that is not a PNG image", () => {
     const data = fullMedsCheckData()
     data.patientSignature = "data:image/jpeg;base64,AAAA"
+    data.signatureOnPaper = false
     expect(fields(data)).toEqual(["patientSignature"])
   })
 

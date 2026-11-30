@@ -45,7 +45,8 @@ export function createEmptyMedsCheck(input: {
     allergies: "",
     noKnownAllergies: false,
     patientSignature: null,
-    signatureOnPaper: false,
+    /** On-screen capture is disabled: the printed Acknowledgement is pen-signed. */
+    signatureOnPaper: true,
     acknowledgementDate: input.today,
     medications: [],
     eligibilityConfirmed: false,

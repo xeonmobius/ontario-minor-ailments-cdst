@@ -9,6 +9,13 @@ import SignatureCanvas from "react-signature-canvas"
 import { Button } from "@/components/ui/button"
 import { isMeaningfulSignature, signatureBounds, type Stroke } from "@/lib/signature/strokes"
 
+/**
+ * Master switch for on-screen signature capture. When false, every flow that
+ * used the pad falls back to print-and-pen: the pad renders a notice and
+ * reports "no signature". Set to true to restore pad capture everywhere.
+ */
+export const SIGNATURE_PAD_ENABLED = false
+
 interface SignaturePadProps {
   onChange: (dataUrl: string | null) => void
   ariaLabel?: string
@@ -64,6 +71,19 @@ export function SignaturePad({ onChange, ariaLabel, requireMeaningfulStroke = fa
   function handleClear() {
     padRef.current?.clear()
     onChange(null)
+  }
+
+  if (!SIGNATURE_PAD_ENABLED) {
+    return (
+      <div role="note" className="flex items-start gap-2 rounded-lg border bg-card px-2.5 py-2 text-sm">
+        <div className="flex flex-col gap-0.5">
+          <span className="font-medium">On-screen signatures are disabled</span>
+          <span className="text-muted-foreground">
+            Print the form and sign it with a pen. The signature line is left empty for signing.
+          </span>
+        </div>
+      </div>
+    )
   }
 
   return (
