@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** A five-step form at `/adapt` that guides a pharmacist through adapting or renewing an existing prescription per OCP's guideline, checks the College's hard limits, and produces a new prescription PDF and a prescriber notification PDF.
+**Goal:** Two flows — `/renew` and `/adapt` — that guide a pharmacist through renewing or adapting an existing prescription per OCP's guideline, check the College's hard limits, and produce a new prescription PDF and a prescriber notification PDF.
 
 **Architecture:** One parallel clinical workflow beside `/assess` and `/medscheck`: client-side wizard, in-memory state, no persistence. The College's hard limits are pure functions in one module; the generate-time gate composes them. PDFs are `@react-pdf/renderer` house-style documents. Each generation writes one non-PHI audit event.
 
@@ -287,21 +287,21 @@ git commit -m "feat(adaptation): prescriber notification PDF"
 
 ---
 
-### Task 5: Wizard, route, and dashboard tile
+### Task 5: Wizards, routes, and dashboard tiles
 
 **Files:**
-- Create: `src/app/adapt/page.tsx`, `src/components/adaptation-entry.tsx`, `src/components/adaptation/adaptation-wizard.tsx`, `src/components/adaptation/step-original.tsx`, `step-patient.tsx`, `step-controlled.tsx`, `step-decision.tsx`, `step-notify.tsx`, `fields.tsx`
+- Create: `src/app/renew/page.tsx`, `src/app/adapt/page.tsx`, `src/components/adaptation-entry.tsx`, `src/components/adaptation/renewal-wizard.tsx`, `src/components/adaptation/adaptation-wizard.tsx`, `src/components/adaptation/step-original.tsx`, `step-patient.tsx`, `step-controlled.tsx`, `step-renewal.tsx`, `step-adaptation.tsx`, `step-notify.tsx`, `fields.tsx`
 - Modify: `src/app/page.tsx`, `src/lib/audit-view.ts`
 - Test: `src/__tests__/adaptation-wizard.test.tsx`, `src/__tests__/adaptation-step-decision.test.tsx`
 
 **Interfaces:**
 - Consumes: Tasks 1–4; `loadPharmacyContext`-style pharmacy loading copied from `src/app/assess/[ailment]/page.tsx`; the MedsCheck wizard's step indicator and gating pattern (`src/components/medscheck/medscheck-wizard.tsx`).
-- Produces: `<AdaptationWizard pharmacy={PharmacyDefaults | null} />`; each step `<StepX data={AdaptationData} onChange={(next: AdaptationData) => void} />`; a new audit-view title `"adaptation.performed": "Adaptation or renewal performed"` with details `Service type: …`, `Prescriber notified: yes/no`.
+- Produces: `<RenewalWizard pharmacy={PharmacyDefaults | null} />` and `<AdaptationWizard pharmacy={PharmacyDefaults | null} />` — two thin shells that fix `decision.serviceType` to `"renewal"` / `"adaptation"` and render the shared steps with their own decision step; each step `<StepX data={AdaptationData} onChange={(next: AdaptationData) => void} />`; a new audit-view title `"adaptation.performed": "Adaptation or renewal performed"` with details `Service type: …`, `Prescriber notified: yes/no`.
 
 Step behaviour (each gated):
 - **Step original:** service type radio first, then the original prescription fields; `drugName` editable here only.
 - **Step controlled:** the `isControlledSubstance` checkbox with a note that a route adaptation is prohibited and renewal is limited to 2 years.
-- **Step decision:** renewal branch shows quantity, days supply, refills, continuity rationale; adaptation branch shows the change table (four rows, `route` row disabled when CS), new directions, rationale, guidelines consulted, labs considered, monitoring plan; and the consent confirmation checkbox (default unticked). Next is disabled while `renewalDaysSupplyError` reports an error or the CS 2-year rule blocks.
+- **Step renewal (renewal flow only):** shows quantity, days supply, refills, continuity rationale; the adaptation step (adaptation flow only) shows the change table (four rows, `route` row disabled when CS), new directions, rationale, guidelines consulted, labs considered, monitoring plan; and the consent confirmation checkbox (default unticked). Next is disabled while `renewalDaysSupplyError` reports an error or the CS 2-year rule blocks.
 - **Step notify:** prescriber contact (prefilled from the original's prescriber), optional PCP, method radio, and the patient-advised checkbox (default unticked) listing the exact points to advise; then Download buttons for both PDFs via `downloadPdf` (`src/lib/pdf-helpers.ts`), plus the audit write and its "Recorded in the audit log" / failure text (the MedsCheck generate step's pattern).
 - No save, no draft, no recall, no `console` calls with values.
 
@@ -309,8 +309,11 @@ Step behaviour (each gated):
 
 ```tsx
 // key cases (full file follows the medscheck-wizard test's stubs and structure):
+it("the renewal flow shows quantity fields and the adaptation flow shows the change table", async () => {
+  // render <RenewalWizard/>: "Days supply" present, "Change the route" absent; <AdaptationWizard/>: the reverse
+})
 it("cannot reach Notify until the decision step's requirements are met", async () => {
-  // fill steps with a renewal lacking consent; expect Next disabled on step 4
+  // fill the renewal flow lacking consent; expect Next disabled on step 4
 })
 it("disables the route change for a controlled substance", () => {
   // tick isControlledSubstance on step 3; the route input on step 4 is disabled
@@ -327,9 +330,9 @@ it("downloads both PDFs and records the audit event with no patient data", async
 ```
 
 - [ ] **Step 2: Run test to verify it fails** — FAIL, cannot resolve the components.
-- [ ] **Step 3: Implement the wizard, steps, route and tile**
+- [ ] **Step 3: Implement the two wizards, steps, routes and tiles**
 
-Route copies the pharmacy-loading block from the assess page; tile mirrors `vaccination-entry.tsx` with a `FilePenLine` icon (verify it exists in the installed lucide version), title "Adapt or Renew", link `/adapt`. Wire the audit-view title and details.
+Each route copies the pharmacy-loading block from the assess page and renders its wizard in `PageShell`. The two tiles in `adaptation-entry.tsx` mirror `vaccination-entry.tsx` — `RenewalEntry` ("Renew a prescription", link `/renew`, `RefreshCcw` icon) and `AdaptationEntry` ("Adapt a prescription", link `/adapt`, `FilePenLine` icon; verify both icons exist in the installed lucide version) — both added to `src/app/page.tsx`. Wire the audit-view title and details.
 
 - [ ] **Step 4: Run test to verify it passes** — all wizard and decision tests pass.
 - [ ] **Step 5: Run the gates**
@@ -340,8 +343,8 @@ Expected: all four pass with zero failures.
 - [ ] **Step 6: Commit**
 
 ```bash
-git add src/app/adapt src/app/page.tsx src/components/adaptation src/components/adaptation-entry.tsx src/lib/audit-view.ts src/__tests__/adaptation-*.test.tsx
-git commit -m "feat(adaptation): wizard, route and dashboard tile"
+git add src/app/renew src/app/adapt src/app/page.tsx src/components/adaptation src/components/adaptation-entry.tsx src/lib/audit-view.ts src/__tests__/adaptation-*.test.tsx
+git commit -m "feat(adaptation): renewal and adaptation wizards, routes and dashboard tiles"
 ```
 
 ---
