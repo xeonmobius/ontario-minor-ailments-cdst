@@ -68,7 +68,8 @@ describe("PharmacistSignaturePanel", () => {
     const last = onChange.mock.calls.at(-1)?.[0] as PharmacistSigningState | null
     expect(last).not.toBeNull()
     expect(last!.attested).toBe(true)
-    expect(last!.signatureDataUrl).toBe(ENROLLED.signatureDataUrl)
+    // Pen flow: no stroke is captured or stamped; the printed document is signed by hand.
+    expect(last!.signatureDataUrl).toBeNull()
     expect(last!.attestationVersion).toBe(PHARMACIST_ATTESTATION_VERSION)
     expect(last!.signedAt).not.toBeNull()
   })
@@ -82,68 +83,24 @@ describe("PharmacistSignaturePanel", () => {
     expect(text).toContain("256/24")
   })
 
-  it("unenrolled mode: emits null until a stroke is captured AND attested", () => {
-    SignaturePadStub.mockImplementation(
-      ({ onChange: emit }: { onChange: (d: string | null) => void }) => (
-        <button data-testid="stub-sig" type="button" onClick={() => emit("data:image/png;base64,iVBOR==")}>
-          Sign
-        </button>
-      ),
-    )
+  it("unenrolled mode: attestation alone is valid with no stroke, and nothing is enrolled", () => {
     const onChange = vi.fn()
-    const { container, getByTestId } = renderPanel(onChange, { enrolled: null })
+    const { container, getByText } = renderPanel(onChange, { enrolled: null })
     expect(onChange).toHaveBeenLastCalledWith(null)
 
-    // Stroke alone is not enough.
-    fireEvent.click(getByTestId("stub-sig"))
-    expect(onChange).toHaveBeenLastCalledWith(null)
-
-    // Attestation completes validity.
+    expect(getByText(/On-screen signatures are disabled/)).toBeInTheDocument()
     check(container, "pharmacist-attest")
     const last = onChange.mock.calls.at(-1)?.[0] as PharmacistSigningState | null
     expect(last).not.toBeNull()
-    expect(last!.signatureDataUrl).toBe("data:image/png;base64,iVBOR==")
-    expect(last!.saveAsCredential).toBe(true) // defaults to saving
+    expect(last!.signatureDataUrl).toBeNull()
+    expect(last!.attested).toBe(true)
   })
 
-  it("toggling the 'Save as my signature' checkbox off clears saveAsCredential in the emitted state", () => {
-    SignaturePadStub.mockImplementation(
-      ({ onChange: emit }: { onChange: (d: string | null) => void }) => (
-        <button data-testid="stub-sig" type="button" onClick={() => emit("data:image/png;base64,iVBOR==")}>
-          Sign
-        </button>
-      ),
-    )
+  it("offers no capture controls while on-screen signatures are disabled", () => {
     const onChange = vi.fn()
-    const { container, getByTestId } = renderPanel(onChange, { enrolled: null })
-    fireEvent.click(getByTestId("stub-sig"))
-    check(container, "pharmacist-save-credential") // uncheck (was checked by default)
-    check(container, "pharmacist-attest")
-    const last = onChange.mock.calls.at(-1)?.[0] as PharmacistSigningState | null
-    expect(last).not.toBeNull()
-    expect(last!.saveAsCredential).toBe(false)
+    const { container } = renderPanel(onChange, { enrolled: null })
+    expect(container.querySelector("[data-testid='stub-sig']")).toBeNull()
+    expect(container.textContent).toContain("sign it with a pen")
   })
 
-  it("an enrolled pharmacist can switch to re-capture mode, which clears the enrolled stroke until a new one is drawn", () => {
-    const onChange = vi.fn()
-    SignaturePadStub.mockImplementation(
-      ({ onChange: emit }: { onChange: (d: string | null) => void }) => (
-        <button data-testid="stub-sig" type="button" onClick={() => emit("data:image/png;base64,bmV3")}>
-          Sign
-        </button>
-      ),
-    )
-    const { container, getByText, getByTestId } = renderPanel(onChange, { enrolled: ENROLLED })
-    // Switch to re-capture.
-    fireEvent.click(getByText(/Re-capture signature instead/))
-    // Pad is now shown; no stroke yet → invalid even if attested.
-    expect(onChange).toHaveBeenLastCalledWith(null)
-    check(container, "pharmacist-attest")
-    expect(onChange).toHaveBeenLastCalledWith(null)
-    // Draw a new stroke → valid with the NEW stroke (not the enrolled one).
-    fireEvent.click(getByTestId("stub-sig"))
-    const last = onChange.mock.calls.at(-1)?.[0] as PharmacistSigningState | null
-    expect(last).not.toBeNull()
-    expect(last!.signatureDataUrl).toBe("data:image/png;base64,bmV3")
-  })
 })

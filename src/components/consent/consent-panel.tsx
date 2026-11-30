@@ -46,10 +46,11 @@ const RELATIONSHIP_OPTIONS: Array<{ value: SignerRelationship; label: string }> 
 ]
 
 function defaultCaptureMethod(encounterType: string): CaptureMethod {
-  // A tablet signature is only physically possible in person; virtual/phone
-  // default to verbal attestation (the pharmacist may still switch to signature
-  // if the patient is physically present at the counter for a virtual consult).
-  return encounterType === "In-Person" ? "signature" : "verbal_attested"
+  // On-screen capture is disabled (SIGNATURE_PAD_ENABLED false): verbal
+  // attestation in the app, and the printed form is signed with a pen.
+  // encounterType is kept in the signature so the call shape is unchanged.
+  void encounterType
+  return "verbal_attested"
 }
 
 export function ConsentPanel({ ailmentName, pharmacyName, encounterType, value, onChange }: ConsentPanelProps) {
@@ -215,7 +216,7 @@ export function ConsentPanel({ ailmentName, pharmacyName, encounterType, value, 
               onCheckedChange={(v) => patch({ verbalAttested: v === true })}
             />
             <Label htmlFor="consent-verbal-attest" className="text-sm font-medium leading-snug">
-              I confirm I obtained the patient/SDM&apos;s verbal consent to assess, prescribe, and record their health information.
+              I confirm I obtained the patient/SDM&apos;s verbal consent to assess, prescribe, and record their health information. On-screen signatures are disabled — print the document and sign it with a pen.
             </Label>
           </div>
         </div>

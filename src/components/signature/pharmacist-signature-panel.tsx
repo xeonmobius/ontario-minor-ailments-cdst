@@ -14,6 +14,8 @@ import { enrollSignatureAction } from "@/lib/signature-actions"
 // signature_pad touches window/document; load the canvas client-only. Reuses
 // #3's purpose-agnostic pad — the signer identity is determined by context,
 // not by the component.
+import { SIGNATURE_PAD_ENABLED } from "@/components/consent/signature-pad"
+
 const SignaturePad = dynamic(
   () => import("@/components/consent/signature-pad").then((m) => m.SignaturePad),
   { ssr: false },
@@ -55,11 +57,17 @@ export function PharmacistSignaturePanel({
 
   // The active stroke: enrolled credential (unless re-capturing) or the inline
   // capture for an unenrolled / re-capturing pharmacist.
-  const activeDataUrl =
-    enrolled && !draft.recapture ? enrolled.signatureDataUrl : draft.inlineDataUrl
+  // The active stroke: enrolled credential (unless re-capturing) or the inline
+  // capture for an unenrolled / re-capturing pharmacist. With on-screen
+  // capture disabled there is no stroke: the printed document is pen-signed.
+  const activeDataUrl = SIGNATURE_PAD_ENABLED
+    ? enrolled && !draft.recapture
+      ? enrolled.signatureDataUrl
+      : draft.inlineDataUrl
+    : null
 
   const isValid = useMemo(() => {
-    return draft.attested && !!activeDataUrl
+    return SIGNATURE_PAD_ENABLED ? draft.attested && !!activeDataUrl : draft.attested
   }, [draft.attested, activeDataUrl])
 
   useEffect(() => {
@@ -69,7 +77,7 @@ export function PharmacistSignaturePanel({
     }
     onChange({
       attested: true,
-      signatureDataUrl: activeDataUrl,
+      signatureDataUrl: SIGNATURE_PAD_ENABLED ? activeDataUrl : null,
       attestationVersion: PHARMACIST_ATTESTATION_VERSION,
       // The attestation moment; the persisted signed_at (Phase 2, from
       // applySignatureAction) is authoritative on the assessment row.
@@ -87,6 +95,7 @@ export function PharmacistSignaturePanel({
   // persists; Phase 1 stub returns ok without writing). Fire-and-forget — the
   // document is produced from React state regardless of the write outcome.
   useEffect(() => {
+    if (!SIGNATURE_PAD_ENABLED) return
     if (!isValid || !draft.saveAsCredential) return
     if (enrolled && !draft.recapture) return // already enrolled, no change
     if (!draft.inlineDataUrl) return
@@ -110,9 +119,11 @@ export function PharmacistSignaturePanel({
       <div className="flex flex-col gap-1">
         <h3 className="text-sm font-semibold">Pharmacist Signature</h3>
         <p className="text-xs text-muted-foreground">
-          {enrolled && !draft.recapture
-            ? "Your enrolled signature will be applied. Confirm the attestation to authorize this document."
-            : "Sign once to apply your signature to this document."}
+          {!SIGNATURE_PAD_ENABLED
+            ? "On-screen signatures are disabled. Confirm the attestation, then print the document and sign it with a pen."
+            : enrolled && !draft.recapture
+              ? "Your enrolled signature will be applied. Confirm the attestation to authorize this document."
+              : "Sign once to apply your signature to this document."}
         </p>
       </div>
 
@@ -125,7 +136,7 @@ export function PharmacistSignaturePanel({
           <span className="capitalize">{documentType}</span>
         </div>
 
-        {enrolled && !draft.recapture ? (
+        {SIGNATURE_PAD_ENABLED && enrolled && !draft.recapture ? (
           <div className="flex flex-col gap-2">
             <img
               src={enrolled.signatureDataUrl}
@@ -140,7 +151,7 @@ export function PharmacistSignaturePanel({
               Re-capture signature instead
             </button>
           </div>
-        ) : (
+        ) : SIGNATURE_PAD_ENABLED ? (
           <div className="flex flex-col gap-2">
             <SignaturePad
               ariaLabel="Pharmacist signature"
@@ -157,7 +168,7 @@ export function PharmacistSignaturePanel({
               </Label>
             </div>
           </div>
-        )}
+        ) : null}
       </div>
 
       <div className="flex items-start gap-2">
