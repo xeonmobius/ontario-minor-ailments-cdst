@@ -270,7 +270,8 @@ export interface AdaptationOriginalRx {
   originalQuantity: number
   refills: number
   isControlledSubstance: boolean
-  source: AdaptationRxSource
+  /** Null until the pharmacist selects which permitted kind of access applies. */
+  source: AdaptationRxSource | null
 }
 
 export interface AdaptationPatient {
