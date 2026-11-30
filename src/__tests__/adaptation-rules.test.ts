@@ -35,6 +35,16 @@ describe("csRenewalBlocked", () => {
   it("blocks an unparseable date", () => {
     expect(csRenewalBlocked("", "2026-11-29")).toBe(true)
   })
+  it("uses calendar years, so a leap day inside the window does not over-block", () => {
+    // received 2024-02-29 (leap day); exactly 2 calendar years later is 2026-02-28.
+    expect(csRenewalBlocked("2024-02-29", "2026-02-28")).toBe(false)
+    expect(csRenewalBlocked("2024-02-29", "2026-03-01")).toBe(true)
+  })
+  it("does not over-block a 2-calendar-year span that contains a leap day", () => {
+    // 2023-07-01 + 2 calendar years = 2025-07-01; the span is 731 days because
+    // Feb 29 2024 falls inside it. Calendar semantics allow it.
+    expect(csRenewalBlocked("2023-07-01", "2025-07-01")).toBe(false)
+  })
 })
 
 describe("adaptationHasChange", () => {

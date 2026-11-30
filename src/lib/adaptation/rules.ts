@@ -11,9 +11,6 @@ import type { AdaptationChange } from "@/types"
 /** "A twelve (12) month supply" — the renewal ceiling alongside the original quantity. */
 export const RENEWAL_MAX_DAYS_SUPPLY = 365
 
-/** Controlled-substance renewals are only possible "within 2 years from the day on which the pharmacist received it". */
-export const CS_RENEWAL_WINDOW_DAYS = 730
-
 /** A renewal message when days supply leaves the 12-month window, null when it is inside. */
 export function renewalDaysSupplyError(daysSupply: number): string | null {
   if (!Number.isFinite(daysSupply) || daysSupply < 1) {
@@ -39,15 +36,22 @@ export function renewalQuantityWarning(quantity: number, originalTotal: number):
 
 /**
  * True when a controlled-substance renewal is outside the 2-year window
- * from the day the pharmacy received the prescription. An unparseable date
- * blocks: fail safe rather than assume.
+ * from the day the pharmacy received the prescription. The window is
+ * calendar years (the guideline's wording), not a day count — a span
+ * containing a leap day is 731 days but still inside "2 years". An
+ * unparseable date blocks: fail safe rather than assume.
  */
 export function csRenewalBlocked(dateReceived: string, today: string): boolean {
   const received = parseLocalDate(dateReceived)
   const now = parseLocalDate(today)
   if (!received || !now) return true
-  const days = Math.round((now.getTime() - received.getTime()) / 86400e3)
-  return days > CS_RENEWAL_WINDOW_DAYS
+  // Clamp the expiry day to the last day of its month: a Feb 29 receipt
+  // expires at the end of Feb 28 two calendar years later, not Mar 1.
+  const expiryYear = received.getFullYear() + 2
+  const expiryMonth = received.getMonth()
+  const lastDay = new Date(expiryYear, expiryMonth + 1, 0).getDate()
+  const expiryDay = Math.min(received.getDate(), lastDay)
+  return now.getTime() > new Date(expiryYear, expiryMonth, expiryDay).getTime()
 }
 
 /**
