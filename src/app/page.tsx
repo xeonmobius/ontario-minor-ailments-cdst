@@ -1,3 +1,4 @@
+import { AdaptationEntry, RenewalEntry } from "@/components/adaptation-entry"
 import { AilmentGrid } from "@/components/ailment-grid"
 import { VaccinationEntry } from "@/components/vaccination-entry"
 import { AppShell } from "@/components/app-shell"
@@ -21,6 +22,10 @@ export default async function Home() {
       memberships={memberships}
     >
       <AilmentGrid />
+      <div className="mt-8 flex flex-col gap-4">
+        <RenewalEntry />
+        <AdaptationEntry />
+      </div>
       <div className="mt-8">
         <VaccinationEntry />
       </div>

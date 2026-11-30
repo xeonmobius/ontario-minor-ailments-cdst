@@ -266,3 +266,6 @@ $$;
 
 GRANT EXECUTE ON FUNCTION public.validate_invitation(text) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.accept_invitation(text, text) TO anon, authenticated;
+
+-- 202611291400_audit_event_type_adaptation
+ALTER TYPE audit.event_type ADD VALUE IF NOT EXISTS 'adaptation.performed';

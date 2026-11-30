@@ -22,6 +22,7 @@ type EventType =
   | "consent.captured"
   | "signature.applied"
   | "vaccination.administered"
+  | "adaptation.performed"
 
 export async function logAuditEvent(
   eventType: EventType,
