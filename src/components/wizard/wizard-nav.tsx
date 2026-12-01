@@ -60,7 +60,7 @@ export function WizardNav({ step, canNext, onBack, onNext, hasRedFlags, onReferr
   return (
     <div className="flex justify-between pt-2">
       {isFinished ? (
-        <Link href="/">
+        <Link href="/assess">
           <Button variant="outline">Start New Assessment</Button>
         </Link>
       ) : (

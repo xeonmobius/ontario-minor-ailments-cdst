@@ -24,7 +24,7 @@ export function InviteForm({ token }: { token: string }) {
       setError(result.error)
       setLoading(false)
     } else {
-      router.push("/")
+      router.push("/assess")
     }
   }
 

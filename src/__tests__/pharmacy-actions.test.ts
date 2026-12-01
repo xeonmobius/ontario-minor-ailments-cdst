@@ -89,7 +89,7 @@ describe("addPharmacy — pay-to-use defaults", () => {
     await addPharmacy(null, buildForm())
 
     expect(supabase.from).toHaveBeenCalledWith("pharmacies")
-    expect(redirect).toHaveBeenCalledWith("/")
+    expect(redirect).toHaveBeenCalledWith("/assess")
   })
 
   it("starts new pharmacies locked: status inactive, tier basic", async () => {

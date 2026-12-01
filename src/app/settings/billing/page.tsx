@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils"
 export const metadata = { title: "Billing — CDST" }
 
 const PRICE_LINE = "CAD $25/month — flat, unlimited pharmacists, cancel anytime."
+const BETA_LINE = "This pharmacy signed up with a beta access code. No charge while the CDST is in beta."
 
 function TierBadge({ tier, status }: { tier: string; status: string }) {
   const isPro = tier === "pro"
@@ -17,8 +18,7 @@ function TierBadge({ tier, status }: { tier: string; status: string }) {
         isPro ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"
       }`}
     >
-      {isPro ? "Pro" : "No subscription"}
-      {isPro && status !== "active" ? ` (${status})` : ""}
+      {status === "beta" ? "Beta access" : isPro ? "Pro" : "No subscription"}
     </span>
   )
 }
@@ -45,6 +45,7 @@ export default async function BillingPage() {
 
   const isOwner = profile.activeRole === "owner"
   const isPro = pharmacy.subscription_tier === "pro"
+  const isBeta = pharmacy.subscription_status === "beta"
 
   return (
     <PageShell title="Billing" mainClassName="space-y-6">
@@ -68,12 +69,17 @@ export default async function BillingPage() {
               subscription starts.
             </p>
           )}
-          {isPro && (
+          {isPro && !isBeta && (
             <p className="text-sm text-muted-foreground">{PRICE_LINE}</p>
+          )}
+          {isBeta && (
+            <p className="text-sm text-muted-foreground">
+              {BETA_LINE} The owner adds a subscription when the beta ends.
+            </p>
           )}
 
           {isOwner ? (
-            isPro ? (
+            isBeta ? null : isPro ? (
               <a
                 href="/api/polar/portal"
                 className={cn(buttonVariants({ size: "lg" }))}

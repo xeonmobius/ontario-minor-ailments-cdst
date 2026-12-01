@@ -159,4 +159,20 @@ describe("subscription gate in updateSession", () => {
     expect(locationOf(await updateSession(makeRequest("/login", null)))).toBeNull()
     expect(locationOf(await updateSession(makeRequest("/signup", null)))).toBeNull()
   })
+
+  it("the landing page is public for everyone", async () => {
+    mockSupabase({ tier: "basic" })
+    expect(locationOf(await updateSession(makeRequest("/", null)))).toBeNull()
+    expect(locationOf(await updateSession(makeRequest("/", "user-1")))).toBeNull()
+  })
+
+  it("the dashboard at /assess keeps the auth and paywall gates", async () => {
+    mockSupabase({ tier: "basic" })
+    expect(locationOf(await updateSession(makeRequest("/assess", null)))).toBe(
+      "https://cdst.test/login"
+    )
+    expect(
+      locationOf(await updateSession(makeRequest("/assess", "user-1")))
+    ).toBe("https://cdst.test/settings/billing")
+  })
 })

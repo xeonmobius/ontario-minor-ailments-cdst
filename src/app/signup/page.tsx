@@ -10,70 +10,95 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import type { ActionState } from "@/lib/action-state"
 
+const legend = "text-sm font-semibold text-foreground"
+const hint = "text-xs leading-relaxed text-muted-foreground"
+
 export default function SignupPage() {
   const [state, formAction, pending] = useActionState(signup, null)
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-6">
+    <div className="min-h-screen flex items-start justify-center bg-background p-6 py-10 sm:items-center">
       <div className="w-full max-w-md space-y-6">
-        <div className="text-center space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight">Create account</h1>
+        <div className="space-y-1">
+          <h1 className="text-2xl font-bold tracking-tight">Create your pharmacy account</h1>
           <p className="text-sm text-muted-foreground">
-            Register your pharmacy
+            About two minutes. You can run a first assessment straight after.
           </p>
         </div>
 
         {(state as ActionState | null)?.error && (
-          <ErrorBanner>
-            {(state as ActionState).error}
-          </ErrorBanner>
+          <ErrorBanner>{(state as ActionState).error}</ErrorBanner>
         )}
 
-        <form action={formAction} className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="fullName">Full Name</Label>
-            <Input id="fullName" name="fullName" required />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
-            <Input id="email" name="email" type="email" required />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
-            <Input id="password" name="password" type="password" required minLength={6} />
-          </div>
+        <form action={formAction} className="space-y-6">
+          <fieldset className="space-y-4">
+            <legend className={legend}>Beta access</legend>
+            <div className="space-y-2">
+              <Label htmlFor="accessCode">Access code</Label>
+              <Input id="accessCode" name="accessCode" required autoComplete="off" />
+              <p className={hint}>
+                The CDST is in beta. Ask the pharmacist who invited you for a code.
+              </p>
+            </div>
+          </fieldset>
 
-          <hr className="my-4" />
-          <p className="text-sm font-medium text-muted-foreground">Pharmacy Details</p>
+          <fieldset className="space-y-4">
+            <legend className={legend}>You</legend>
+            <div className="space-y-2">
+              <Label htmlFor="fullName">Full name</Label>
+              <Input id="fullName" name="fullName" required autoComplete="name" />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="email">Work email</Label>
+              <Input id="email" name="email" type="email" required autoComplete="email" />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="password">Password</Label>
+              <Input
+                id="password"
+                name="password"
+                type="password"
+                required
+                minLength={6}
+                autoComplete="new-password"
+              />
+            </div>
+          </fieldset>
 
-          <div className="space-y-2">
-            <Label htmlFor="pharmacyName">Pharmacy Name</Label>
-            <Input id="pharmacyName" name="pharmacyName" required />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="address">Address</Label>
-            <Input id="address" name="address" required />
-          </div>
-          <div className="grid grid-cols-2 gap-3">
+          <fieldset className="space-y-4">
+            <legend className={legend}>Your pharmacy</legend>
+            <p className={hint}>
+              This prints at the top of every prescription and letter you sign.
+            </p>
             <div className="space-y-2">
-              <Label htmlFor="city">City</Label>
-              <Input id="city" name="city" required />
+              <Label htmlFor="pharmacyName">Pharmacy name</Label>
+              <Input id="pharmacyName" name="pharmacyName" required autoComplete="organization" />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="postalCode">Postal Code</Label>
-              <Input id="postalCode" name="postalCode" required />
+              <Label htmlFor="address">Address</Label>
+              <Input id="address" name="address" required autoComplete="street-address" />
             </div>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-2">
-              <Label htmlFor="phone">Phone</Label>
-              <Input id="phone" name="phone" type="tel" required />
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-2">
+                <Label htmlFor="city">City</Label>
+                <Input id="city" name="city" required autoComplete="address-level2" />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="postalCode">Postal code</Label>
+                <Input id="postalCode" name="postalCode" required autoComplete="postal-code" />
+              </div>
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="fax">Fax</Label>
-              <Input id="fax" name="fax" type="tel" />
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-2">
+                <Label htmlFor="phone">Phone</Label>
+                <Input id="phone" name="phone" type="tel" required autoComplete="tel" />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="fax">Fax</Label>
+                <Input id="fax" name="fax" type="tel" autoComplete="fax" />
+              </div>
             </div>
-          </div>
+          </fieldset>
 
           <Button type="submit" className="w-full" disabled={pending}>
             {pending ? "Creating account..." : "Create account"}

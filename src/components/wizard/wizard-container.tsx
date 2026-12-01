@@ -316,7 +316,7 @@ export function WizardContainer({ ailment, pharmacy, enrolledSignature }: Wizard
         console.error("Abandoned-save failed:", err)
       }
     }
-    router.push("/")
+    router.push("/assess")
   }
 
   const reasonOption = getReasonOption(nonPrescribeReason)

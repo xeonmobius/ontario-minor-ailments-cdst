@@ -1,0 +1,322 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-11-30T19:10:00-05:00",
+ "title": "Design System: Ontario Minor Ailments CDST",
+ "extensions": {
+  "colorMeta": {
+   "primary": {
+    "role": "primary",
+    "displayName": "Prescribing Teal",
+    "canonical": "oklch(0.42 0.1 190)",
+    "tonalRamp": [
+     "oklch(0.15 0.035 190)",
+     "oklch(0.26 0.1 190)",
+     "oklch(0.37 0.1 190)",
+     "oklch(0.48 0.1 190)",
+     "oklch(0.6 0.1 190)",
+     "oklch(0.72 0.1 190)",
+     "oklch(0.84 0.1 190)",
+     "oklch(0.95 0.035 190)"
+    ]
+   },
+   "primary-foreground": {
+    "role": "on-primary",
+    "displayName": "Teal Foreground",
+    "canonical": "oklch(0.98 0.005 190)",
+    "tonalRamp": [
+     "oklch(0.15 0.002 190)",
+     "oklch(0.26 0.005 190)",
+     "oklch(0.37 0.005 190)",
+     "oklch(0.48 0.005 190)",
+     "oklch(0.6 0.005 190)",
+     "oklch(0.72 0.005 190)",
+     "oklch(0.84 0.005 190)",
+     "oklch(0.95 0.002 190)"
+    ]
+   },
+   "accent": {
+    "role": "secondary",
+    "displayName": "Soft Accent",
+    "canonical": "oklch(0.52 0.08 170)",
+    "tonalRamp": [
+     "oklch(0.15 0.028 170)",
+     "oklch(0.26 0.08 170)",
+     "oklch(0.37 0.08 170)",
+     "oklch(0.48 0.08 170)",
+     "oklch(0.6 0.08 170)",
+     "oklch(0.72 0.08 170)",
+     "oklch(0.84 0.08 170)",
+     "oklch(0.95 0.028 170)"
+    ]
+   },
+   "destructive": {
+    "role": "semantic",
+    "displayName": "Red Flag",
+    "canonical": "oklch(0.55 0.22 25)",
+    "tonalRamp": [
+     "oklch(0.15 0.077 25)",
+     "oklch(0.26 0.22 25)",
+     "oklch(0.37 0.22 25)",
+     "oklch(0.48 0.22 25)",
+     "oklch(0.6 0.22 25)",
+     "oklch(0.72 0.22 25)",
+     "oklch(0.84 0.22 25)",
+     "oklch(0.95 0.077 25)"
+    ]
+   },
+   "background": {
+    "role": "neutral",
+    "displayName": "Paper",
+    "canonical": "oklch(0.975 0.005 250)",
+    "tonalRamp": [
+     "oklch(0.15 0.002 250)",
+     "oklch(0.26 0.005 250)",
+     "oklch(0.37 0.005 250)",
+     "oklch(0.48 0.005 250)",
+     "oklch(0.6 0.005 250)",
+     "oklch(0.72 0.005 250)",
+     "oklch(0.84 0.005 250)",
+     "oklch(0.95 0.002 250)"
+    ]
+   },
+   "foreground": {
+    "role": "neutral",
+    "displayName": "Ink",
+    "canonical": "oklch(0.18 0.02 250)",
+    "tonalRamp": [
+     "oklch(0.15 0.007 250)",
+     "oklch(0.26 0.02 250)",
+     "oklch(0.37 0.02 250)",
+     "oklch(0.48 0.02 250)",
+     "oklch(0.6 0.02 250)",
+     "oklch(0.72 0.02 250)",
+     "oklch(0.84 0.02 250)",
+     "oklch(0.95 0.007 250)"
+    ]
+   },
+   "card": {
+    "role": "neutral",
+    "displayName": "Card",
+    "canonical": "oklch(0.995 0.002 250)",
+    "tonalRamp": [
+     "oklch(0.15 0.001 250)",
+     "oklch(0.26 0.002 250)",
+     "oklch(0.37 0.002 250)",
+     "oklch(0.48 0.002 250)",
+     "oklch(0.6 0.002 250)",
+     "oklch(0.72 0.002 250)",
+     "oklch(0.84 0.002 250)",
+     "oklch(0.95 0.001 250)"
+    ]
+   },
+   "muted": {
+    "role": "neutral",
+    "displayName": "Muted",
+    "canonical": "oklch(0.945 0.01 250)",
+    "tonalRamp": [
+     "oklch(0.15 0.003 250)",
+     "oklch(0.26 0.01 250)",
+     "oklch(0.37 0.01 250)",
+     "oklch(0.48 0.01 250)",
+     "oklch(0.6 0.01 250)",
+     "oklch(0.72 0.01 250)",
+     "oklch(0.84 0.01 250)",
+     "oklch(0.95 0.003 250)"
+    ]
+   },
+   "muted-foreground": {
+    "role": "neutral",
+    "displayName": "Muted Ink",
+    "canonical": "oklch(0.5 0.02 250)",
+    "tonalRamp": [
+     "oklch(0.15 0.007 250)",
+     "oklch(0.26 0.02 250)",
+     "oklch(0.37 0.02 250)",
+     "oklch(0.48 0.02 250)",
+     "oklch(0.6 0.02 250)",
+     "oklch(0.72 0.02 250)",
+     "oklch(0.84 0.02 250)",
+     "oklch(0.95 0.007 250)"
+    ]
+   },
+   "border": {
+    "role": "neutral",
+    "displayName": "Rule",
+    "canonical": "oklch(0.9 0.015 250)",
+    "tonalRamp": [
+     "oklch(0.15 0.005 250)",
+     "oklch(0.26 0.015 250)",
+     "oklch(0.37 0.015 250)",
+     "oklch(0.48 0.015 250)",
+     "oklch(0.6 0.015 250)",
+     "oklch(0.72 0.015 250)",
+     "oklch(0.84 0.015 250)",
+     "oklch(0.95 0.005 250)"
+    ]
+   },
+   "ring": {
+    "role": "primary",
+    "displayName": "Focus Ring",
+    "canonical": "oklch(0.5 0.08 190)",
+    "tonalRamp": [
+     "oklch(0.15 0.028 190)",
+     "oklch(0.26 0.08 190)",
+     "oklch(0.37 0.08 190)",
+     "oklch(0.48 0.08 190)",
+     "oklch(0.6 0.08 190)",
+     "oklch(0.72 0.08 190)",
+     "oklch(0.84 0.08 190)",
+     "oklch(0.95 0.028 190)"
+    ]
+   },
+   "counter": {
+    "role": "neutral",
+    "displayName": "Counter",
+    "canonical": "oklch(0.93 0.007 90)",
+    "tonalRamp": [
+     "oklch(0.15 0.002 90)",
+     "oklch(0.26 0.007 90)",
+     "oklch(0.37 0.007 90)",
+     "oklch(0.48 0.007 90)",
+     "oklch(0.6 0.007 90)",
+     "oklch(0.72 0.007 90)",
+     "oklch(0.84 0.007 90)",
+     "oklch(0.95 0.002 90)"
+    ]
+   }
+  },
+  "shadows": [
+   {
+    "name": "paper",
+    "value": "0 20px 44px -22px rgba(28,43,43,0.45), 0 1px 0 rgba(28,43,43,0.08)",
+    "purpose": "Resting state of document sheets; the only shadow in the system."
+   },
+   {
+    "name": "paper-lifted",
+    "value": "0 30px 54px -24px rgba(28,43,43,0.55), 0 1px 0 rgba(28,43,43,0.08)",
+    "purpose": "Document sheet on hover."
+   }
+  ],
+  "motion": [
+   {
+    "name": "paper-lift",
+    "value": "transform 300ms ease-out",
+    "purpose": "Sheet lifts 8px on hover; disabled under prefers-reduced-motion."
+   }
+  ],
+  "typographyMeta": {
+   "display": {
+    "displayName": "Display",
+    "purpose": "Page-level headlines on public pages."
+   },
+   "title": {
+    "displayName": "Title",
+    "purpose": "Bar, section and sheet headings."
+   },
+   "body": {
+    "displayName": "Body",
+    "purpose": "Copy and inputs."
+   },
+   "label": {
+    "displayName": "Label",
+    "purpose": "Form labels and document field labels."
+   }
+  },
+  "breakpoints": [
+   {
+    "name": "sm",
+    "value": "640px"
+   },
+   {
+    "name": "lg",
+    "value": "1024px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Primary Button",
+   "kind": "button",
+   "refersTo": "button-primary",
+   "description": "The one action on a screen.",
+   "html": "<button class=\"ds-btn-primary\">Save and continue</button>",
+   "css": ".ds-btn-primary { background: var(--color-primary, oklch(0.42 0.1 190)); color: oklch(0.98 0.005 190); height: 2rem; padding: 0 0.625rem; border-radius: 0.5rem; border: 1px solid transparent; font: 500 0.875rem/1 Geist, sans-serif; transition: background 150ms; } .ds-btn-primary:hover { background: color-mix(in oklab, oklch(0.42 0.1 190) 80%, transparent); } .ds-btn-primary:focus-visible { outline: none; border-color: oklch(0.5 0.08 190); box-shadow: 0 0 0 3px color-mix(in oklab, oklch(0.5 0.08 190) 50%, transparent); }"
+  },
+  {
+   "name": "Outline Button",
+   "kind": "button",
+   "refersTo": "button-outline",
+   "description": "Secondary actions.",
+   "html": "<button class=\"ds-btn-outline\">Cancel</button>",
+   "css": ".ds-btn-outline { background: oklch(0.975 0.005 250); color: oklch(0.18 0.02 250); height: 2rem; padding: 0 0.625rem; border-radius: 0.5rem; border: 1px solid oklch(0.90 0.015 250); font: 500 0.875rem/1 Geist, sans-serif; transition: background 150ms; } .ds-btn-outline:hover { background: oklch(0.945 0.01 250); } .ds-btn-outline:focus-visible { outline: none; border-color: oklch(0.5 0.08 190); box-shadow: 0 0 0 3px color-mix(in oklab, oklch(0.5 0.08 190) 50%, transparent); }"
+  },
+  {
+   "name": "Text Input",
+   "kind": "input",
+   "description": "Single-line form field.",
+   "html": "<label class=\"ds-input-wrap\"><span class=\"ds-input-label\">Email</span><input class=\"ds-input\" type=\"email\" placeholder=\"you@pharmacy.ca\"></label>",
+   "css": ".ds-input-wrap { display: flex; flex-direction: column; gap: 0.375rem; font-family: Geist, sans-serif; } .ds-input-label { font-size: 0.875rem; font-weight: 500; color: oklch(0.18 0.02 250); } .ds-input { height: 2rem; width: 100%; padding: 0.25rem 0.625rem; border-radius: 0.5rem; border: 1px solid oklch(0.92 0.01 250); background: transparent; color: oklch(0.18 0.02 250); font-size: 1rem; } .ds-input::placeholder { color: oklch(0.5 0.02 250); } .ds-input:focus-visible { outline: none; border-color: oklch(0.5 0.08 190); box-shadow: 0 0 0 3px color-mix(in oklab, oklch(0.5 0.08 190) 50%, transparent); } .ds-input[aria-invalid] { border-color: oklch(0.55 0.22 25); box-shadow: 0 0 0 3px color-mix(in oklab, oklch(0.55 0.22 25) 20%, transparent); }"
+  },
+  {
+   "name": "Card",
+   "kind": "card",
+   "description": "Flat grouped content; ring, never shadow.",
+   "html": "<div class=\"ds-card\"><strong>Red flags</strong><p style=\"margin:0.25rem 0 0\">None present.</p></div>",
+   "css": ".ds-card { display: flex; flex-direction: column; gap: 1rem; padding: 1rem 0; border-radius: 0.75rem; background: oklch(0.995 0.002 250); color: oklch(0.18 0.02 250); box-shadow: 0 0 0 1px color-mix(in oklab, oklch(0.18 0.02 250) 10%, transparent); font: 400 0.875rem/1.5 Geist, sans-serif; }"
+  },
+  {
+   "name": "Chip",
+   "kind": "chip",
+   "description": "Short status or category.",
+   "html": "<span class=\"ds-chip ds-chip-live\">Live</span> <span class=\"ds-chip ds-chip-beta\">Beta</span>",
+   "css": ".ds-chip { display: inline-flex; align-items: center; height: 1.5rem; padding: 0 0.5rem; border-radius: 999px; font: 700 0.6875rem/1 Geist, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; } .ds-chip-live { background: oklch(0.42 0.1 190); color: oklch(0.98 0.005 190); } .ds-chip-beta { border: 1px solid oklch(0.42 0.1 190); color: oklch(0.42 0.1 190); }"
+  },
+  {
+   "name": "Document Sheet",
+   "kind": "custom",
+   "description": "A printed form drawn on screen: serif, teal rule, labelled values, signature line, the system's only shadow.",
+   "html": "<article class=\"ds-sheet\"><header><h2>Minor ailment prescription</h2><span class=\"ds-sheet-tag\">Sample</span></header><div class=\"ds-sheet-label\">Rx</div><div class=\"ds-sheet-value\">Nitrofurantoin 100 mg</div><footer>Pharmacist signature</footer></article>",
+   "css": ".ds-sheet { display: flex; flex-direction: column; width: 320px; padding: 1.5rem 2rem 1.25rem; border-radius: 4px; background: oklch(0.995 0.002 250); color: oklch(0.18 0.02 250); font-family: Georgia, 'Times New Roman', serif; box-shadow: 0 20px 44px -22px rgba(28,43,43,0.45), 0 1px 0 rgba(28,43,43,0.08); transition: transform 300ms ease-out; } .ds-sheet:hover { transform: translateY(-8px); } @media (prefers-reduced-motion: reduce) { .ds-sheet { transition: none; } } .ds-sheet header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid oklch(0.42 0.1 190); } .ds-sheet h2 { margin: 0; font-size: 1.125rem; font-weight: 700; } .ds-sheet-tag { border: 1.5px solid oklch(0.42 0.1 190); border-radius: 4px; padding: 0.25rem 0.5rem; color: oklch(0.42 0.1 190); font: 700 0.75rem/1 Geist, sans-serif; letter-spacing: 0.07em; } .ds-sheet-label { margin-top: 1rem; font: 700 0.625rem/1 Geist, sans-serif; letter-spacing: 0.09em; text-transform: uppercase; color: oklch(0.5 0.02 250); } .ds-sheet-value { margin-top: 0.125rem; font-size: 1.3125rem; font-weight: 700; } .ds-sheet footer { margin-top: auto; padding-top: 0.375rem; border-top: 1px solid oklch(0.18 0.02 250); font-size: 0.6875rem; color: oklch(0.5 0.02 250); }"
+  },
+  {
+   "name": "Page Navigation",
+   "kind": "nav",
+   "description": "Landing page sticky bar.",
+   "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-mark\">Ontario Minor Ailments CDST</span><span class=\"ds-nav-links\"><a href=\"#\">How it works</a><a href=\"#\">Pricing</a><a href=\"#\">Sign in</a></span><button class=\"ds-btn-primary\">Create account</button></nav>",
+   "css": ".ds-nav { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 3rem; background: color-mix(in oklab, oklch(0.975 0.005 250) 95%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid color-mix(in oklab, oklch(0.90 0.015 250) 60%, transparent); font-family: Geist, sans-serif; } .ds-nav-mark { font-size: 0.9375rem; font-weight: 700; letter-spacing: -0.025em; white-space: nowrap; } .ds-nav-links { display: flex; gap: 1.5rem; } .ds-nav-links a { color: oklch(0.5 0.02 250); font-size: 0.875rem; text-decoration: none; } .ds-nav-links a:hover { color: oklch(0.18 0.02 250); } .ds-nav-links a:focus-visible { outline: 2px solid oklch(0.5 0.08 190); outline-offset: 2px; }"
+  }
+ ],
+ "narrative": {
+  "northStar": "The Protocol Colleague",
+  "overview": "The interface is a calm guide through a regulated clinical protocol: one screen, one job, no ornament. Density is moderate, colour is restrained to a single teal accent on cool near-white paper, and every surface is flat except paper. Authority comes from structure (ruled sections, labelled fields, set type), not from decoration.",
+  "keyCharacteristics": [
+   "Single teal accent on cool paper; red reserved for destructive and red-flag states.",
+   "Flat surfaces separated by 1px rules; shadows appear only under paper.",
+   "Geist sans everywhere; serif appears only inside rendered documents.",
+   "8px radius on controls, 12px on cards."
+  ],
+  "rules": [
+   {
+    "name": "The Red Is Reserved Rule",
+    "body": "`--destructive` is used only for destructive actions and red-flag states. It never decorates.",
+    "section": "colors"
+   },
+   {
+    "name": "The Paper-Only Shadow Rule",
+    "body": "No component casts a shadow. Only document sheets do.",
+    "section": "elevation"
+   }
+  ],
+  "dos": [
+   "Do keep each screen to one job and one primary action.",
+   "Do show critical state with text or an icon as well as colour.",
+   "Do respect `prefers-reduced-motion` (`motion-safe:` / `motion-reduce:`) on every transition.",
+   "Do keep serif type inside documents only."
+  ],
+  "donts": [
+   "Don't add shadows to buttons, cards, dialogs or nav.",
+   "Don't use `--destructive` for anything but destructive actions and red flags.",
+   "Don't introduce a second accent colour or a second sans family."
+  ]
+ }
+}

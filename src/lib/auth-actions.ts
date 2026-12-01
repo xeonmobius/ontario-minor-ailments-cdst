@@ -4,6 +4,8 @@ import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
 import { logAuditEvent } from "@/lib/audit-actions"
+import { grantBetaAccess } from "@/lib/supabase/admin"
+import { BETA_CLOSED, BETA_CODE_WRONG, betaAccessConfigured, betaCodeMatches } from "@/lib/beta-access"
 import type { ActionState } from "@/lib/action-state"
 
 export async function login(_prev: ActionState | null, formData: FormData) {
@@ -20,7 +22,7 @@ export async function login(_prev: ActionState | null, formData: FormData) {
 
   await logAuditEvent("auth.login")
   revalidatePath("/", "layout")
-  redirect("/")
+  redirect("/assess")
 }
 
 export async function signup(_prev: ActionState | null, formData: FormData) {
@@ -34,6 +36,11 @@ export async function signup(_prev: ActionState | null, formData: FormData) {
   const postalCode = formData.get("postalCode") as string
   const phone = formData.get("phone") as string
   const fax = (formData.get("fax") as string) || null
+
+  // Checked before anything is created: no account without a valid beta code.
+  if (!betaCodeMatches((formData.get("accessCode") as string) ?? "")) {
+    return { error: betaAccessConfigured() ? BETA_CODE_WRONG : BETA_CLOSED }
+  }
 
   const { data: authData, error: authError } = await supabase.auth.signUp({
     email,
@@ -89,12 +96,13 @@ export async function signup(_prev: ActionState | null, formData: FormData) {
         email,
         province: "Ontario",
       })
+      await grantBetaAccess(newPharmacy.id)
     }
   }
 
   await logAuditEvent("auth.signup", { pharmacy_name: pharmacyName })
   revalidatePath("/", "layout")
-  redirect("/")
+  redirect("/welcome")
 }
 
 export async function signupWithInvite(formData: FormData) {

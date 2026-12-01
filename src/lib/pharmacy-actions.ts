@@ -57,7 +57,7 @@ export async function switchPharmacy(pharmacyId: string) {
 
   await logAuditEvent("pharmacy.switched", { pharmacy_id: pharmacyId })
   revalidatePath("/", "layout")
-  redirect("/")
+  redirect("/assess")
 }
 
 export async function addPharmacy(_prev: ActionState | null, formData: FormData) {
@@ -112,7 +112,7 @@ export async function addPharmacy(_prev: ActionState | null, formData: FormData)
 
   await logAuditEvent("pharmacy.created", { pharmacy_id: newPharmacy.id, pharmacy_name: name })
   revalidatePath("/", "layout")
-  redirect("/")
+  redirect("/assess")
 }
 
 export async function leavePharmacy(pharmacyId: string) {
@@ -149,5 +149,5 @@ export async function leavePharmacy(pharmacyId: string) {
 
   await logAuditEvent("pharmacy.left", { pharmacy_id: pharmacyId })
   revalidatePath("/", "layout")
-  redirect("/")
+  redirect("/assess")
 }

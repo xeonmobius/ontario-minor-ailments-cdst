@@ -50,12 +50,12 @@ export async function requireAuth(): Promise<Profile> {
 export async function requireRole(...roles: PharmacyMemberRole[]): Promise<Profile> {
   const profile = await requireAuth()
   if (profile.isPlatformAdmin) return profile
-  if (!profile.activeRole || !roles.includes(profile.activeRole)) redirect("/")
+  if (!profile.activeRole || !roles.includes(profile.activeRole)) redirect("/assess")
   return profile
 }
 
 export async function requirePlatformAdmin(): Promise<Profile> {
   const profile = await requireAuth()
-  if (!profile.isPlatformAdmin) redirect("/")
+  if (!profile.isPlatformAdmin) redirect("/assess")
   return profile
 }

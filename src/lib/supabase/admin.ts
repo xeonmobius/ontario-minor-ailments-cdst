@@ -12,3 +12,20 @@ export function createAdminClient() {
     process.env.SUPABASE_SERVICE_ROLE_KEY!,
   )
 }
+
+/**
+ * Give a pharmacy that signed up with the beta code full access for the
+ * length of the beta, bypassing Polar. Service-role only: the tier trigger
+ * rejects writes from any other role.
+ */
+export async function grantBetaAccess(pharmacyId: string) {
+  const admin = createAdminClient()
+  const { error } = await admin
+    .from("pharmacies")
+    .update({ subscription_tier: "pro", subscription_status: "beta" })
+    .eq("id", pharmacyId)
+  // A status constraint we can't see from here must not leave the pharmacy locked.
+  if (error) {
+    await admin.from("pharmacies").update({ subscription_tier: "pro" }).eq("id", pharmacyId)
+  }
+}
