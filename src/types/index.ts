@@ -328,4 +328,141 @@ export interface AdaptationData {
   pharmacistName: string
   pharmacistLicense: string
   pharmacy: { name: string; address: string; phone: string; fax: string }
+
+// --- MedsCheck Annual -------------------------------------------------------
+// A medication review is about the medication list, so these carry
+// medications, allergies and the health card number. They belong to
+// MedsCheckData only — the minor-ailments PatientInfo stays free of them.
+
+export type MedsCheckMedType = "rx" | "otc" | "nhp"
+export type MedsCheckYesNo = "yes" | "no"
+
+export interface MedsCheckMedication {
+  id: string
+  name: string
+  strength: string
+  dosageForm: string
+  directions: string
+  indication: string
+  type: MedsCheckMedType | null
+  adherenceIssue: MedsCheckYesNo | null
+  patientComments: string
+  pharmacistNotes: string
+  recordComments: string
+}
+
+export interface MedsCheckDiscontinued {
+  id: string
+  name: string
+  strength: string
+  dosageForm: string
+  previousDirections: string
+  notes: string
+}
+
+/** A therapeutic issue row on the Worksheet. `issueType` is one of the ministry's texts. */
+export interface MedsCheckIssue {
+  id: string
+  issueType: string
+  conditionNotAddressed: string
+  suggestedTherapy: string
+  actionTaken: string
+}
+
+export interface MedsCheckProvider {
+  lastName: string
+  firstName: string
+  designation: string
+  phone: string
+  faxNumber: string
+  email: string
+}
+
+export interface MedsCheckAddress {
+  unitNo: string
+  streetNo: string
+  streetName: string
+  poBox: string
+  city: string
+  province: string
+  postalCode: string
+}
+
+export interface MedsCheckPatient {
+  lastName: string
+  firstName: string
+  gender: string
+  dateOfBirth: string
+  healthCardNumber: string
+  phone: string
+  email: string
+  address: MedsCheckAddress
+}
+
+export interface MedsCheckCaregiver {
+  lastName: string
+  firstName: string
+  phone: string
+  email: string
+  notes: string
+}
+
+/** One checkbox group on the Worksheet. For a single box, "yes" means ticked. */
+export interface MedsCheckFlag {
+  key: string
+  answer: MedsCheckYesNo | null
+  detail: string
+}
+
+export interface MedsCheckLifestyle {
+  tobacco: MedsCheckFlag
+  recreationalDrugs: MedsCheckFlag
+  alcohol: MedsCheckFlag
+  exercise: MedsCheckFlag
+  other: MedsCheckFlag
+  smokingCessation: boolean
+  cigarettesPerDay: string
+}
+
+export interface MedsCheckFollowUpProvider {
+  id: string
+  lastName: string
+  firstName: string
+  specialty: string
+}
+
+export interface MedsCheckData {
+  patient: MedsCheckPatient
+  caregiver: MedsCheckCaregiver
+  provider: MedsCheckProvider
+  allergies: string
+  noKnownAllergies: boolean
+  /** The patient's or agent's drawn signature, as a PNG image. Held in memory only; never persisted or logged. */
+  patientSignature: string | null
+  /** Set when the patient cannot sign on screen and will sign the printed Acknowledgement with a pen. */
+  signatureOnPaper: boolean
+  acknowledgementDate: string
+  medications: MedsCheckMedication[]
+  /** Set once the pharmacist confirms the patient qualifies despite fewer than three prescriptions. */
+  eligibilityConfirmed: boolean
+  discontinued: MedsCheckDiscontinued[]
+  noTherapeuticIssues: boolean
+  issues: MedsCheckIssue[]
+  lifestyle: MedsCheckLifestyle
+  comorbidities: string
+  clinicalNeed: string
+  characteristics: MedsCheckFlag[]
+  sources: MedsCheckFlag[]
+  checklist: MedsCheckFlag[]
+  followUpProviders: MedsCheckFollowUpProvider[]
+  summary: string
+  patientGoals: string
+  whatIWillDo: string
+  resources: string
+  otherFollowUp: string
+  reviewDate: string
+  reviewTime: string
+  pharmacistName: string
+  pharmacistLicense: string
+  pharmacy: { name: string; address: MedsCheckAddress; phone: string; fax: string }
 }
