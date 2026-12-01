@@ -16,13 +16,6 @@ import { isMeaningfulSignature, signatureBounds, type Stroke } from "@/lib/signa
  */
 export const SIGNATURE_PAD_ENABLED = false
 
-/**
- * Master switch for on-screen signature capture. When false, every flow that
- * used the pad falls back to print-and-pen: the pad renders a notice and
- * reports "no signature". Set to true to restore pad capture everywhere.
- */
-export const SIGNATURE_PAD_ENABLED = false
-
 interface SignaturePadProps {
   onChange: (dataUrl: string | null) => void
   ariaLabel?: string

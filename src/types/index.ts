@@ -328,6 +328,7 @@ export interface AdaptationData {
   pharmacistName: string
   pharmacistLicense: string
   pharmacy: { name: string; address: string; phone: string; fax: string }
+}
 
 // --- MedsCheck Annual -------------------------------------------------------
 // A medication review is about the medication list, so these carry
