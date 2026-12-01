@@ -240,3 +240,92 @@ export interface Invitation {
   expiresAt: string
   createdAt: string
 }
+
+// --- Prescription adaptation and renewal ------------------------------------
+// These carry allergies, medications and pregnancy/lactation status because
+// an adaptation or renewal decision is about them. They belong to
+// AdaptationData only — the minor-ailments PatientInfo stays free of them.
+
+export type AdaptationServiceType = "renewal" | "adaptation"
+
+export type AdaptationRxSource =
+  | "in_hand"
+  | "pharmacy_copy"
+  | "verbal_confirmation"
+  | "medical_record"
+
+export type AdaptationChangeElement = "dose" | "dosageForm" | "regimen" | "route"
+
+export interface AdaptationOriginalRx {
+  drugName: string
+  strength: string
+  dosageForm: string
+  dose: string
+  frequency: string
+  route: string
+  prescriberName: string
+  prescriberContact: string
+  dateWritten: string
+  dateReceived: string
+  originalQuantity: number
+  refills: number
+  isControlledSubstance: boolean
+  /** Null until the pharmacist selects which permitted kind of access applies. */
+  source: AdaptationRxSource | null
+}
+
+export interface AdaptationPatient {
+  name: string
+  address: string
+  city: string
+  province: string
+  postalCode: string
+  conditions: string
+  allergies: string
+  currentMedications: string
+  pregnancy: "yes" | "no" | "unknown" | "n/a"
+  lactation: "yes" | "no" | "unknown" | "n/a"
+  trigger: string
+}
+
+export interface AdaptationChange {
+  element: AdaptationChangeElement
+  from: string
+  to: string
+}
+
+export interface AdaptationDecision {
+  serviceType: AdaptationServiceType
+  quantity: number | null
+  daysSupply: number | null
+  refills: number | null
+  changes: AdaptationChange[]
+  newDirections: string
+  continuityRationale: string
+  changeRationale: string
+  guidelinesConsulted: string
+  labsConsidered: string
+  monitoringPlan: string
+  consentConfirmed: boolean
+}
+
+export interface AdaptationNotification {
+  prescriberName: string
+  prescriberContact: string
+  pcpName: string
+  pcpContact: string
+  method: "fax" | "hand" | "other"
+  patientAdvised: boolean
+}
+
+export interface AdaptationData {
+  /** The date the adapted/renewed prescription is issued — the date of the service. */
+  dateIssued: string
+  original: AdaptationOriginalRx
+  patient: AdaptationPatient
+  decision: AdaptationDecision
+  notification: AdaptationNotification
+  pharmacistName: string
+  pharmacistLicense: string
+  pharmacy: { name: string; address: string; phone: string; fax: string }
+}

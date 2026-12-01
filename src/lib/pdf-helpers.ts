@@ -8,6 +8,7 @@ import type { DocumentProps } from "@react-pdf/renderer"
 export async function downloadPdf(document: ReactElement<DocumentProps>, filename: string) {
   const { pdf } = await import("@react-pdf/renderer")
   const blob = await pdf(document).toBlob()
+  const bytes = new Uint8Array(await blob.arrayBuffer())
   const url = URL.createObjectURL(blob)
   const a = window.document.createElement("a")
   a.href = url
@@ -16,4 +17,5 @@ export async function downloadPdf(document: ReactElement<DocumentProps>, filenam
   a.click()
   window.document.body.removeChild(a)
   setTimeout(() => URL.revokeObjectURL(url), 1000)
+  return bytes
 }

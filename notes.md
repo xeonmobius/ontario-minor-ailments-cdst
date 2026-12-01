@@ -11,3 +11,4 @@
 - [x] #22 vaccination-workflow (DONE 2026-06-25 — gnhf 9)
 - [x] Polar billing: per-pharmacy pay-to-use (DONE 2026-11-04 — spec 2026-11-03, ADR 0001; deployed to https://cdst-app.vercel.app, sandbox-verified end-to-end)
   - Pending: run supabase/migrations/APPLY-ALL.sql in the SQL editor; set Supabase Auth Site URL to https://cdst-app.vercel.app
+- [x] Prescription adaptation & renewal (DONE 2026-11-29 — spec `docs/superpowers/specs/2026-11-29-adaptation-renewal-design.md`, plan `docs/superpowers/plans/2026-11-29-adaptation-renewal.md`, branch `specs/adaptation-renewal`). Two flows: `/renew` and `/adapt` (five steps each, shared data model and rules). Prescription + prescriber-notification PDFs; audit event `adaptation.performed` (fingerprint of the notification). OCP guideline implemented per spec §2; owner eye-check of both PDFs against OCP's prescription-contents list still to do before clinical use. Audit migration `202611291400` must be run.

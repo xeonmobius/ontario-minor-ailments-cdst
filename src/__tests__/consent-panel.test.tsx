@@ -77,51 +77,25 @@ describe("ConsentPanel", () => {
     expect(last!.statementVersion).toBe(CONSENT_STATEMENT_VERSION)
   })
 
-  it("defaults an In-Person encounter to signature capture and requires a stroke", () => {
-    // Stub the pad as two clickable buttons: Sign emits a PNG data URL, Clear nulls it.
-    SignaturePadStub.mockImplementation(
-      ({ onChange }: { onChange: (d: string | null) => void }) => (
-        <>
-          <button data-testid="stub-sig" type="button" onClick={() => onChange("data:image/png;base64,iVBOR==")}>Sign</button>
-          <button data-testid="stub-clear" type="button" onClick={() => onChange(null)}>Clear</button>
-        </>
-      ),
-    )
+  it("defaults every encounter to verbal attestation with the printed form pen-signed", () => {
     const onChange = vi.fn()
-    const { container, getByTestId } = renderPanel(onChange, { encounterType: "In-Person" })
+    const { container } = renderPanel(onChange, { encounterType: "In-Person" })
     check(container, "consent-consent_to_assess")
     check(container, "consent-consent_to_record")
     type(container, "consent-signer-name", "Jane Doe")
-    // No signature yet → still invalid
-    expect(onChange).toHaveBeenLastCalledWith(null)
-
-    // The signature pad (stubbed) is rendered for In-Person default
-    expect(SignaturePadStub).toHaveBeenCalled()
-    fireEvent.click(getByTestId("stub-sig"))
+    // Verbal attestation completes the capture.
+    check(container, "consent-verbal-attest")
+    // On-screen capture is disabled: verbal attestation is the default, and
+    // the capture method is emitted immediately once the consent boxes hold.
     const last = onChange.mock.calls.at(-1)?.[0] as ConsentCapture | null
     expect(last).not.toBeNull()
-    expect(last!.captureMethod).toBe("signature")
-    expect(last!.signatureDataUrl).toBe("data:image/png;base64,iVBOR==")
+    expect(last!.captureMethod).toBe("verbal_attested")
+    expect(last!.signatureDataUrl).toBeNull()
+    expect(container.textContent).toContain("sign it with a pen")
+    // No pad is rendered.
+    expect(container.querySelector("[data-testid='stub-sig']")).toBeNull()
   })
 
-  it("clearing the signature reverts to invalid", () => {
-    SignaturePadStub.mockImplementation(
-      ({ onChange }: { onChange: (d: string | null) => void }) => (
-        <>
-          <button data-testid="stub-sig" type="button" onClick={() => onChange("data:image/png;base64,iVBOR==")}>Sign</button>
-          <button data-testid="stub-clear" type="button" onClick={() => onChange(null)}>Clear</button>
-        </>
-      ),
-    )
-    const onChange = vi.fn()
-    const { container, getByTestId } = renderPanel(onChange, { encounterType: "In-Person" })
-    check(container, "consent-consent_to_assess")
-    check(container, "consent-consent_to_record")
-    type(container, "consent-signer-name", "Jane Doe")
-    fireEvent.click(getByTestId("stub-sig"))
-    fireEvent.click(getByTestId("stub-clear"))
-    expect(onChange).toHaveBeenLastCalledWith(null)
-  })
 
   it("shows the SDM attestation clause only when the signer is not the patient", () => {
     const onChange = vi.fn()
