@@ -35,10 +35,36 @@ describe("describeAuditEvent", () => {
     expect(described.who).toBe("Team member")
   })
 
+  it("describes adaptation.performed with service type, notification status, and fingerprint", () => {
+    const fingerprint = "c".repeat(64)
+    const renewal = describeAuditEvent(
+      row("adaptation.performed", {
+        service_type: "renewal",
+        prescriber_notified: "yes",
+        notification_fingerprint: fingerprint,
+      }),
+      "Jane Doe",
+    )
+    expect(renewal.title).toBe("Prescription adapted or renewed")
+    expect(renewal.details).toEqual(["Service type: Renewal", "Prescriber notified"])
+    expect(renewal.fingerprint).toBe(fingerprint)
+
+    const adaptation = describeAuditEvent(
+      row("adaptation.performed", {
+        service_type: "adaptation",
+        prescriber_notified: "no",
+        notification_fingerprint: fingerprint,
+      }),
+      "Jane Doe",
+    )
+    expect(adaptation.details).toEqual(["Service type: Adaptation", "Prescriber notification not required"])
+  })
+
   it("gives every event type the app writes a readable title", () => {
     for (const type of Object.keys(EVENT_TITLES)) expect(EVENT_TITLES[type].length).toBeGreaterThan(3)
     expect(describeAuditEvent(row("auth.login", { method: "password" }), "Jane Doe").title).toBe("Signed in")
     expect(describeAuditEvent(row("vaccination.administered"), "Jane Doe").title).toBe("Vaccination administered")
+    expect(describeAuditEvent(row("adaptation.performed"), "Jane Doe").title).toBe("Prescription adapted or renewed")
   })
 
   it("shows an event type it does not know as its raw name rather than hiding it", () => {
@@ -53,6 +79,52 @@ describe("describeAuditEvent", () => {
   it("renders nothing as [object Object] if a value is ever nested", () => {
     const described = describeAuditEvent(row("export.requested", { format: { a: 1 } }), "Jane Doe")
     expect(described.details.join(" ")).not.toContain("[object Object]")
+  })
+
+  it("strips PHI keys and redacts OHIP patterns from metadata", () => {
+    const known = describeAuditEvent(
+      row("pharmacy.created", {
+        pharmacy_name: "1234-567-890",
+        patient_name: "John Smith",
+        ohip: "1234-567-890 AB",
+        dob: "1985-04-12",
+      }),
+      "Jane Doe",
+    )
+    expect(known.details).toEqual(["Pharmacy name: [REDACTED]"])
+
+    const unknown = describeAuditEvent(
+      row("future.event", {
+        patient_name: "John Smith",
+        ohip: "9999-888-777",
+        dob: "1985-04-12",
+        note: "1234-567-890",
+      }),
+      "Jane Doe",
+    )
+    expect(unknown.details).toEqual(["Note: [REDACTED]"])
+  })
+
+  it("masks staff emails in auth.email_change and team.invite_created", () => {
+    const emailChange = describeAuditEvent(
+      row("auth.email_change", {
+        old_email: "old.user@example.com",
+        new_email: "new.user@example.com",
+      }),
+      "Jane Doe",
+    )
+    expect(emailChange.details).toEqual([
+      "Old email: o***@example.com",
+      "New email: n***@example.com",
+    ])
+
+    const invite = describeAuditEvent(
+      row("team.invite_created", {
+        invite_email: "colleague@pharmacy.ca",
+      }),
+      "Jane Doe",
+    )
+    expect(invite.details).toEqual(["Invite email: c***@pharmacy.ca"])
   })
 })
 

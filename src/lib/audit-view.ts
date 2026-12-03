@@ -1,8 +1,10 @@
+import { sanitizeAuditMetadataForDisplay } from "@/lib/audit-sanitize"
+
 /**
- * Turns audit log rows into plain words for the audit log screen.
+ * Turns audit log rows into plain words for the audit log screen and CSV export.
  *
- * The log holds no patient information, so nothing here has to be hidden;
- * this only chooses how each event is described.
+ * All metadata is passed through `sanitizeAuditMetadataForDisplay` first so
+ * PHI keys/values are stripped/redacted and staff emails are masked before rendering.
  */
 
 export interface AuditRow {
@@ -21,8 +23,10 @@ export interface DescribedAuditEvent {
   title: string
   /** One short sentence or "Key: value" line per detail. */
   details: string[]
-  /** For a MedsCheck signing: the fingerprint of the Acknowledgement that was produced. */
+  /** For MedsCheck or Adaptation signings: the SHA-256 fingerprint of the document produced. */
   fingerprint?: string
+  /** Label shown above the fingerprint when present. */
+  fingerprintLabel?: string
 }
 
 /** Every event type the app writes, in plain words. */
@@ -46,6 +50,7 @@ export const EVENT_TITLES: Record<string, string> = {
   "consent.captured": "Patient consent recorded",
   "signature.applied": "Pharmacist signature applied",
   "vaccination.administered": "Vaccination administered",
+  "adaptation.performed": "Prescription adapted or renewed",
   "medscheck.forms_generated": "MedsCheck forms generated",
 }
 
@@ -59,15 +64,29 @@ const PHARMACIST_SIGNATURE = {
   on_paper: "Pharmacist signed on paper",
 }
 
+const ADAPTATION_SERVICE_TYPES: Record<string, string> = {
+  renewal: "Service type: Renewal",
+  adaptation: "Service type: Adaptation",
+}
+
+const ADAPTATION_PRESCRIBER_NOTIFIED: Record<string, string> = {
+  yes: "Prescriber notified",
+  true: "Prescriber notified",
+  no: "Prescriber notification not required",
+  false: "Prescriber notification not required",
+}
+
 const MEDSCHECK_EVENT = "medscheck.forms_generated"
+const ADAPTATION_EVENT = "adaptation.performed"
 
 export function describeAuditEvent(row: AuditRow, actorName: string | null): DescribedAuditEvent {
-  const metadata = row.metadata ?? {}
+  const metadata = sanitizeAuditMetadataForDisplay(row.event_type, row.metadata)
   const base = {
     id: row.id,
     who: actorName ?? "Team member",
     title: EVENT_TITLES[row.event_type] ?? row.event_type,
   }
+
   if (row.event_type === MEDSCHECK_EVENT) {
     const details: string[] = []
     if (PATIENT_SIGNATURE[metadata.patient_signature as keyof typeof PATIENT_SIGNATURE]) {
@@ -76,27 +95,51 @@ export function describeAuditEvent(row: AuditRow, actorName: string | null): Des
     if (PHARMACIST_SIGNATURE[metadata.pharmacist_signature as keyof typeof PHARMACIST_SIGNATURE]) {
       details.push(PHARMACIST_SIGNATURE[metadata.pharmacist_signature as keyof typeof PHARMACIST_SIGNATURE])
     }
-    const fingerprint = typeof metadata.acknowledgement_fingerprint === "string" ? metadata.acknowledgement_fingerprint : undefined
-    return { ...base, details, fingerprint }
+    const fingerprint =
+      typeof metadata.acknowledgement_fingerprint === "string"
+        ? metadata.acknowledgement_fingerprint
+        : undefined
+    return {
+      ...base,
+      details,
+      fingerprint,
+      ...(fingerprint ? { fingerprintLabel: "Acknowledgement fingerprint" } : {}),
+    }
   }
+
+  if (row.event_type === ADAPTATION_EVENT) {
+    const details: string[] = []
+    if (metadata.service_type) {
+      details.push(
+        ADAPTATION_SERVICE_TYPES[metadata.service_type] ??
+          `${humanize("service_type")}: ${metadata.service_type}`,
+      )
+    }
+    if (metadata.prescriber_notified) {
+      details.push(
+        ADAPTATION_PRESCRIBER_NOTIFIED[metadata.prescriber_notified] ??
+          `${humanize("prescriber_notified")}: ${metadata.prescriber_notified}`,
+      )
+    }
+    const fingerprint =
+      typeof metadata.notification_fingerprint === "string"
+        ? metadata.notification_fingerprint
+        : undefined
+    return {
+      ...base,
+      details,
+      fingerprint,
+      ...(fingerprint ? { fingerprintLabel: "Notification fingerprint" } : {}),
+    }
+  }
+
   return { ...base, details: genericDetails(metadata) }
 }
 
-function genericDetails(metadata: Record<string, unknown>): string[] {
+function genericDetails(metadata: Record<string, string>): string[] {
   return Object.entries(metadata)
     .filter(([, value]) => value !== null && value !== undefined && value !== "")
-    .map(([key, value]) => `${humanize(key)}: ${show(value)}`)
-}
-
-function show(value: unknown): string {
-  if (typeof value === "object" && value !== null) {
-    try {
-      return JSON.stringify(value)
-    } catch {
-      return "—"
-    }
-  }
-  return String(value)
+    .map(([key, value]) => `${humanize(key)}: ${value}`)
 }
 
 /** `pharmacy_name` becomes `Pharmacy name`. */
