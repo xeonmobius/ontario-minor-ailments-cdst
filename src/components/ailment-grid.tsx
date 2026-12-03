@@ -1,5 +1,3 @@
-"use client"
-
 import { ailments } from "@/lib/ailments"
 import { AilmentCard } from "@/components/ailment-card"
 

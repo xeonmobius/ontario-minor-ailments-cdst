@@ -248,12 +248,20 @@ function Footer() {
     <footer className="border-t border-border">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-6 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between lg:px-12">
         <p>Ontario Minor Ailments CDST · For Ontario pharmacists</p>
-        <p>
-          Already have an account?{" "}
-          <Link href="/login" className="font-medium text-foreground underline-offset-4 hover:underline">
-            Sign in
+        <div className="flex flex-wrap items-center gap-4">
+          <Link href="/terms" className="underline-offset-4 hover:text-foreground hover:underline">
+            Terms of Service
           </Link>
-        </p>
+          <Link href="/privacy" className="underline-offset-4 hover:text-foreground hover:underline">
+            Privacy Policy
+          </Link>
+          <p>
+            Already have an account?{" "}
+            <Link href="/login" className="font-medium text-foreground underline-offset-4 hover:underline">
+              Sign in
+            </Link>
+          </p>
+        </div>
       </div>
     </footer>
   )

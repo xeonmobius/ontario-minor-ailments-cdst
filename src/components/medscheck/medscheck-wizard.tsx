@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import dynamic from "next/dynamic"
 import { cn } from "@/lib/utils"
 import type { MedsCheckData, PharmacyDefaults } from "@/types"
 import { createEmptyMedsCheck } from "@/lib/medscheck/defaults"
@@ -10,7 +11,15 @@ import { Button } from "@/components/ui/button"
 import { StepPatient } from "./step-patient"
 import { StepMedications } from "./step-medications"
 import { StepReview } from "./step-review"
-import { StepGenerate } from "./step-generate"
+
+const StepGenerate = dynamic(
+  () => import("./step-generate").then((m) => m.StepGenerate),
+  {
+    loading: () => (
+      <p className="text-sm text-muted-foreground">Loading document generator…</p>
+    ),
+  },
+)
 
 const STEP_LABELS = ["Patient", "Medications", "Review notes", "Generate"]
 

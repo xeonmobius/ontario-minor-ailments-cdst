@@ -4,8 +4,9 @@ import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
 import { logAuditEvent } from "@/lib/audit-actions"
-import { grantBetaAccess } from "@/lib/supabase/admin"
+import { createAdminClient, grantBetaAccess } from "@/lib/supabase/admin"
 import { BETA_CLOSED, BETA_CODE_WRONG, betaAccessConfigured, betaCodeMatches } from "@/lib/beta-access"
+import { hasAcceptedTerms, LEGAL_VERSION, TERMS_REQUIRED_ERROR } from "@/lib/legal"
 import type { ActionState } from "@/lib/action-state"
 
 export async function login(_prev: ActionState | null, formData: FormData) {
@@ -42,10 +43,22 @@ export async function signup(_prev: ActionState | null, formData: FormData) {
     return { error: betaAccessConfigured() ? BETA_CODE_WRONG : BETA_CLOSED }
   }
 
+  if (!hasAcceptedTerms(formData)) {
+    return { error: TERMS_REQUIRED_ERROR }
+  }
+
+  // Clear any existing browser session first so a previously signed-in user
+  // never bleeds into the new account's onboarding if email confirmation is on.
+  await supabase.auth.signOut()
+
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://cdst-app.vercel.app").replace(/\/$/, "")
+  const termsAcceptedAt = new Date().toISOString()
+
   const { data: authData, error: authError } = await supabase.auth.signUp({
     email,
     password,
     options: {
+      emailRedirectTo: `${siteUrl}/auth/callback?next=/welcome`,
       data: {
         full_name: fullName,
         role: "owner",
@@ -56,6 +69,8 @@ export async function signup(_prev: ActionState | null, formData: FormData) {
         postal_code: postalCode,
         phone,
         fax,
+        terms_version: LEGAL_VERSION,
+        terms_accepted_at: termsAcceptedAt,
       },
     },
   })
@@ -65,47 +80,124 @@ export async function signup(_prev: ActionState | null, formData: FormData) {
   }
 
   if (authData.user) {
-    const { data: newPharmacy } = await supabase
-      .from("pharmacies")
-      .insert({
-        name: pharmacyName,
-        address,
-        city,
-        province: "Ontario",
-        postal_code: postalCode,
-        phone,
-        fax,
-        created_by: authData.user.id,
-      })
-      .select("id")
-      .single()
+    // Provision via service-role so this works even when email confirmation is
+    // enabled and authData.session is null.
+    const admin = createAdminClient()
 
-    if (newPharmacy) {
-      // Membership must exist before the profiles upsert: the privilege guard
-      // (critical fix 2, 2026-11-05) validates pharmacy_id against active
-      // memberships.
-      await supabase.from("pharmacy_members").insert({
-        user_id: authData.user.id,
-        pharmacy_id: newPharmacy.id,
-        role: "owner",
-      })
-      await supabase.from("profiles").upsert({
-        id: authData.user.id,
-        pharmacy_id: newPharmacy.id,
-        full_name: fullName,
-        email,
-        province: "Ontario",
-      })
-      await grantBetaAccess(newPharmacy.id)
+    const { data: existingProfile } = await admin
+      .from("profiles")
+      .select("pharmacy_id")
+      .eq("id", authData.user.id)
+      .maybeSingle()
+
+    let pharmacyId = existingProfile?.pharmacy_id ?? null
+
+    if (!pharmacyId) {
+      const { data: newPharmacy, error: pharmacyError } = await admin
+        .from("pharmacies")
+        .insert({
+          name: pharmacyName,
+          address,
+          city,
+          province: "Ontario",
+          postal_code: postalCode,
+          phone,
+          fax,
+          created_by: authData.user.id,
+          subscription_status: "inactive",
+          subscription_tier: "basic",
+        })
+        .select("id")
+        .single()
+
+      if (pharmacyError || !newPharmacy) {
+        return { error: pharmacyError?.message || "Failed to create pharmacy." }
+      }
+      pharmacyId = newPharmacy.id
     }
+
+    // Membership must exist before the profiles upsert: the privilege guard
+    // (critical fix 2, 2026-11-05) validates pharmacy_id against active
+    // memberships.
+    const { error: memberError } = await admin
+      .from("pharmacy_members")
+      .upsert(
+        {
+          user_id: authData.user.id,
+          pharmacy_id: pharmacyId,
+          role: "owner",
+        },
+        { onConflict: "user_id,pharmacy_id" },
+      )
+
+    if (memberError) {
+      return { error: memberError.message }
+    }
+
+    const { error: profileError } = await admin.from("profiles").upsert({
+      id: authData.user.id,
+      pharmacy_id: pharmacyId,
+      full_name: fullName,
+      email,
+      province: "Ontario",
+    })
+
+    if (profileError) {
+      return { error: profileError.message }
+    }
+
+    await grantBetaAccess(pharmacyId)
   }
 
-  await logAuditEvent("auth.signup", { pharmacy_name: pharmacyName })
+  await logAuditEvent("auth.signup", { pharmacy_name: pharmacyName, terms_version: LEGAL_VERSION })
   revalidatePath("/", "layout")
+
+  if (!authData.session) {
+    const firstName = fullName.trim().split(/\s+/)[0] || undefined
+    return { success: true, email, firstName }
+  }
+
   redirect("/welcome")
 }
 
+export async function saveLicenceNumber(_prev: ActionState | null, formData: FormData) {
+  const licence = ((formData.get("provincialLicense") as string) ?? "").trim()
+  if (!licence) {
+    return { error: "Please enter your OCP licence number." }
+  }
+
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) {
+    return { error: "Not signed in." }
+  }
+
+  const { error } = await supabase
+    .from("profiles")
+    .update({ provincial_license: licence })
+    .eq("id", user.id)
+
+  if (error) {
+    return { error: error.message }
+  }
+
+  revalidatePath("/welcome")
+  revalidatePath("/assess")
+  return { success: true }
+}
+
+export async function signOutForSignup() {
+  const supabase = await createClient()
+  await supabase.auth.signOut()
+  revalidatePath("/", "layout")
+  redirect("/signup")
+}
+
 export async function signupWithInvite(formData: FormData) {
+  if (!hasAcceptedTerms(formData)) {
+    return { error: TERMS_REQUIRED_ERROR }
+  }
+
   const supabase = await createClient()
   const email = formData.get("email") as string
   const password = formData.get("password") as string
@@ -154,6 +246,8 @@ export async function signupWithInvite(formData: FormData) {
         province,
         pharmacy_id: invite.pharmacy_id,
         invite_token: token,
+        terms_version: LEGAL_VERSION,
+        terms_accepted_at: new Date().toISOString(),
       },
     },
   })

@@ -1,27 +1,26 @@
-import { Document, Page, StyleSheet, Text, View } from "@react-pdf/renderer"
-import type { AdaptationData } from "@/types"
+import { Document, Page } from "@react-pdf/renderer"
+import type { AdaptationChangeElement, AdaptationData } from "@/types"
+import {
+  Col,
+  Columns,
+  Field,
+  NoteBlock,
+  PdfBanner,
+  PdfHeader,
+  PdfTable,
+  PharmacyBlock,
+  PhipaFooter,
+  SectionLabel,
+  SignatureRow,
+  pdfStyles,
+} from "@/components/pdf/pdf-kit"
 
-const TEAL = "#0f766e"
-const DARK = "#1c2b2b"
-const MUTED = "#5b6b6b"
-
-const styles = StyleSheet.create({
-  page: { padding: 28, fontSize: 8.5, fontFamily: "Helvetica", color: DARK, lineHeight: 1.35 },
-  headerRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 4 },
-  title: { fontSize: 14, fontFamily: "Helvetica-Bold", color: TEAL, letterSpacing: 1.2 },
-  badge: { fontSize: 6.5, fontFamily: "Helvetica-Bold", color: TEAL, borderWidth: 1, borderColor: TEAL, borderRadius: 2, paddingHorizontal: 5, paddingVertical: 1.5 },
-  divider: { borderBottomWidth: 1.5, borderBottomColor: TEAL, marginBottom: 8 },
-  subtitle: { fontSize: 7, color: MUTED, marginTop: 1, marginBottom: 4 },
-  section: { fontSize: 8, fontFamily: "Helvetica-Bold", color: TEAL, marginTop: 8, marginBottom: 3 },
-  row: { flexDirection: "row", marginBottom: 3 },
-  label: { fontSize: 7, color: MUTED, width: 110 },
-  value: { fontSize: 8.5, fontFamily: "Helvetica-Bold", flex: 1 },
-  valuePlain: { fontSize: 8.5, flex: 1 },
-  changeLine: { fontSize: 8.5, marginBottom: 2 },
-  arrow: { color: TEAL, fontFamily: "Helvetica-Bold" },
-  signatureLine: { marginTop: 24, borderTopWidth: 1, borderTopColor: DARK, width: 240, paddingTop: 3, fontSize: 7, color: MUTED },
-  disclaimer: { marginTop: 14, fontSize: 6.5, color: MUTED, lineHeight: 1.4 },
-})
+const ELEMENT_LABELS: Record<AdaptationChangeElement, string> = {
+  dose: "Dose",
+  dosageForm: "Dosage form",
+  regimen: "Regimen",
+  route: "Route",
+}
 
 /**
  * The new prescription document for an adapted or renewed prescription.
@@ -31,149 +30,149 @@ const styles = StyleSheet.create({
  */
 export function AdaptationPrescriptionPdf({ data }: { data: AdaptationData }) {
   const { original, patient, decision, notification, pharmacy } = data
-  const heading = decision.serviceType === "adaptation" ? "Adapted Prescription" : "Renewed Prescription"
-  const originalTotal = original.originalQuantity + original.refills
-  const changes = decision.changes.filter((c) => c.to.trim() !== "" && c.to.trim() !== c.from.trim())
+  const isAdapt = decision.serviceType === "adaptation"
+  const heading = isAdapt ? "Adapted Prescription" : "Renewed Prescription"
+  const subtitle = isAdapt
+    ? "Pharmacist adaptation under O. Reg. 256/24"
+    : "Pharmacist renewal for continuity of care under O. Reg. 256/24"
+
+  const bannerText = [original.drugName, original.strength].filter(Boolean).join(" ")
+  const patientAddress = [patient.address, patient.city, patient.province, patient.postalCode]
+    .filter(Boolean)
+    .join(", ")
+  const strengthForm = [original.strength, original.dosageForm].filter(Boolean).join(" — ") || "—"
+  const changes = decision.changes.filter(
+    (c) => c.to.trim() !== "" && c.to.trim() !== c.from.trim(),
+  )
+  const rationale = isAdapt ? decision.changeRationale : decision.continuityRationale
+  const guidelinesLabs = [
+    decision.guidelinesConsulted ? `Guidelines: ${decision.guidelinesConsulted}` : "",
+    decision.labsConsidered ? `Labs: ${decision.labsConsidered}` : "",
+  ]
+    .filter(Boolean)
+    .join(" | ")
+
+  const deliveryMethod =
+    notification.method === "fax"
+      ? "fax"
+      : notification.method === "hand"
+        ? "patient delivery"
+        : "other"
 
   return (
     <Document>
-      <Page size="LETTER" style={styles.page}>
-        <View style={styles.headerRow}>
-          <Text style={styles.title}>{heading}</Text>
-          <Text style={styles.badge}>CONFIDENTIAL — PHIPA</Text>
-        </View>
-        <Text style={styles.subtitle}>
-          Issued {decision.serviceType === "adaptation" ? "as an adaptation of" : "as a renewal of"} the prescription
-          written by {original.prescriberName} on {original.dateWritten}.
-        </Text>
-        <View style={styles.divider} />
-        <View style={styles.row}>
-          <Text style={styles.label}>Date issued</Text>
-          <Text style={styles.valuePlain}>{data.dateIssued}</Text>
-        </View>
+      <Page size="LETTER" style={pdfStyles.page}>
+        <PdfHeader title={heading} subtitle={subtitle} meta={[`Issued ${data.dateIssued}`]} />
 
-        <Text style={styles.section}>PATIENT</Text>
-        <View style={styles.row}>
-          <Text style={styles.label}>Name</Text>
-          <Text style={styles.value}>{patient.name}</Text>
-        </View>
-        <View style={styles.row}>
-          <Text style={styles.label}>Address</Text>
-          <Text style={styles.valuePlain}>{[patient.address, patient.city, patient.province, patient.postalCode].filter(Boolean).join(", ")}</Text>
-        </View>
+        <PdfBanner>{bannerText}</PdfBanner>
 
-        <Text style={styles.section}>DRUG</Text>
-        <View style={styles.row}>
-          <Text style={styles.label}>Drug</Text>
-          <Text style={styles.value}>{original.drugName}</Text>
-        </View>
-        <View style={styles.row}>
-          <Text style={styles.label}>Strength / form</Text>
-          <Text style={styles.valuePlain}>{[original.strength, original.dosageForm].filter(Boolean).join(" — ")}</Text>
-        </View>
-        {decision.serviceType === "adaptation" ? (
-          <View>
-            <View style={styles.row}>
-              <Text style={styles.label}>Changes</Text>
-              <View style={styles.valuePlain}>
-                {changes.map((c) => (
-                  <Text key={c.element} style={styles.changeLine}>
-                    {c.element}: {c.from} <Text style={styles.arrow}>→</Text> {c.to}
-                  </Text>
-                ))}
-              </View>
-            </View>
-            <View style={styles.row}>
-              <Text style={styles.label}>Directions</Text>
-              <Text style={styles.value}>{decision.newDirections}</Text>
-            </View>
-          </View>
+        <PharmacyBlock
+          name={pharmacy.name}
+          addressLine={pharmacy.address}
+          phone={pharmacy.phone}
+          fax={pharmacy.fax}
+          pharmacistName={data.pharmacistName}
+          licenseLabel="OCP Reg#"
+          license={data.pharmacistLicense}
+        />
+
+        <Columns>
+          <Col>
+            <SectionLabel>Patient</SectionLabel>
+            <Field label="Name" value={patient.name} />
+            <Field label="Address" value={patientAddress} />
+          </Col>
+          <Col>
+            <SectionLabel>Original Prescription</SectionLabel>
+            <Field label="Prescriber" value={original.prescriberName} labelWidth={60} />
+            <Field label="Contact" value={original.prescriberContact} labelWidth={60} />
+            <Field label="Written" value={original.dateWritten} labelWidth={60} />
+            {original.isControlledSubstance ? (
+              <Field label="Received" value={original.dateReceived} labelWidth={60} />
+            ) : null}
+            {original.originalQuantity > 0 ? (
+              <Field
+                label="Original qty"
+                value={`${original.originalQuantity} + ${original.refills} refill(s)`}
+                labelWidth={60}
+              />
+            ) : null}
+          </Col>
+        </Columns>
+
+        <SectionLabel>Prescription</SectionLabel>
+        {isAdapt ? (
+          <>
+            <PdfTable
+              headers={["Drug", "Strength / Form", "New Directions (Sig)"]}
+              rows={[[original.drugName, strengthForm, decision.newDirections]]}
+              flex={[1.4, 1.1, 3]}
+            />
+            {changes.length > 0 ? (
+              <>
+                <SectionLabel>Changes Made</SectionLabel>
+                <PdfTable
+                  headers={["Element", "Original", "New"]}
+                  rows={changes.map((c) => [ELEMENT_LABELS[c.element], c.from || "—", c.to])}
+                  flex={[1, 2, 2]}
+                />
+              </>
+            ) : null}
+          </>
         ) : (
-          <View>
-            <View style={styles.row}>
-              <Text style={styles.label}>Quantity</Text>
-              <Text style={styles.valuePlain}>
-                {decision.quantity} ({decision.daysSupply} days supply)
-              </Text>
-            </View>
-            <View style={styles.row}>
-              <Text style={styles.label}>Refills</Text>
-              <Text style={styles.valuePlain}>{decision.refills ?? 0}</Text>
-            </View>
-            <View style={styles.row}>
-              <Text style={styles.label}>Directions</Text>
-              <Text style={styles.value}>{original.frequency ? `${original.dose} ${original.frequency}`.trim() : original.dose}</Text>
-            </View>
-          </View>
+          <PdfTable
+            headers={["Drug", "Strength / Form", "Directions (Sig)", "Qty", "Days Supply", "Refills"]}
+            rows={[
+              [
+                original.drugName,
+                strengthForm,
+                [original.dose, original.frequency].filter(Boolean).join(" ") ||
+                  "As per original prescription",
+                String(decision.quantity ?? ""),
+                `${decision.daysSupply} days`,
+                String(decision.refills ?? 0),
+              ],
+            ]}
+            flex={[1.4, 1.1, 2, 0.6, 0.8, 0.6]}
+          />
         )}
-        <View style={styles.row}>
-          <Text style={styles.label}>Original prescription</Text>
-          <Text style={styles.valuePlain}>
-            Written by {original.prescriberName} on {original.dateWritten}; original quantity {original.originalQuantity} with {original.refills} refill(s) (total {originalTotal}).
-          </Text>
-        </View>
 
-        <Text style={styles.section}>RATIONALE AND MONITORING</Text>
-        <View style={styles.row}>
-          <Text style={styles.label}>
-            {decision.serviceType === "adaptation" ? "Rationale" : "Continuity rationale"}
-          </Text>
-          <Text style={styles.valuePlain}>
-            {decision.serviceType === "adaptation" ? decision.changeRationale : decision.continuityRationale}
-          </Text>
-        </View>
-        {decision.guidelinesConsulted ? (
-          <View style={styles.row}>
-            <Text style={styles.label}>Guidelines consulted</Text>
-            <Text style={styles.valuePlain}>{decision.guidelinesConsulted}</Text>
-          </View>
+        <Columns>
+          <Col>
+            <NoteBlock title="Rationale">{rationale}</NoteBlock>
+          </Col>
+          <Col>
+            {decision.monitoringPlan ? (
+              <NoteBlock title="Follow-up & Monitoring">{decision.monitoringPlan}</NoteBlock>
+            ) : null}
+          </Col>
+        </Columns>
+
+        {guidelinesLabs ? (
+          <NoteBlock title="Guidelines & Labs">{guidelinesLabs}</NoteBlock>
         ) : null}
-        {decision.labsConsidered ? (
-          <View style={styles.row}>
-            <Text style={styles.label}>Labs / tests considered</Text>
-            <Text style={styles.valuePlain}>{decision.labsConsidered}</Text>
-          </View>
-        ) : null}
-        <View style={styles.row}>
-          <Text style={styles.label}>Follow-up plan</Text>
-          <Text style={styles.valuePlain}>{decision.monitoringPlan}</Text>
-        </View>
 
-        <Text style={styles.section}>PRESCRIBER OF RECORD</Text>
-        <View style={styles.row}>
-          <Text style={styles.label}>Pharmacist</Text>
-          <Text style={styles.value}>{data.pharmacistName}</Text>
-        </View>
-        <View style={styles.row}>
-          <Text style={styles.label}>OCP Registration No.</Text>
-          <Text style={styles.valuePlain}>{data.pharmacistLicense}</Text>
-        </View>
-        <View style={styles.row}>
-          <Text style={styles.label}>Pharmacy</Text>
-          <Text style={styles.valuePlain}>
-            {pharmacy.name}
-            {pharmacy.address ? ` — ${pharmacy.address}` : ""}
-            {pharmacy.phone ? ` — ${pharmacy.phone}` : ""}
-          </Text>
-        </View>
-        <View style={styles.row}>
-          <Text style={styles.label}>Notify</Text>
-          <Text style={styles.valuePlain}>
-            {notification.prescriberName} ({notification.prescriberContact}) notified via {notification.method}.
-          </Text>
-        </View>
+        <Field
+          label="Notified"
+          labelWidth={60}
+          value={`${notification.prescriberName} (${notification.prescriberContact}) via ${deliveryMethod}`}
+        />
 
-        <View style={styles.signatureLine}>
-          <Text>Pharmacist signature — {data.pharmacistName}</Text>
-        </View>
+        <SignatureRow
+          left={{
+            title: "Pharmacist Signature",
+            label: `${data.pharmacistName} — OCP Reg #${data.pharmacistLicense}`,
+          }}
+          right={{
+            title: "Date Signed",
+            label: data.dateIssued,
+          }}
+        />
 
-        <Text style={styles.disclaimer}>
-          CONFIDENTIAL — Privileged health information under PHIPA. This prescription was issued by a pharmacist under
-          O. Reg. 256/24 (adaptation or renewal for continuity of care). Allergy, drug-interaction, and
-          pregnancy/lactation screening are performed in the pharmacy management system and are not duplicated by this
-          document. The patient was advised they may take this prescription to any pharmacy of their choice for
-          dispensing.
-        </Text>
+        <PhipaFooter
+          text="CONFIDENTIAL — Privileged health information under PHIPA. This prescription was issued by a pharmacist under O. Reg. 256/24 (adaptation or renewal for continuity of care). Allergy, drug-interaction, and pregnancy/lactation screening are performed in the pharmacy management system and are not duplicated by this document. The patient was advised they may take this prescription to any pharmacy of their choice for dispensing."
+          footer="Ontario Minor Ailments CDST"
+        />
       </Page>
     </Document>
   )

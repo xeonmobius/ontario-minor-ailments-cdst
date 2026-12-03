@@ -25,7 +25,10 @@ export default async function AssessHome() {
       pharmacyName={pharmacyName}
       memberships={memberships}
     >
-      <WelcomeCard />
+      <WelcomeCard
+        userId={profile.id}
+        hasLicence={Boolean(profile.provincialLicense)}
+      />
       <AilmentGrid />
       <div className="mt-8">
         <RenewalEntry />

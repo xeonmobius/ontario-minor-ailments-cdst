@@ -5,4 +5,6 @@
 export interface ActionState {
   error?: string
   success?: boolean
+  email?: string
+  firstName?: string
 }

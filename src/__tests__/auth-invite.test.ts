@@ -15,6 +15,7 @@ vi.mock("next/navigation", () => ({
 
 import { signupWithInvite } from "@/lib/auth-actions"
 import { createClient } from "@/lib/supabase/server"
+import { TERMS_REQUIRED_ERROR } from "@/lib/legal"
 
 // Invitations are no longer directly readable (RLS lockdown, critical fix 3):
 // the action must go through the validate_invitation / accept_invitation
@@ -111,6 +112,7 @@ function buildForm(overrides: Record<string, string> = {}) {
   fd.set("provincialLicense", "123456")
   fd.set("province", "Ontario")
   fd.set("token", "tok_abc123")
+  fd.set("acceptTerms", "on")
   for (const [k, v] of Object.entries(overrides)) fd.set(k, v)
   return fd
 }
@@ -118,6 +120,16 @@ function buildForm(overrides: Record<string, string> = {}) {
 describe("signupWithInvite — RPC-based acceptance", () => {
   beforeEach(() => {
     vi.clearAllMocks()
+  })
+
+  it("rejects invite signup when terms are not accepted", async () => {
+    mockSupabase({ validateData: VALID_INVITE })
+    const fd = buildForm()
+    fd.delete("acceptTerms")
+
+    const result = await signupWithInvite(fd)
+
+    expect(result).toEqual({ error: TERMS_REQUIRED_ERROR })
   })
 
   it("validates the token through validate_invitation, not the table", async () => {

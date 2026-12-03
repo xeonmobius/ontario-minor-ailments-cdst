@@ -65,6 +65,39 @@ export function InviteForm({ token }: { token: string }) {
             <Label htmlFor="province">Province</Label>
             <Input id="province" name="province" defaultValue="Ontario" required />
           </div>
+          <div className="flex items-start gap-2.5 rounded-lg border border-border bg-card p-3">
+            <input
+              id="acceptTerms"
+              name="acceptTerms"
+              type="checkbox"
+              required
+              className="mt-0.5 size-4 shrink-0 rounded border-input accent-primary"
+            />
+            <label htmlFor="acceptTerms" className="text-xs leading-relaxed text-muted-foreground">
+              I agree to the{" "}
+              <Link
+                href="/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-primary underline underline-offset-4"
+              >
+                Terms of Service
+              </Link>{" "}
+              and{" "}
+              <Link
+                href="/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-primary underline underline-offset-4"
+              >
+                Privacy Policy
+              </Link>
+              . I understand that this tool is a clinical decision support aid only, and that as the
+              licensed pharmacist I remain solely responsible and liable for all clinical assessments,
+              PMS screening, and prescribing decisions.
+            </label>
+          </div>
+
           <Button type="submit" className="w-full" disabled={loading}>
             {loading ? "Creating account..." : "Create account"}
           </Button>

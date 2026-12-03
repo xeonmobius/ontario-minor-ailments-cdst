@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr"
 import { NextResponse, type NextRequest } from "next/server"
 
 // "/" is the public landing page for everyone; the signed-in dashboard is /assess.
-const PUBLIC_PATHS = ["/", "/login", "/signup", "/auth", "/forgot-password", "/reset-password"]
+const PUBLIC_PATHS = ["/", "/login", "/signup", "/auth", "/forgot-password", "/reset-password", "/terms", "/privacy"]
 
 // Paths a non-pro pharmacy may still reach: billing itself (the paywall page),
 // the settings a locked pharmacy needs to fix or learn about its account, and

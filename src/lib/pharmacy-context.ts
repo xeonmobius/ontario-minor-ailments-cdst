@@ -1,6 +1,38 @@
 import { createClient } from "@/lib/supabase/server"
 import { requireAuth } from "@/lib/auth-guards"
-import type { PharmacyMember } from "@/types"
+import type { PharmacyDefaults, PharmacyMember, Profile } from "@/types"
+
+/**
+ * Shared loader for clinical workflow wizards: resolves the pharmacist's
+ * active pharmacy row and profile credentials into PharmacyDefaults.
+ */
+export async function loadPharmacyDefaults(
+  profile: Profile,
+): Promise<PharmacyDefaults | null> {
+  if (!profile.pharmacyId) return null
+
+  const supabase = await createClient()
+  const { data: pharmacy } = await supabase
+    .from("pharmacies")
+    .select("name, address, city, province, postal_code, phone, fax, accreditation_number")
+    .eq("id", profile.pharmacyId)
+    .single()
+
+  if (!pharmacy) return null
+
+  return {
+    pharmacyName: pharmacy.name,
+    address: pharmacy.address,
+    city: pharmacy.city,
+    province: pharmacy.province,
+    postalCode: pharmacy.postal_code,
+    phone: pharmacy.phone,
+    fax: pharmacy.fax ?? "",
+    pharmacistName: profile.fullName ?? "",
+    provincialLicense: profile.provincialLicense ?? "",
+    registrationNumber: pharmacy.accreditation_number ?? "",
+  }
+}
 
 /**
  * Shared loader for AppShell surfaces: the active profile plus the session
