@@ -15,11 +15,6 @@ export default async function AssessHome() {
     <AppShell
       title="Ontario Minor Ailments"
       subtitle="Clinical Decision Support Tool"
-      leading={
-        <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-sm font-bold tracking-tight text-primary-foreground">
-          Rx
-        </div>
-      }
       footer="Ontario Minor Ailment Prescribing — For pharmacist use only"
       profile={profile}
       pharmacyName={pharmacyName}

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
+import { PRO_GATE_COOKIE } from "@/lib/supabase/proxy"
 
 export async function POST(req: NextRequest) {
   const { pharmacyId } = await req.json()
@@ -26,5 +27,7 @@ export async function POST(req: NextRequest) {
     .update({ pharmacy_id: pharmacyId })
     .eq("id", user.id)
 
-  return NextResponse.json({ success: true })
+  const response = NextResponse.json({ success: true })
+  response.cookies.delete(PRO_GATE_COOKIE)
+  return response
 }

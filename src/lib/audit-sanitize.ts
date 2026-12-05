@@ -28,6 +28,13 @@ export const ALLOWED_METADATA_KEYS: Record<string, readonly string[]> = {
   "vaccination.administered": ["vaccination_id"],
   "adaptation.performed": ["service_type", "prescriber_notified", "notification_fingerprint"],
   "medscheck.forms_generated": ["patient_signature", "pharmacist_signature", "acknowledgement_fingerprint"],
+  "incident.created": ["event_kind", "incident_type", "is_relief_entry"],
+  "incident.updated": ["event_kind", "status", "is_relief_entry"],
+  "cqi_plan.created": ["status"],
+  "cqi_plan.updated": ["status"],
+  "cqi_meeting.recorded": ["quarter"],
+  "ssa.recorded": ["tool", "status"],
+  "incident.export_requested": ["format"],
 }
 
 export const PHI_KEY_PATTERN =

@@ -65,6 +65,9 @@ describe("describeAuditEvent", () => {
     expect(describeAuditEvent(row("auth.login", { method: "password" }), "Jane Doe").title).toBe("Signed in")
     expect(describeAuditEvent(row("vaccination.administered"), "Jane Doe").title).toBe("Vaccination administered")
     expect(describeAuditEvent(row("adaptation.performed"), "Jane Doe").title).toBe("Prescription adapted or renewed")
+    expect(describeAuditEvent(row("incident.created"), "Jane Doe").title).toBe("Incident or near miss recorded")
+    expect(describeAuditEvent(row("cqi_meeting.recorded"), "Jane Doe").title).toBe("Quarterly CQI meeting recorded")
+    expect(describeAuditEvent(row("ssa.recorded"), "Jane Doe").title).toBe("Safety Self-Assessment recorded")
   })
 
   it("shows an event type it does not know as its raw name rather than hiding it", () => {

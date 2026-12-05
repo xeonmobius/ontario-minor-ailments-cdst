@@ -52,6 +52,13 @@ export const EVENT_TITLES: Record<string, string> = {
   "vaccination.administered": "Vaccination administered",
   "adaptation.performed": "Prescription adapted or renewed",
   "medscheck.forms_generated": "MedsCheck forms generated",
+  "incident.created": "Incident or near miss recorded",
+  "incident.updated": "Incident or near miss updated",
+  "cqi_plan.created": "CQI action plan created",
+  "cqi_plan.updated": "CQI action plan updated",
+  "cqi_meeting.recorded": "Quarterly CQI meeting recorded",
+  "ssa.recorded": "Safety Self-Assessment recorded",
+  "incident.export_requested": "Incident records exported",
 }
 
 const PATIENT_SIGNATURE = {

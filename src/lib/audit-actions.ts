@@ -26,6 +26,13 @@ type EventType =
   | "vaccination.administered"
   | "adaptation.performed"
   | "medscheck.forms_generated"
+  | "incident.created"
+  | "incident.updated"
+  | "cqi_plan.created"
+  | "cqi_plan.updated"
+  | "cqi_meeting.recorded"
+  | "ssa.recorded"
+  | "incident.export_requested"
 
 export type AuditCategory = "all" | "auth" | "clinical" | "team" | "pharmacy"
 
@@ -57,6 +64,13 @@ const CATEGORY_EVENTS: Record<Exclude<AuditCategory, "all">, readonly EventType[
     "medscheck.forms_generated",
     "pdf.generated",
     "export.requested",
+    "incident.created",
+    "incident.updated",
+    "cqi_plan.created",
+    "cqi_plan.updated",
+    "cqi_meeting.recorded",
+    "ssa.recorded",
+    "incident.export_requested",
   ],
   team: ["team.invite_created", "team.invite_accepted", "profile.updated"],
   pharmacy: ["pharmacy.created", "pharmacy.updated", "pharmacy.switched", "pharmacy.left"],

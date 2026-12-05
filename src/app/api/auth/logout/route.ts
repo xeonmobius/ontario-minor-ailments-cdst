@@ -1,4 +1,5 @@
 import { createRouteHandlerClient } from "@/lib/supabase/route-handler"
+import { PRO_GATE_COOKIE } from "@/lib/supabase/proxy"
 import { NextResponse } from "next/server"
 
 export async function POST() {
@@ -7,13 +8,12 @@ export async function POST() {
   await supabase.auth.signOut()
 
   const cookieResponse = getResponseWithCookies()
-  if (!cookieResponse) {
-    return NextResponse.json({ success: true })
-  }
-
   const response = NextResponse.json({ success: true })
-  cookieResponse.cookies.getAll().forEach((c) => {
-    response.cookies.set(c.name, c.value, c)
-  })
+  if (cookieResponse) {
+    cookieResponse.cookies.getAll().forEach((c) => {
+      response.cookies.set(c.name, c.value, c)
+    })
+  }
+  response.cookies.delete(PRO_GATE_COOKIE)
   return response
 }

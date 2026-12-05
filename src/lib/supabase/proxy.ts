@@ -1,6 +1,48 @@
 import { createServerClient } from "@supabase/ssr"
 import { NextResponse, type NextRequest } from "next/server"
 
+export const PRO_GATE_COOKIE = "cdst-pro-gate"
+const PRO_GATE_TTL_MS = 60_000
+
+const textEncoder = new TextEncoder()
+
+async function signProGate(payload: string, secret: string): Promise<string> {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    textEncoder.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  )
+  const sig = await crypto.subtle.sign("HMAC", key, textEncoder.encode(payload))
+  return Array.from(new Uint8Array(sig))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("")
+}
+
+async function hasValidProGateCookie(
+  request: NextRequest,
+  userId: string,
+  secret: string | undefined,
+): Promise<boolean> {
+  if (!secret) return false
+  const raw = request.cookies.getAll().find((c) => c.name === PRO_GATE_COOKIE)?.value
+  if (!raw) return false
+  const parts = raw.split(".")
+  if (parts.length !== 3) return false
+  const [cookieUserId, expStr, sig] = parts
+  if (cookieUserId !== userId) return false
+  const exp = Number(expStr)
+  if (!Number.isFinite(exp) || exp <= Date.now()) return false
+  const expected = await signProGate(`${cookieUserId}.${expStr}`, secret)
+  if (sig.length !== expected.length) return false
+  let diff = 0
+  for (let i = 0; i < sig.length; i++) {
+    diff |= sig.charCodeAt(i) ^ expected.charCodeAt(i)
+  }
+  return diff === 0
+}
+
 // "/" is the public landing page for everyone; the signed-in dashboard is /assess.
 const PUBLIC_PATHS = ["/", "/login", "/signup", "/auth", "/forgot-password", "/reset-password", "/terms", "/privacy"]
 
@@ -115,25 +157,45 @@ export async function updateSession(request: NextRequest) {
   // Pay-to-use gate: a pharmacy without an active subscription (tier 'pro')
   // cannot use the tool. Fails closed — an unreadable tier locks the route;
   // billing/settings/api paths stay reachable so the situation is fixable.
+  // A short-lived HMAC-signed cookie avoids repeating this DB round-trip on
+  // every client navigation while keeping fail-closed behavior.
   if (userId && needsUser) {
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("pharmacy_id, pharmacies(subscription_tier)")
-      .eq("id", userId)
-      .single()
+    const gateSecret = process.env.SUPABASE_SERVICE_ROLE_KEY
+    const cachedPro = await hasValidProGateCookie(request, userId, gateSecret)
 
-    const tier = (
-      profile as { pharmacies?: { subscription_tier?: string } | null } | null
-    )?.pharmacies?.subscription_tier
+    if (!cachedPro) {
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("pharmacy_id, pharmacies(subscription_tier)")
+        .eq("id", userId)
+        .single()
 
-    if (tier !== "pro") {
-      const url = request.nextUrl.clone()
-      url.pathname = "/settings/billing"
-      const redirectResponse = NextResponse.redirect(url)
-      supabaseResponse.cookies.getAll().forEach((cookie) => {
-        redirectResponse.cookies.set(cookie.name, cookie.value)
-      })
-      return redirectResponse
+      const tier = (
+        profile as { pharmacies?: { subscription_tier?: string } | null } | null
+      )?.pharmacies?.subscription_tier
+
+      if (tier !== "pro") {
+        const url = request.nextUrl.clone()
+        url.pathname = "/settings/billing"
+        const redirectResponse = NextResponse.redirect(url)
+        supabaseResponse.cookies.getAll().forEach((cookie) => {
+          redirectResponse.cookies.set(cookie.name, cookie.value)
+        })
+        redirectResponse.cookies.delete(PRO_GATE_COOKIE)
+        return redirectResponse
+      }
+
+      if (gateSecret) {
+        const exp = String(Date.now() + PRO_GATE_TTL_MS)
+        const sig = await signProGate(`${userId}.${exp}`, gateSecret)
+        supabaseResponse.cookies.set(PRO_GATE_COOKIE, `${userId}.${exp}.${sig}`, {
+          httpOnly: true,
+          sameSite: "lax",
+          path: "/",
+          maxAge: Math.floor(PRO_GATE_TTL_MS / 1000),
+          secure: process.env.NODE_ENV === "production",
+        })
+      }
     }
   }
 

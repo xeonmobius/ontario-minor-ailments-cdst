@@ -215,6 +215,7 @@ export async function signupWithInvite(formData: FormData) {
   const invite = inviteRow as {
     pharmacy_id: string
     email: string
+    role?: string | null
     expires_at: string
     accepted_at: string | null
   } | null
@@ -235,13 +236,16 @@ export async function signupWithInvite(formData: FormData) {
     return { error: "Email does not match the invitation." }
   }
 
+  const inviteRole =
+    invite.role === "technician" || invite.role === "relief" ? invite.role : "pharmacist"
+
   const { data: authData, error: authError } = await supabase.auth.signUp({
     email,
     password,
     options: {
       data: {
         full_name: fullName,
-        role: "pharmacist",
+        role: inviteRole,
         provincial_license: provincialLicense,
         province,
         pharmacy_id: invite.pharmacy_id,
@@ -261,7 +265,7 @@ export async function signupWithInvite(formData: FormData) {
     await supabase.from("pharmacy_members").insert({
       user_id: authData.user.id,
       pharmacy_id: invite.pharmacy_id,
-      role: "pharmacist",
+      role: inviteRole,
     })
     await supabase.from("profiles").upsert({
       id: authData.user.id,
@@ -291,6 +295,9 @@ export async function logout() {
 export async function createInvitation(formData: FormData) {
   const supabase = await createClient()
   const email = formData.get("email") as string
+  const rawRole = String(formData.get("role") ?? "pharmacist")
+  const role =
+    rawRole === "technician" || rawRole === "relief" ? rawRole : "pharmacist"
   const { data: profile } = await supabase
     .from("profiles")
     .select("pharmacy_id")
@@ -310,7 +317,7 @@ export async function createInvitation(formData: FormData) {
     .single()
 
   if (!membership || membership.role !== "owner") {
-    return { error: "Only owners can invite pharmacists." }
+    return { error: "Only owners can invite team members." }
   }
 
   const token = crypto.randomUUID()
@@ -319,7 +326,7 @@ export async function createInvitation(formData: FormData) {
   const { error } = await supabase.from("invitations").insert({
     pharmacy_id: profile.pharmacy_id,
     email,
-    role: "pharmacist",
+    role,
     token,
     expires_at: expiresAt,
     created_by: (await supabase.auth.getUser()).data.user?.id,

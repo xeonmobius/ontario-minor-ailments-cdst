@@ -190,8 +190,8 @@ export type AbandonmentReason =
   | "duplicate"
   | "other"
 
-export type UserRole = "owner" | "pharmacist"
-export type PharmacyMemberRole = "owner" | "pharmacist"
+export type UserRole = "owner" | "pharmacist" | "technician" | "relief"
+export type PharmacyMemberRole = "owner" | "pharmacist" | "technician" | "relief"
 
 export interface Profile {
   id: string
@@ -467,3 +467,5 @@ export interface MedsCheckData {
   pharmacistLicense: string
   pharmacy: { name: string; address: MedsCheckAddress; phone: string; fax: string }
 }
+
+export * from "./incidents"
