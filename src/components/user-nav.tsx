@@ -1,6 +1,5 @@
 "use client"
 
-import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { LogOut, Settings, User, Users, KeyRound, PenLine, ScrollText } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -17,12 +16,10 @@ import type { Profile } from "@/types"
 
 export function UserNav({ profile }: { profile: Profile }) {
   const isOwner = profile.activeRole === "owner"
-  const router = useRouter()
 
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" })
-    router.push("/login")
-    router.refresh()
+    window.location.assign("/login")
   }
 
   return (

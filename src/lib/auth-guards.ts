@@ -23,20 +23,21 @@ interface JoinedPharmacyRow {
 
 export const getAuthContext = cache(async (): Promise<AuthContext | null> => {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const { data: claimsData, error: claimsError } = await supabase.auth.getClaims()
+  const userId = !claimsError ? claimsData?.claims?.sub : undefined
 
-  if (!user) return null
+  if (!userId) return null
 
   const [{ data }, { data: memberRows }] = await Promise.all([
     supabase
       .from("profiles")
       .select("id, pharmacy_id, is_platform_admin, full_name, email, province, provincial_license, created_at, pharmacies(name, address, city, province, postal_code, phone, fax, accreditation_number)")
-      .eq("id", user.id)
+      .eq("id", userId)
       .single(),
     supabase
       .from("pharmacy_members")
       .select("id, user_id, pharmacy_id, role, is_active, created_at, pharmacies(name)")
-      .eq("user_id", user.id)
+      .eq("user_id", userId)
       .eq("is_active", true),
   ])
 

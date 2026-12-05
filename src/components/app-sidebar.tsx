@@ -43,6 +43,7 @@ function SidebarBrand({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <Link
       href="/assess"
+      prefetch={true}
       onClick={onNavigate}
       className="flex items-center gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-sidebar-accent/60"
     >
@@ -74,6 +75,7 @@ function SidebarNavLinks({ onNavigate }: { onNavigate?: () => void }) {
           <Link
             key={item.href}
             href={item.href}
+            prefetch={true}
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
             className={cn(
